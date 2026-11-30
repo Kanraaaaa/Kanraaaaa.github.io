@@ -1,0 +1,1999 @@
+{
+  "week": "2026-W48",
+  "period": {
+    "start": "2026-11-23",
+    "end": "2026-11-29"
+  },
+  "prepared_at": "2026-11-30T00:41:43.808632+00:00",
+  "method": {
+    "interpretation": "事实为来源陈述，关注点为编辑判断，CANN 启发均为推断/建议；未独立复现或上板。",
+    "date_policy": "论文用arXiv v1 UTC；其他用原始正文日期，Release 用 published_at UTC。ISO周按日期定义；不以抓取日期充当发表日。",
+    "github_stars": "Trending 为滚动发现入口，不作 ISO 周排名或净增星结论。",
+    "cann": "区分模型服务上线、既有路径/算子新增支持、性能补丁和完整部署支持。",
+    "access_notes": "HF 11月28、29日均重定向至27日，不作为独立周末日榜。DeepMind 归档只显示月份，未把月份当作周内日期；本期未纳入未逐文核验的条目。机器之心首页未取得可用的本周文章，未用媒体线索替代一手事实。Paul Graham 目录未给出可核验的本周新文日期；Mitchell 最新署名文章为11月6日，本期不重复。GitHub Release 标题截断由提交 API 补齐，未扩展未证实的支持范围。"
+  },
+  "entries": [
+    {
+      "track": "AI Agent / Agentic",
+      "title": "Agentic evals：先检验评分器，再比较 Agent",
+      "date": "2026-11-23",
+      "url": "https://huggingface.co/blog/agentic-evals",
+      "kind": "官方工程博客",
+      "fact": "Hugging Face 用 Harbor 改造拉曼光谱拟合任务，公开环境、参考解、评分器与轨迹。作者发现只检查缺陷比值会接受跳过拟合的捷径，随后增加逐峰拟合检查；八个开发任务的三次重复试验中，至少成功一次为7/8，三次全成功仅1/8。",
+      "why": "同一系统的可重试性与无人值守可靠性差别很大。小开发集不能外推真实实验室，分数也不能脱离任务、provider 与 harness 配置解释。",
+      "cann_implication": "可给 Ascend C 调优任务加入正确参考解、空操作与投机捷径三个评分器自测，并同时保存精度结果、性能原始数据和执行轨迹；这是评测方法建议，非 NPU 支持公告。",
+      "environment": null,
+      "extra_sources": [],
+      "date_basis": "发布方正文日期或 GitHub Release published_at（UTC）"
+    },
+    {
+      "track": "AI Agent / Agentic",
+      "title": "训练四个协作 Agent：收益要与等预算重试比较",
+      "date": "2026-11-26",
+      "url": "https://huggingface.co/blog/training-swarms",
+      "kind": "官方实验教程",
+      "fact": "Hugging Face 开始多 Agent 训练系列，以共享模型的四个 Agent 和可验证的数字排序任务，演示共享团队奖励及通信训练。文中给出 TRL / HF Jobs 可运行示例，示例配置为两张 H200、约五小时。",
+      "why": "增加 Agent 同时增加 token、重试和协调开销；文章把等预算独立尝试作为对照，而不是把更多计算直接算成协作收益。小型教学实验不证明复杂研发任务一定受益。",
+      "cann_implication": "算子调优多 Agent 可在相同上板时长与 token 预算下对比独立搜索和通信协作；先区分编译、评测、搜索各自成本。示例是 H200，未核实可直接在昇腾运行。",
+      "environment": null,
+      "extra_sources": [],
+      "date_basis": "发布方正文日期或 GitHub Release published_at（UTC）"
+    },
+    {
+      "track": "AI Agent / Agentic",
+      "title": "OS-Omni：跨平台长流程要检查持久状态",
+      "date": "2026-11-25",
+      "url": "https://arxiv.org/abs/2611.34232",
+      "kind": "arXiv 本周新稿",
+      "fact": "论文发布 OS-Omni v1 的300个任务：六个平台各48个，加12个桌面与 Android 跨平台流程；提供初始化、适配器、轨迹和终态评估。作者报告最强受测 Agent 平均成功率68.5%，人类参考77.3%。",
+      "why": "Linux 上的强表现不能代表 macOS 或 iOS；任务涉及账户、购物车、日历等持久状态，平均分会遮蔽平台差异。论文数字是作者报告，本站未复现。",
+      "cann_implication": "远程 NPU 开发平台可按上传代码、构建、上板、取回 profiling、提交结果设计连续任务；检查实际文件与任务状态，而非仅看最终文字声称完成。",
+      "environment": null,
+      "extra_sources": [],
+      "date_basis": "arXiv v1 UTC 首次提交日"
+    },
+    {
+      "track": "AI Agent / Agentic",
+      "title": "让模型自己压缩上下文：KV 编辑成为引擎接口",
+      "date": "2026-11-25",
+      "url": "https://arxiv.org/abs/2611.34147",
+      "kind": "arXiv 本周新稿",
+      "fact": "作者在 NVIDIA nooa harness 中让模型通过 API 决定压缩时机和内容，覆盖8K至512K预算。GPT 6.1 在 OfficeQA Pro v2 的32K条件下由21%升至56%；复用编辑后未变后缀的 KV，在所测请求中最多减少15% prefill 计算。",
+      "why": "上下文压缩同时是模型策略和推理系统问题。不同模型调用 API 的积极程度不同，提示也改变压缩时机；15%是局部计算收益，不能当作所有任务端到端加速。",
+      "cann_implication": "可探索 Ascend 推理引擎的局部 KV 失效与后缀复用接口，记录正确性、命中率和重算开销；需先验证位置编码及图执行约束，论文不是 CANN 实现。",
+      "environment": null,
+      "extra_sources": [],
+      "date_basis": "arXiv v1 UTC 首次提交日"
+    },
+    {
+      "track": "LLM 训练与推理",
+      "title": "Stable Gated DeltaNet-2：线性注意力的状态稳定性",
+      "date": "2026-11-25",
+      "url": "https://arxiv.org/abs/2611.34051",
+      "kind": "arXiv 本周新稿",
+      "fact": "论文将 GDN-2 长上下文训练失败归因于非对称擦除形成的非正规算子及方向增益累积，提出对称擦除和衰减调节写入；保留分块并行计算，并给出状态增长 O(√T) 上界。在约1.6B模型上报告128K RULER平均提高6.80点。",
+      "why": "固定大小状态不意味着数值一定稳定；状态可能在没有新写入时增长。应区分结构稳定性与低精度舍入误差，不能仅用短序列精度测试排除长序列问题。",
+      "cann_implication": "CANN 线性注意力算子可补充长序列状态范数、重启位置和 dtype 对照；先核对算法定义再选择累加精度，不能由论文理论直接宣称昇腾训练稳定。",
+      "environment": null,
+      "extra_sources": [],
+      "date_basis": "arXiv v1 UTC 首次提交日"
+    },
+    {
+      "track": "LLM 训练与推理",
+      "title": "Mixture-of-Loops：参数复用与推理时延分开衡量",
+      "date": "2026-11-25",
+      "url": "https://arxiv.org/abs/2611.34923",
+      "kind": "arXiv 本周新稿",
+      "fact": "MoLT 用 KV 在深度与循环之间选择性传递记忆；U-MoLT 分离记忆构建和预测读出，跳过未使用的解码遍历。作者在400B-token预训练中比较700M、1.5B dense和3B MoE，并在约113M小模型报告996.6ms对比非循环基线1000.6ms。",
+      "why": "论文的 token 效率收益不是同幅度的硬件时延收益；推理时延接近基线的证据来自小尺寸配置，不能外推到全部模型或长上下文负载。",
+      "cann_implication": "可把循环模型的权重复用、KV容量、跨循环依赖与图调度分别建模，评估 CANN 图模式是否保留复用收益；当前未核实昇腾模型适配或算子覆盖。",
+      "environment": null,
+      "extra_sources": [],
+      "date_basis": "arXiv v1 UTC 首次提交日"
+    },
+    {
+      "track": "LLM 训练与推理",
+      "title": "NVFP4 Attention：回收中间寄存器以重叠流水",
+      "date": "2026-11-25",
+      "url": "https://developer.nvidia.com/blog/how-to-optimize-nvfp4-attention-on-nvidia-rtx-blackwell-through-register-recycling/",
+      "kind": "官方技术博客",
+      "fact": "NVIDIA 介绍 SM120 上的 SageAttention3 调度：将N128分为两个N64寄存器槽，softmax结果打包后复用寄存器，让下一块 QK 与当前块剩余工作重叠。文中报告 RTX PRO 6000 Blackwell 上 kernel 最多1.64倍、若干世界模型端到端时延最多降低15.34%。",
+      "why": "低精度矩阵峰值并不能自动变成整核吞吐；中间结果生命周期、softmax与数据搬运的重叠决定收益。两组最大值来自各自测试，不能混用成统一提升。",
+      "cann_implication": "可借鉴生命周期分析与分块流水设计，评估 Ascend 本地存储、向量与矩阵计算的重叠；SM120寄存器/指令方案不可直接移植，须重新测资源预算及量化误差。",
+      "environment": null,
+      "extra_sources": [],
+      "date_basis": "发布方正文日期或 GitHub Release published_at（UTC）"
+    },
+    {
+      "track": "开发者工具",
+      "title": "GitHub Issue 状态：人和 Agent 共享任务进度",
+      "date": "2026-11-23",
+      "url": "https://github.blog/changelog/2026-11-23-issue-statuses-and-repository-boards-are-in-public-preview/",
+      "kind": "官方更新",
+      "fact": "GitHub 将 Issue statuses 与 repository boards 开放为 public preview；状态可由 REST、GraphQL 与 MCP 读取/设置，关联 draft PR、转为 review 或分配 Agent 时可自动变化。",
+      "why": "任务状态从文字约定变为工具可读取的数据，但仍为预览功能；自动进入 review 仅描述流程，不证明代码已经验收通过。",
+      "cann_implication": "CANN 社区可把复现、环境齐备、适配开发和审查状态与 Issue / PR 关联，再用日志及版本矩阵作为验收证据，减少维护者手工追踪。",
+      "environment": null,
+      "extra_sources": [],
+      "date_basis": "发布方正文日期或 GitHub Release published_at（UTC）"
+    },
+    {
+      "track": "开发者工具",
+      "title": "覆盖率上传失败显式化：不再假成功",
+      "date": "2026-11-23",
+      "url": "https://github.blog/changelog/2026-11-23-code-coverage-uploads-now-flag-invalid-report-formats/",
+      "kind": "官方更新",
+      "fact": "GitHub Code Quality 的 upload-code-coverage action 现在校验 Cobertura XML，不支持的格式会使上传步骤失败；有效报告的部分结构问题更宽容。可用于 Team 与 Enterprise Cloud，需启用 Code Quality，不适用于 Enterprise Server。",
+      "why": "过去上传看似成功却没有 PR 覆盖率的情况变成可操作错误。格式有效与测试充分仍是两件事，覆盖率比例也不能替代数值正确性验证。",
+      "cann_implication": "算子 CI 可在报告入口校验格式、case数及平台标识，阻止空报告被当作通过；NPU上板测试和 Host UT 应保留各自证据。",
+      "environment": null,
+      "extra_sources": [],
+      "date_basis": "发布方正文日期或 GitHub Release published_at（UTC）"
+    },
+    {
+      "track": "开发者工具",
+      "title": "远程 USB 恢复：把“需要人拔插”变成可诊断步骤",
+      "date": "2026-11-26",
+      "url": "https://www.jeffgeerling.com/blog/2026/remote-control-usb-hub/",
+      "kind": "作者实测博客",
+      "fact": "Jeff Geerling 在远程 M4 Max Mac Studio 上用 uhubctl 对 USB-C 测试设备断电重连，完成固件更新；正文保留端口识别与执行输出，并说明 Thunderbolt 不适用、USB2/3对应端口需一起切换。",
+      "why": "价值在于记录真实硬件、端口与限制，不是给所有 USB 故障一个通用重启命令。软件自动化需要可观察的恢复路径和硬件能力边界。",
+      "cann_implication": "远程昇腾实验室可借鉴设备恢复流程的台账和权限设计，用健康检查区分业务重启、设备恢复和需现场处理；本文仅验证 USB 外设，不证明 NPU 可用同法复位。",
+      "environment": null,
+      "extra_sources": [],
+      "date_basis": "发布方正文日期或 GitHub Release published_at（UTC）"
+    },
+    {
+      "track": "新兴生态",
+      "title": "Trainium3 跑 LTX-2.5：主机开销也是移植重点",
+      "date": "2026-11-27",
+      "url": "https://huggingface.co/blog/video-trainium3",
+      "kind": "官方移植实践",
+      "fact": "Hugging Face 在 trn3.48xlarge 上移植既有 LTX-2.5，使用 TP-4×SP-8 的32个 NeuronCores；模型已加载时生成2048×1024、10秒带声音视频约22–23秒。首版4核、960×544约5分20秒，设备实际计算约45秒。",
+      "why": "两次实验的核数与分辨率不同，14倍时延变化不是同配置 kernel 加速比。作者指出最大的端到端节省来自主机路径；模型能跑和高效部署是两个阶段。",
+      "cann_implication": "CANN 视频模型移植应分开记录 TP/SP、CPU文本编码、数据搬运和设备时间；优先消除主机等待，再做算子优化。这是 AWS Neuron 案例，未证明 LTX-2.5 的昇腾支持。",
+      "environment": null,
+      "extra_sources": [],
+      "date_basis": "发布方正文日期或 GitHub Release published_at（UTC）"
+    },
+    {
+      "track": "新兴生态",
+      "title": "llama.cpp × AMD：把公开性能回归做成基础设施",
+      "date": "2026-11-26",
+      "url": "https://huggingface.co/blog/ggml-org/llamacpp-amd-bench",
+      "kind": "项目团队博客",
+      "fact": "ggml-org 发布 AMD 基准仪表盘，覆盖 Radeon 8060S/gfx1151 与 Radeon AI Pro R9700S/gfx1201。公开构建历史、量化格式和 JSONL 数据；每配置10次重复，分别记录从零上下文起的 PP512 与 TG128，另设上下文扩展视图。",
+      "why": "可追溯构建和原始数据比一张静态速度榜更适合发现回归。零上下文的TG128不能代表长会话，当前硬件覆盖也不能代表全部 AMD 产品。",
+      "cann_implication": "可为 vLLM Ascend / CANN 建立按硬件、框架提交、量化与上下文深度检索的周度性能历史；将吞吐、首token时延和正确性原始结果一并公开。",
+      "environment": null,
+      "extra_sources": [],
+      "date_basis": "发布方正文日期或 GitHub Release published_at（UTC）"
+    },
+    {
+      "track": "新兴生态",
+      "title": "用代码生成可编辑插图：产物可维护性成为价值",
+      "date": "2026-11-28",
+      "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
+      "kind": "作者实践博客",
+      "fact": "Simon Willison 用文本输出模型迭代 SVG 海报和代码定义的视觉产物，展示对话、源文件与文字溢出修正过程；指出 AI Studio 不直接渲染 SVG，视觉错误需要反馈。",
+      "why": "可编辑代码让局部改动、版本比较与人工修正更容易，但这是作者样例与判断，不能据此推断所有视觉任务都优于专门图像模型。",
+      "cann_implication": "算子文档中的流水图、tiling图与 profiling 标注可用 SVG/代码生成，并以可执行检查核对数值和布局；模型输出仍需和真实性能数据对应。",
+      "environment": null,
+      "extra_sources": [],
+      "date_basis": "发布方正文日期或 GitHub Release published_at（UTC）"
+    },
+    {
+      "track": "新兴生态",
+      "title": "Solve Vision with Code：验证符号渲染路线的边界",
+      "date": "2026-11-25",
+      "url": "https://arxiv.org/abs/2611.34813",
+      "kind": "arXiv 本周新稿",
+      "fact": "论文让 coding agent 在相同首帧、提示和评分器下编写渲染视频的程序，在500实例 VBVR-Pro-Bench 上与视频模型对比；三种闭源 Agent 分数为0.923/0.894/0.893，最佳可运行开放权重模型 GLM-5 为0.572。",
+      "why": "实验限定为答案可从首帧和提示计算、有符号真值的任务；结果不等于开放世界视频理解或视频生成质量的全面胜出。需保留单次尝试和统一评分器的条件。",
+      "cann_implication": "CANN 教学与测试工具可对结构化图表、张量布局和动画优先尝试程序生成，并用规则验证几何和数值；这是应用设计启发，不是新推理后端支持。",
+      "environment": null,
+      "extra_sources": [],
+      "date_basis": "arXiv v1 UTC 首次提交日"
+    },
+    {
+      "track": "新兴生态",
+      "title": "GLM-5.4 上线 Coding Plan：服务可用与硬件适配分开",
+      "date": "2026-11-23",
+      "url": "https://zcode.z.ai/cn/changelog",
+      "kind": "官方产品更新",
+      "fact": "ZCode v4.0.0 发布记录明确 GLM-5.4 已上线 Coding Plan 并预置，新增视觉与泛 Coding 能力；同版还记录上下文丢失、会话卡住及自动化错误信息等修复。",
+      "why": "这份证据确认服务接入，未提供权重发布、训练硬件或 CANN 部署矩阵。不能把产品可选模型写成开源权重发布或昇腾首日支持。",
+      "cann_implication": "可跟踪后续模型卡、推理框架合入与端到端教程的时间差；本期 CANN、驱动、torch_npu、硬件及本地推理版本均未核实。",
+      "environment": null,
+      "extra_sources": [],
+      "date_basis": "发布方正文日期或 GitHub Release published_at（UTC）"
+    },
+    {
+      "track": "昇腾 CANN 生态观察",
+      "title": "post14 / post15：Attention 修复与 CCE 开发技能",
+      "date": "2026-11-23",
+      "url": "https://github.com/sgl-project/sgl-kernel-npu/releases/tag/2026.11.0.post14",
+      "kind": "项目 Release",
+      "fact": "23日 post14（7c3369f）发布说明为 Laser Attention 性能问题修复；25日 post15（941e15c）记录加入面向仓库贡献的 CCE 算子开发 skill。后者是开发流程资产，不是模型新增支持。",
+      "why": "发布说明未给统一基准收益；仅从修复标题不能补写提速幅度。把贡献流程纳入仓库则便于观察 Agent 如何复用编译和验证知识。",
+      "cann_implication": "升级后按目标 shape 重测 Laser Attention；对开发 skill 应检查是否固定工具链、精度口径和上板步骤，不以存在 skill 代替测试通过。",
+      "environment": {
+        "package": "2026.11.0.post14 / post15",
+        "hardware": "未核实",
+        "cann": "未核实",
+        "driver": "未核实",
+        "torch_npu": "未核实",
+        "inference_framework": "SGLang 对应版本未核实",
+        "scope": "算子包更新；非新模型发布"
+      },
+      "extra_sources": [
+        "https://github.com/sgl-project/sgl-kernel-npu/releases/tag/2026.11.0.post15",
+        "https://github.com/sgl-project/sgl-kernel-npu/commit/941e15c"
+      ],
+      "date_basis": "发布方正文日期或 GitHub Release published_at（UTC）"
+    },
+    {
+      "track": "昇腾 CANN 生态观察",
+      "title": "post16：A5 QSLI 的分离分页 FP4 keys 与 scales",
+      "date": "2026-11-27",
+      "url": "https://github.com/sgl-project/sgl-kernel-npu/releases/tag/2026.11.0.post16",
+      "kind": "项目 Release",
+      "fact": "27日 post16（5ec7c39）为 A5 QSLI indexer 支持 split paged FP4 keys 与 scales；对应提交还记录在动态分支前初始化分离 QSLI 地址标量。Release 页面标题被截断，本期通过 GitHub 原始提交 API 补齐全文核验。",
+      "why": "低比特缓存除了数据类型，还有分页、比例因子布局和分支初始化契约；这与整模型是否可用不是同一层级。具体 shape、精度限制及完整版本矩阵尚未核实。",
+      "cann_implication": "可进一步审查 keys/scales 分页映射和越界测试，并回查模型调用路径；在取得完整文档前不提供可复现部署承诺。",
+      "environment": {
+        "package": "2026.11.0.post16",
+        "hardware": "Release 标 A5；具体产品未核实",
+        "cann": "未核实",
+        "driver": "未核实",
+        "torch_npu": "未核实",
+        "inference_framework": "SGLang 对应版本未核实",
+        "scope": "算子包更新；非新模型发布"
+      },
+      "extra_sources": [
+        "https://github.com/sgl-project/sgl-kernel-npu/commit/5ec7c39"
+      ],
+      "date_basis": "发布方正文日期或 GitHub Release published_at（UTC）"
+    },
+    {
+      "track": "昇腾 CANN 生态观察",
+      "title": "post17：INT8 / FP8 KPool 缓存按代际路由",
+      "date": "2026-11-27",
+      "url": "https://github.com/sgl-project/sgl-kernel-npu/releases/tag/2026.11.0.post17",
+      "kind": "项目 Release",
+      "fact": "post17（2cf2fc2）为 extend、decode 与草稿压缩加入 INT8 / E4M3FN pooled-key量化、逐行 scales 与 descales 传递。FP8 keys 使用 Hadamard128；说明特别指出 pool_key_indexer 自身不执行旋转。A3用随包 CANN 9.2.0 快照，A5走系统 binding。",
+      "why": "同一个功能在 A3/A5 的底层绑定来源不同，不能把“随包9.2.0”写成两代系统运行时统一版本要求；量化舍入和部分池BF16尾部更新也是兼容契约。",
+      "cann_implication": "重点验收未触碰缓存行的逐字节一致性、FP8舍入和部分池尾部更新；固定算子包及 binding 来源，再测整网精度与内存收益。未发现完整驱动/torch_npu/框架矩阵。",
+      "environment": {
+        "package": "2026.11.0.post17",
+        "hardware": "A3 / A5；具体产品型号未核实",
+        "cann": "A3：随包9.2.0快照；A5：系统binding，版本未核实",
+        "driver": "未核实",
+        "torch_npu": "未核实",
+        "inference_framework": "SGLang 对应版本未核实",
+        "scope": "算子包更新；非新模型发布"
+      },
+      "extra_sources": [
+        "https://github.com/sgl-project/sgl-kernel-npu/pull/1109"
+      ],
+      "date_basis": "发布方正文日期或 GitHub Release published_at（UTC）"
+    },
+    {
+      "track": "昇腾 CANN 生态观察",
+      "title": "post18：跨层并行 KDA cache 更新",
+      "date": "2026-11-28",
+      "url": "https://github.com/sgl-project/sgl-kernel-npu/releases/tag/2026.11.0.post18",
+      "kind": "项目 Release",
+      "fact": "post18（ae205b2）记录通过主线算子 API 并行化跨层 KDA cache 更新，范围限定主线实现；测试复用 Mamba 测试覆盖 Kimi K3.1 cache case，并包含 mixed 与 skipped 更新。",
+      "why": "测试中出现模型名是该缓存路径的覆盖线索，不能当作 Kimi K3.1 首发、全部功能可用或全硬件支持。发布说明没有给出统一吞吐提升数字。",
+      "cann_implication": "可按混合更新、跳过层及跨层并行检验同步和缓存状态，再测实际请求分布的收益；保持整网验收与 kernel 测试独立记录。",
+      "environment": {
+        "package": "2026.11.0.post18",
+        "hardware": "未核实",
+        "cann": "未核实",
+        "driver": "未核实",
+        "torch_npu": "未核实",
+        "inference_framework": "SGLang 对应版本未核实",
+        "scope": "算子包更新；非新模型发布"
+      },
+      "extra_sources": [],
+      "date_basis": "发布方正文日期或 GitHub Release published_at（UTC）"
+    }
+  ],
+  "blog_entries": [
+    {
+      "title": "Three LLM inflection points in twelve months",
+      "author": "Simon Willison",
+      "date": "2026-11-24",
+      "url": "https://simonwillison.net/2026/Nov/24/llm-inflection-points/",
+      "summary": "以个人工具与项目经历回顾 Agent、自主执行和代码驱动视觉创作的变化，附演讲及实例。",
+      "why": "适合把“模型更强”拆成可观察的任务变化；属于作者经验，不能当作受控性能评测。"
+    },
+    {
+      "title": "Code-driven AI illustrations are more useful than images from dedicated image models",
+      "author": "Simon Willison",
+      "date": "2026-11-28",
+      "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
+      "summary": "用 SVG 与代码定义视觉产物，展示海报迭代、文字溢出修正以及可编辑源文件。",
+      "why": "可借鉴为算子图、流水图和技术文档插图的可维护流程；布局与技术事实仍需检查。"
+    },
+    {
+      "title": "Remotely unplugging a USB device on my Mac, without touching it",
+      "author": "Jeff Geerling",
+      "date": "2026-11-26",
+      "url": "https://www.jeffgeerling.com/blog/2026/remote-control-usb-hub/",
+      "summary": "通过 uhubctl 恢复远程固件测试设备，保留真实硬件、端口映射、执行输出和不支持范围。",
+      "why": "展示可复查的系统工程记录；适合借鉴远程实验室的恢复台账，不是 NPU 复位教程。"
+    }
+  ],
+  "reading": [
+    {
+      "title": "Three LLM inflection points in twelve months",
+      "author": "Simon Willison",
+      "date": "2026-11-24",
+      "url": "https://simonwillison.net/2026/Nov/24/llm-inflection-points/",
+      "summary": "以个人工具与项目经历回顾 Agent、自主执行和代码驱动视觉创作的变化，附演讲及实例。",
+      "why": "适合把“模型更强”拆成可观察的任务变化；属于作者经验，不能当作受控性能评测。"
+    },
+    {
+      "title": "Code-driven AI illustrations are more useful than images from dedicated image models",
+      "author": "Simon Willison",
+      "date": "2026-11-28",
+      "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
+      "summary": "用 SVG 与代码定义视觉产物，展示海报迭代、文字溢出修正以及可编辑源文件。",
+      "why": "可借鉴为算子图、流水图和技术文档插图的可维护流程；布局与技术事实仍需检查。"
+    },
+    {
+      "title": "Remotely unplugging a USB device on my Mac, without touching it",
+      "author": "Jeff Geerling",
+      "date": "2026-11-26",
+      "url": "https://www.jeffgeerling.com/blog/2026/remote-control-usb-hub/",
+      "summary": "通过 uhubctl 恢复远程固件测试设备，保留真实硬件、端口映射、执行输出和不支持范围。",
+      "why": "展示可复查的系统工程记录；适合借鉴远程实验室的恢复台账，不是 NPU 复位教程。"
+    }
+  ],
+  "source_snapshots": [
+    {
+      "url": "https://huggingface.co/blog/agentic-evals",
+      "final_url": "https://huggingface.co/blog/agentic-evals",
+      "status": 200,
+      "fetched_at": "2026-11-30T00:36:49.648995+00:00",
+      "sha256": "ae2c671acd8aa1f2b8f98b1db955dbeaf6e2230c994962d103cbe8101753a7b5",
+      "evidence_excerpt": "Back to Articles How to build and maintain an agentic evaluation Published\n\t\t\t\t\tNovember 23, 2026 Update on GitHub Upvote 73 +67 Avijit Ghosh evijit Follow ben burtenshaw burtenshaw Follow Irene Solaiman irenesolaiman Follow Overview 1. Introduction: how evaluation design has changed The anatomy of an agentic evaluation Why benchmark release decisions matter 2. Building an eval: what to reuse, adapt, and validate Method Results 3. Bitter lessons: when a benchmark is wrong Public review is essential for correcting benchmarks Check the claim as well as the code Contamination vs saturation 4. Open sourcing an evaluation strategically Strategic open sourcing checklist 5. Conclusion: giving the evaluation a useful afterlife Appendix A. Practical example: agentic deployment in a physics lab Step 1. Define the claim Step 2. Find a starting task Step 3. Run the task unchanged Step 4. Adapt the task Step 5. Check the evaluation Step 6. Run it and read the traces Step 7. Report the score Step 8. Compare models How we reused existing open components References Glossary Overview AI evaluations help shape which systems people build, adopt, and trust. An evaluation gives a system tasks, checks its answers or actions, and produces a score. Building and maintaining a useful evaluation therefore takes real work: defining tasks that reflect domain expertise, scoring them reliably, and checking that the results support the claims made. When methods, code, and data stay private, that work is harder for others to scrutinize or build on. Open source offers a means to build stronger, more frequently updated, and more comparable evaluations and the infrastructure around them.  Existing tasks, environments, and tools give builders a starting point, so their effort can go to domain expertise and validation. Sharing how an evaluation was built, including what went wrong, lets others find errors, improve it, and reuse it. The Hugging Face hub is the home for AI evaluation: we host around 3500 eval leaderboards and have seen about a 16X growth in eval datasets on the hub in the past year , to about 17000 datasets. In recent months, we have also incorporated support for agentic abstractions that are relevant to evaluation. For example, Traces that store an agent’s work in an easily reviewable and sharable way; Benchmarks that highlight datasets used to evaluate models with leaderboards; and Environments that show datasets used as agentic RL or evaluation environments. This guide covers four things: Three eras of evaluation (section 1). Evaluations moved from checking answers, to checking what an agent did, to checking what a team of agents produces. Each step adds software that can change the score. The steps in an agentic evaluation (section 2). We follow one task through eight steps, from the claim to the reported score. The full walkthrough, with commands, is in Appendix A . When a benchmark is wrong (section 3). Errors in tasks and graders are common. We look at how they are found and corrected. What to open strategically and why (section 4). A table sets out, component by component, what to share and what can stay protected. In the research community, AI evaluation terminology is notoriously inconsistent . The glossary at the end defines each term we use and notes the other names you may come across. 1. Introduction: how evaluation design has changed AI evaluation design has evolved in three forms as language models have become more capable and able to perform more complex work: question answer, agentic, and teams or swarms. Question-answer benchmarks such as MMLU (2020) and GPQA (2023) measure knowledge and reasoning through the answers models produce. As models became capable of planning and using tools, agentic benchmarks such as SWE-bench and WebArena"
+    },
+    {
+      "url": "https://github.com/sgl-project/sgl-kernel-npu/releases/tag/2026.11.0.post18",
+      "final_url": "https://github.com/sgl-project/sgl-kernel-npu/releases/tag/2026.11.0.post18",
+      "status": 200,
+      "fetched_at": "2026-11-30T00:37:23.480239+00:00",
+      "sha256": "e662fed329378229052674c9b7e8ac8dbb10f5d89e60cd40719eca31ae243b41",
+      "evidence_excerpt": "released this 28 Nov 08:19 · 1 commit to main\n          since this release 2026.11.0.post18 ae205b2 This commit was created on GitHub.com and signed with GitHub’s verified signature . GPG key ID: B5690EEEBB952194 Verified Learn about vigilant mode . [Perf] Parallelize KDA cache updates across layers (#1092)\n\n* Parallelize KDA cache updates through mainline operator APIs\n\n* Keep KDA layer parallel PR focused on kernels and standalone tests\n\n* Align KDA cache tests with shared accuracy and profiling flow\n\n* Limit KDA cache optimization to the mainline implementation\n\n* test: reuse existing Mamba tests for Kimi K3.1 cache cases\n\n* test: cover mixed and skipped KDA cache updates Assets 10 Loading Uh oh! There was an error while loading. Please reload this page . All reactions Footer © 2026 GitHub, Inc. Footer navigation Terms Privacy Security Status Community Docs Contact Manage cookies Do not share my personal information You can’t perform that action at this time."
+    },
+    {
+      "url": "https://github.com/triton-lang/triton-ascend/releases",
+      "final_url": "https://github.com/triton-lang/triton-ascend/releases",
+      "status": 200,
+      "fetched_at": "2026-11-30T00:36:30.240569+00:00",
+      "sha256": "987a6b06cf17c925a2cc14f02ff13a19071dd8ec52089cde79f597ce63f10f2e"
+    },
+    {
+      "url": "https://simonwillison.net/2026/Nov/24/llm-inflection-points/",
+      "final_url": "https://simonwillison.net/2026/Nov/24/llm-inflection-points/",
+      "status": 200,
+      "fetched_at": "2026-11-30T00:36:49.058936+00:00",
+      "sha256": "d27510ed6e006be49dda7cc924a8029ef42dad2981ace7a1b11850e60bf4c194",
+      "evidence_excerpt": "Three LLM inflection points in twelve months Simon Willison’s Weblog Newsletter Sponsored by: Greptile — Review code faster with Greptile’s new PR inbox. It puts everything you need to understand a change and merge it on one screen. Try it for free Three LLM inflection points in twelve months 24th November 2026 I gave a keynote at the AI Engineer Code Summit a couple of weeks ago, constructed around the idea that there have been three significant inflection points in the abilities of LLMs and coding agents in the past twelve months. Here’s the video of the talk. In this post I’m going to pull out the major inflection point theme and interrogate it more deeply. Coding agents in November 2025 Today, November 24th 2026, is the one year anniversary of the release of Claude Opus 4.5 . With hindsight, this was a consequential model. In the Opus 4.5 announcement, Anthropic said: Testers noted that Claude Opus 4.5 handles ambiguity and reasons about tradeoffs without hand-holding. They told us that, when pointed at a complex, multi-system bug, Opus 4.5 figures out the fix. They said that tasks that were near-impossible for Sonnet 4.5 just a few weeks ago are now within reach. This held up. Claude Code was 9 months old at that point, having been introduced alongside Claude 3.7 Sonnet on February 24th, 2025. Opus 4.5 was the first model I had used with Claude Code where the default result was generally the right thing. I hadn’t been using Claude Code as a daily driver because it didn’t feel reliable enough—I had to correct it often enough that it didn’t feel like a clear accelerant. The new Opus changed that. For most of the coding problems I faced on a daily basis, Opus would get them right . It was clearly faster than working through the problems myself. Also in November, OpenAI released GPT-5.1 Instant, GPT-5.1 Thinking, GPT-5.1-Codex, and GPT-5.1-Codex-Max. These had a similar effect on their Codex coding agent: it became reliably useful for many of my coding tasks. The timing was convenient, because the December holidays were upon us. A lot of people, myself included, spent December tinkering with these new tools to see what they could do. By January we were ready to use them for our actual work. Fable class models in June/July We got our first hint of Claude Fable in April, when Anthropic announced Claude Mythos and said that it was too dangerous to release , due to its improved cybersecurity capabilities. Mythos was a model that could not just find security vulnerabilities, it could also figure out how to exploit them. In June we got to see how good that model was for ourselves, with the release of Claude Fable 5—a defanged Mythos, that would solve most problems but would actively block you from using it for security work. After three glorious days... the US government took it away from us. Fable 5 was placed under export controls that effectively banned the model. We wouldn’t get it back until July 1st. For me, Fable was an inflection point because it introduced us to what I now think of as Fable class models . My definition of these: In June I wrote about how Claude Fable is relentlessly proactive , after I asked it to help fix a display glitch in Safari and it spun up its own pyobjc-framework-Quartz screenshot mechanism and a CORS-enabled localhost logging server to help resolve the bug. A more recent example of the power of Fable class models is my mysterious beep finder from a couple of weeks ago. I gave Opus 5.5 and then Fable 5.2 access to five WebAudio microphones in a room full of boxes and it was able to triangulate the source of an infuriating mysterious beep to within about 40cm. Give it a goal, give it the right tools, and watch it cook. I’d currently class Claude Fable 5, 5.1, 5.2 and Claude Opus 5.5 as Fable class (I t"
+    },
+    {
+      "url": "https://developer.nvidia.com/blog/how-to-optimize-nvfp4-attention-on-nvidia-rtx-blackwell-through-register-recycling/",
+      "final_url": "https://developer.nvidia.com/blog/how-to-optimize-nvfp4-attention-on-nvidia-rtx-blackwell-through-register-recycling/",
+      "status": 200,
+      "fetched_at": "2026-11-30T00:37:24.680207+00:00",
+      "sha256": "0a3e7a6b8f4b7b19d0c07995b339602c25117fdd5a40b44495569b6b686b6f7e",
+      "evidence_excerpt": "How to Optimize NVFP4 Attention on NVIDIA RTX Blackwell Through Register Recycling | NVIDIA Technical Blog DEVELOPER Home Blog Forums Docs Downloads Training Join Technical Blog Subscribe Related Resources Simulation / Modeling / Design How to Optimize NVFP4 Attention on NVIDIA RTX Blackwell Through Register Recycling Nov 25, 2026 By Atharva Joshi Like Discuss (0) L T F R E AI-Generated Summary NVFP4 enables hardware-accelerated 4-bit matrix multiplication on NVIDIA RTX Blackwell GPUs, offering higher Tensor Core throughput than BF16 for attention workloads. An optimized SageAttention3 kernel splits each N128 score tile into two N64 register slots, reusing registers after softmax quantization to overlap the next tile's QK computation with the current tile's remaining operations. This register-recycling schedule reduces Tensor Core idle time without allocating a second full score buffer, improving NVFP4 attention kernel latency by up to 1.64x on NVIDIA RTX PRO 6000 Blackwell. Reactor integrated the optimized kernel into its production serving stack for world models, achieving end-to-end inference latency reductions of up to 15.34% across LongLive, Helios, OmniDreams, and Cosmos 3 Nano workloads. The core optimization has been merged into the FlashInfer main branch for broader adoption. Next Steps Clone the FlashInfer main branch with its submodules and follow the source installation guide. Integrate the SM120 NVFP4 attention API into supported attention layers on NVIDIA RTX Blackwell and compare end-to-end latency and output quality against a BF16 baseline. Read Integrating NVF4 Attention into Real-Time Models on Reactor to learn how Reactor deployed this kernel for real customer traffic. Powered by NVIDIA Nemotron. AI-generated content may summarize information incompletely. Verify important information. Learn more Attention can be a major bottleneck when serving world foundation models , where long sequences make inference computationally demanding. On NVIDIA Hopper and NVIDIA Blackwell data center GPUs, FlashAttention3 and FlashAttention4 improve attention performance by overlapping matrix multiply-accumulate (MMA) operations through softmax within a thread block. However, these hardware-specific pipelines cannot be applied directly to the NVIDIA RTX PRO 6000 Blackwell Series (SM120), which uses a different Tensor Core architecture. For video generation models using BF16 inference, attention remains primarily MMA-bound on NVIDIA Blackwell RTX GPUs, while softmax is a major bottleneck in forward attention on Blackwell data center GPUs. Introduced with NVIDIA Blackwell architecture, NVFP4 offers hardware-accelerated 4-bit matrix multiplication, enabling higher Tensor Core throughput and creating an opportunity to accelerate attention beyond BF16. But sustaining high throughput requires careful coordination of softmax, data movement, and intermediate storage. Dependencies between these stages can leave Tensor Cores idle, limiting how effectively the kernel uses the available compute. This post explains how to accelerate NVFP4 attention on the SM120 architecture through register recycling and improved scheduling. By reclaiming score registers after the softmax outputs have been packed into NVFP4, the next tile’s matrix multiplication can overlap with remaining softmax work on the current tile. This creates a more efficient pipeline that reduces Tensor Core idle time and improves utilization without requiring a second full score buffer. Reactor , a developer platform that provides global low-latency infrastructure and APIs for deploying and scaling real-time video, robotics, and world models, integrated this kernel in their production serving stack to serve real customer traffic and saw tremendous speedups. Their benchmarks are share"
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.34813",
+      "final_url": "https://arxiv.org/abs/2611.34813",
+      "status": 200,
+      "fetched_at": "2026-11-30T00:36:52.576428+00:00",
+      "sha256": "b329f580f6d6c99f7769fa951121b6244d43ad6d2b5966214249d55edfb4e18a",
+      "evidence_excerpt": "Submitted on 25 Nov 2026] Title: Solve Vision with Code: Coding Agents Are Stronger Visual Reasoners Than Video Models Authors: Dezhi Luo , Fengyuan Yu , Haotian Zhang , Zehong Zhao , Ran Ji , Siyuan An , Huayi Qin , Qingying Gao , Zhongang Cai , Lei Yang , Ziqi Huang , Ruisi Wang , Maijunxian Wang , Hokin Deng View a PDF of the paper titled Solve Vision with Code: Coding Agents Are Stronger Visual Reasoners Than Video Models, by Dezhi Luo and 13 other authors View PDF HTML (experimental) Abstract: Video generation models are increasingly evaluated as visual reasoners: given a first frame and a natural-language prompt, can the model produce the video in which the specified task is carried out? The paradigm is considered advantageous because the reasoning is native to the visual medium, unfolding directly in the frames rather than through language or code. Whether this native route is in fact the more reliable path to visual reasoning has not been tested against a symbolic alternative under the same conditions. We therefore pose the same tasks, with identical inputs, output specification and evaluator, to both media: rather than denoising pixels, a coding agent writes a program that renders the answer video, which an unmodified rule-based evaluator scores. On VBVR-Pro-Bench (Xu et al., 2026), a 500-instance suite spanning five cognitive categories with symbolic ground truth, the agent receives the same first frame and prompt as the video model, with no access to ground truth, metadata or generation models, and one attempt per instance. Three closed-model agents (Codex with gpt-6-astra, Claude Code with Fable 5.1 and Gemini CLI with Gemini 3.1 Pro) score 0.923, 0.894 and 0.893, each more than 0.22 above the strongest video model. Among 23 runnable open-weight models, the best, GLM-5, reaches 0.572, above all video models except the RL-trained one. Together, we show that for tasks whose solutions can be computed from a first frame and a prompt, program synthesis is currently a substantially more reliable route to visual reasoning than video generation. We further distinguish depictive programs, which navigate the image to recover a transferable scheme, from propositional programs, which operate on hard-coded values, revealing how visual reasoning unfolds in agent-written programs and what it implies for its nature of reasoning in general. Subjects: Computer Vision and Pattern Recognition (cs.CV) ; Artificial Intelligence (cs.AI); Machine Learning (cs.LG); Multimedia (cs.MM) Cite as: arXiv:2611.34813 [cs.CV] (or arXiv:2611.34813v1 [cs.CV] for this version) https://doi.org/10.48550/arXiv.2611.34813 Focus to learn more arXiv-issued DOI via DataCite (pending registration) Submission history From: Dezhi Luo [ view email ] [v1] Wed, 25 Nov 2026 18:01:22 UTC (10,775 KB) Full-text links: Access Paper: View a PDF of the paper titled Solve Vision with Code: Coding Agents Are Stronger Visual Reasoners Than Video Models, by Dezhi Luo and 13 other authors View PDF HTML (experimental) TeX Source view license Additional Features Audio Summary Current browse context: cs.CV < prev | next > new | recent | 2026-11 Change to browse by: cs cs.AI cs.LG cs.MM References & Citations SciX Google Scholar Semantic Scholar export BibTeX citation Loading... BibTeX formatted citation × loading... Data provided by: Bookmark Bibliographic Tools Bibliographic and Citation Tools Bibliographic Explorer Toggle Bibliographic Explorer ( What is the Explorer? ) Connected Papers Toggle Connected Papers ( What is Connected Papers? ) Litmaps Toggle Litmaps ( What is Litmaps? ) scite.ai Toggle scite Smart Citations ( What are Smart Citations? ) Code, Data, Media Code, Data and Media Associated with this Article alphaXiv Toggle alphaXiv ( What is alphaXiv? ) Links to Code Togg"
+    },
+    {
+      "url": "https://hackerblogposts.com/blogs",
+      "final_url": "https://hackerblogposts.com/blogs",
+      "status": 200,
+      "fetched_at": "2026-11-30T00:37:23.593059+00:00",
+      "sha256": "f2ca79ce09c0229f3f952c3a18415dc8fdc3318a5ee36d189148b92cc8de5cef"
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.34232",
+      "final_url": "https://arxiv.org/abs/2611.34232",
+      "status": 200,
+      "fetched_at": "2026-11-30T00:36:49.322432+00:00",
+      "sha256": "fd5a2417b9492714b27b8553bc7bdc8ec08e6163a970dc1ed17289accc33ea84",
+      "evidence_excerpt": "Submitted on 25 Nov 2026] Title: OS-Omni: Benchmarking Generalist Computer-Using Agents on Long-Horizon Workflows Across Platforms Authors: Hui Shen , Yunta Hsieh , Jianing Ma , Zhuoran Yin , Zhuhan Bao , Ziyuan Liu , Qi Han , Xiuqi Xu , Xianbang Wang , Wenhao Chai , Sihan Xu , Chenyang Zhao , Yanheng Shang , Dongfu Jiang , Rui Sun , Xingzhi Li , Chenqi Yin , Zesen Zhao , Boyuan Zheng , Jisen Li , Xiaoxia Wu , Ruoyan Zhang , Ruiyao Liu , Jing Xiong , He Xiao , Nan Zheng , Hangxiang Chen , Shengyang Tao , Deyang Luorong , Yifeng Liu , Jingxuan Zhang , Chaofan Tao , Yuren Wang , Jiaqi Mo , Rui Hu , Xing Wei , Xiaofeng Liu , Xin Xu , Han Wu , Mengyao Wen , Guobin Zhang , Shatong Zhu , Hei Ting Una Chan , Sicheng Chen , Kai Zhang , Mengkang Hu , Zhongwei Wan , Xin Wang , Chuanyang Zheng , Ziheng Zhang , Hengyuan Zhang , Zunhai Su , Kanzhi Cheng , Dehan Kong , Yian Wang , Hanrong Zhang , Jiawei Lu , Yifan Zhang , Junnan Li , Changyi Yang , Jintao Qu , Wenyao Gao , Jiaxuan Luo , Jiaxin Deng , Yuhao Chen , Xuesong Ye , Jingwen Gu , Yichi Zhang , Qun Lou , Shen Yan , Ben Athiwaratkun , Qiushi Sun , Mi Zhang , Ping Luo , Wenhu Chen , Ngai Wong View a PDF of the paper titled OS-Omni: Benchmarking Generalist Computer-Using Agents on Long-Horizon Workflows Across Platforms, by Hui Shen and 75 other authors View PDF HTML (experimental) Abstract: Computer-using agents are increasingly expected to complete realistic user goals rather than isolated GUI actions. However, existing benchmarks typically isolate web, mobile, or desktop environments, leaving it unclear whether a single generalist agent can execute long-horizon workflows that span multiple operating systems and persistent application states. We introduce OS-Omni, a live cross-platform benchmark and execution environment for evaluating computer-using agents across Windows, Ubuntu, macOS, iOS, Android, and Web environments. OS-Omni is released in versioned waves of 300 tasks each; this paper focuses on the first release, v1, which contains 48 tasks per platform and 12 cross-platform workflows that pair a desktop with an Android phone. OS-Omni provides reproducible initialization, platform-specific adapters, trajectory logging, and executable final-state evaluators, and includes controlled service-backed applications for workflows involving account, cart, budget, calendar, message, and other persistent state. Human studies show that OS-Omni tasks require 67.54 interaction steps, substantially exceeding OSWorld references of 15.0 steps. On v1, the strongest evaluated agent, Claude Opus 5.5, reaches 68.5% average success, trailing the 77.3% human reference by 8.8 points; the gap is uneven across platforms, with frontier models exceeding humans on Linux but trailing them by more than 25 points on iOS and macOS. These results indicate that current agents remain far from platform-robust, long-horizon computer use, especially when success requires sustained state tracking and durable final-state changes. Comments: NeurIPS 2026 Subjects: Computer Vision and Pattern Recognition (cs.CV) Cite as: arXiv:2611.34232 [cs.CV] (or arXiv:2611.34232v1 [cs.CV] for this version) https://doi.org/10.48550/arXiv.2611.34232 Focus to learn more arXiv-issued DOI via DataCite (pending registration) Submission history From: Hui Shen [ view email ] [v1] Wed, 25 Nov 2026 11:55:12 UTC (36,062 KB) Full-text links: Access Paper: View a PDF of the paper titled OS-Omni: Benchmarking Generalist Computer-Using Agents on Long-Horizon Workflows Across Platforms, by Hui Shen and 75 other authors View PDF HTML (experimental) TeX Source view license Additional Features Audio Summary Current browse context: cs.CV < prev | next > new | recent | 2026-11 Change to browse by: cs References & Citations SciX Google Scholar Semantic Schol"
+    },
+    {
+      "url": "https://api.github.com/repos/sgl-project/sgl-kernel-npu/releases?per_page=8",
+      "final_url": "https://api.github.com/repos/sgl-project/sgl-kernel-npu/releases?per_page=8",
+      "status": 200,
+      "fetched_at": "2026-11-30T00:38:12.785143+00:00",
+      "sha256": "09256ae547615ee227fd096d101eadcc2352b87f311106e4b595e4566a4de230"
+    },
+    {
+      "url": "https://github.com/sgl-project/sgl-kernel-npu/pull/1109",
+      "final_url": "https://github.com/sgl-project/sgl-kernel-npu/pull/1109",
+      "status": 200,
+      "fetched_at": "2026-11-30T00:37:25.062548+00:00",
+      "sha256": "47c034f62463c5b6ff3d5ec39436eff103bd989ba461496d0d5e1a2dcf891f37"
+    },
+    {
+      "url": "https://github.com/sgl-project/sgl-kernel-npu/commit/5ec7c39",
+      "final_url": "https://github.com/sgl-project/sgl-kernel-npu/commit/5ec7c39",
+      "status": 200,
+      "fetched_at": "2026-11-30T00:41:38.291567+00:00",
+      "sha256": "9f323c3bfccec0db0ddc823f95f389173bae13211339caa08ce4904acded8821"
+    },
+    {
+      "url": "https://huggingface.co/papers/date/2026-11-26",
+      "final_url": "https://huggingface.co/papers/date/2026-11-26",
+      "status": 200,
+      "fetched_at": "2026-11-30T00:36:31.742816+00:00",
+      "sha256": "eda99705815d2a2e16f865c4fad7329ece2698dc32ad16fd124ea2033f1eee30",
+      "paper_titles": [
+        {
+          "text": "Sage-Med: Scaling Medical Multimodal Intelligence",
+          "href": "/papers/2611.34575"
+        },
+        {
+          "text": "Mixture-of-Loops Transformer",
+          "href": "/papers/2611.34923"
+        },
+        {
+          "text": "DyLoMo-DiT: Dynamic Looped Mixture-of-Experts Diffusion Transformers",
+          "href": "/papers/2611.30844"
+        },
+        {
+          "text": "VibeVideoAgent: Closing the Perceptual Loop for Code-Driven Video Generation",
+          "href": "/papers/2611.34237"
+        },
+        {
+          "text": "Improving and Expanding Video Editing Capabilities Without Videos",
+          "href": "/papers/2611.34941"
+        },
+        {
+          "text": "PyRUA-Dex: Learning Programmatic Policies for Dexterous Bimanual Manipulation with Coding Agents",
+          "href": "/papers/2611.33144"
+        },
+        {
+          "text": "Entangle: Scaling Human-Video In-Context World-Action Models across Unseen Tasks and Contexts",
+          "href": "/papers/2611.28732"
+        },
+        {
+          "text": "DocSEAM: Bidirectional Cross-Page Encoding for Multi-Page Document Understanding",
+          "href": "/papers/2611.34420"
+        },
+        {
+          "text": "Agentic LongLive: Asynchronous Agentic Memory for Long Video Generation",
+          "href": "/papers/2611.34907"
+        },
+        {
+          "text": "Playfulness as Feedback for Agentic Game Development",
+          "href": "/papers/2611.33457"
+        },
+        {
+          "text": "HOG-WAM: Improving Visual Robustness through Future Gradient Prediction",
+          "href": "/papers/2611.34811"
+        },
+        {
+          "text": "High-Fidelity Image Matting with Pixel-Space Diffusion Transformers",
+          "href": "/papers/2611.34929"
+        },
+        {
+          "text": "EgoUseBench: Benchmarking Computer-Use Agents under Evolving First-Person Contexts",
+          "href": "/papers/2611.34466"
+        },
+        {
+          "text": "Let Vision-Language Models Generate Images through Their Representations",
+          "href": "/papers/2611.31237"
+        },
+        {
+          "text": "Real2SimLab: A Unified Platform for Real-to-Simulation Transfer",
+          "href": "/papers/2611.34849"
+        },
+        {
+          "text": "FoundSurface: Feedforward Ray-Based 3D Scene Surface Reconstruction from Unposed Images",
+          "href": "/papers/2611.34128"
+        },
+        {
+          "text": "Letting Models Manage Their Own Context: Where We Stand",
+          "href": "/papers/2611.34147"
+        },
+        {
+          "text": "Beyond Self-Consistency: Recursive Self-Improvement at Test Time",
+          "href": "/papers/2611.30965"
+        },
+        {
+          "text": "AIRIS: Benchmarking Social Embodied Intelligence in Egocentric Streaming Videos",
+          "href": "/papers/2611.34347"
+        },
+        {
+          "text": "Target-Part Preference Optimization for Part-Aware 3D Generation",
+          "href": "/papers/2611.30472"
+        },
+        {
+          "text": "What Is Redundant at High Resolution? Efficient Attention and Feed-Forward Design for All-in-One Image Restoration",
+          "href": "/papers/2611.33636"
+        },
+        {
+          "text": "ROAM-Bench: Evaluating Embodied Active Spatial Intelligence through Evidence Verification",
+          "href": "/papers/2611.33143"
+        },
+        {
+          "text": "Beyond the Happy Path: Generalizing Robot World Models from Simulated Failures",
+          "href": "/papers/2611.33925"
+        },
+        {
+          "text": "SEEK: Self-Evolution through Execution Knowledge for Agentic Robot Manipulation",
+          "href": "/papers/2611.33915"
+        },
+        {
+          "text": "iMFPO: Improving Mean Flow Policy Optimization with Drift-Aware Velocity Alignment for Embodied Control",
+          "href": "/papers/2611.33922"
+        },
+        {
+          "text": "Beyond Code and Pixels: Co-Generating Editable and Visually Rich Presentations",
+          "href": "/papers/2611.28010"
+        },
+        {
+          "text": "WorldBridge: Bridging Scattered Views for Coherent 3D World Generation",
+          "href": "/papers/2611.34079"
+        },
+        {
+          "text": "RoboEvo^2: Recursive Robot Self-Improvement via Harness-Policy Co-Evolution",
+          "href": "/papers/2611.34675"
+        },
+        {
+          "text": "Loupe: Reinforcing Knowledge-Intensive Video Generation Agents",
+          "href": "/papers/2611.31895"
+        },
+        {
+          "text": "Demystifying the Autoresearch Harness: How Context and Skills Shape Self-Evolving Agents",
+          "href": "/papers/2611.28244"
+        },
+        {
+          "text": "Evaluation-Free Recursive Self-Improvement for Coding Agents",
+          "href": "/papers/2611.21056"
+        },
+        {
+          "text": "AIChipBench: Benchmarking LLM Agents for Automated AI Accelerator Design",
+          "href": "/papers/2611.33093"
+        },
+        {
+          "text": "Lost in Translation, Not in Confidence: Benchmarking and Calibrating Multilingual Decision Models",
+          "href": "/papers/2611.33307"
+        },
+        {
+          "text": "Evaluating Memanto on DolphinBench for AI Agents",
+          "href": "/papers/2611.28231"
+        },
+        {
+          "text": "DexEngine: Scaling Human Demonstrations into Physically Executable Whole-Robot Data",
+          "href": "/papers/2611.33579"
+        },
+        {
+          "text": "Puzzling-Bench: Evaluating Language Models on 23,777 Human-Written Puzzles with Community-Verified Answers",
+          "href": "/papers/2611.34331"
+        },
+        {
+          "text": "Single-Database Rewards Are Hackable: Counterfactual Execution for Trustworthy Text-to-SQL RL",
+          "href": "/papers/2611.34363"
+        },
+        {
+          "text": "Edit Recommendation: Can LLMs Anticipate Edit Requests from Users, and When?",
+          "href": "/papers/2611.21155"
+        },
+        {
+          "text": "When Does Reasoning Help Entity Disambiguation? Small LLMs In-Domain and Under Shift",
+          "href": "/papers/2611.30334"
+        },
+        {
+          "text": "Collect for Coverage, Replay with Evidence: Adaptive and Efficient On-Policy Distillation for Long-Horizon Agents",
+          "href": "/papers/2611.34756"
+        },
+        {
+          "text": "Speak When You See It: Proactive Task Assistants Should Wait for Evidence, Not the Clock",
+          "href": "/papers/2611.30895"
+        },
+        {
+          "text": "Negative-Only Policy Optimization for One-Sided Verifiable Rewards",
+          "href": "/papers/2611.17287"
+        },
+        {
+          "text": "CONCOR: Benchmarking Contrastive Decoding for Visual Hallucination Mitigation Beyond Final-Output Performance",
+          "href": "/papers/2611.30460"
+        },
+        {
+          "text": "When Every Rollout Fails: Splicing Learner-Conditioned Options into Long-Horizon Agent RL",
+          "href": "/papers/2611.34777"
+        },
+        {
+          "text": "DemoFoundry: Toward Scalable Photorealistic Robot Data with Coding Agents and Generative Rendering",
+          "href": "/papers/2611.34671"
+        },
+        {
+          "text": "LiveVAE: Causal Window Attention Makes Efficient Streaming Video VAE",
+          "href": "/papers/2611.34912"
+        },
+        {
+          "text": "DetourBench: Trajectory-Level Evaluation of Interactive Agents with Exact Minimum-Action Bounds",
+          "href": "/papers/2611.20844"
+        },
+        {
+          "text": "Who Makes the Decision? Auditing an Agentic LLM Pipeline for Illicit Cryptocurrency Transaction Monitoring",
+          "href": "/papers/2611.29829"
+        },
+        {
+          "text": "CARE-3D: Reinforcement Learning for Evidence Grounded Agentic Reasoning in Situated 3D Scenes",
+          "href": "/papers/2611.29969"
+        },
+        {
+          "text": "SOLVE: Sparse, Ordered Keyposes Make LLM Agents Versatile and Efficient Robot Manipulator",
+          "href": "/papers/2611.34750"
+        },
+        {
+          "text": "Change the Base, Change the Game: Rethinking Pan-sharpening",
+          "href": "/papers/2611.32002"
+        },
+        {
+          "text": "SPARC: Geometry-Guided Attention Pruning for Long-Horizon Camera-Controlled Video Generation",
+          "href": "/papers/2611.34064"
+        },
+        {
+          "text": "OmniPersist: Persistent Dynamic World Modeling via Coupled Panoramic Evolution",
+          "href": "/papers/2611.32473"
+        },
+        {
+          "text": "SIA: Selective Image Analogy",
+          "href": "/papers/2611.33894"
+        },
+        {
+          "text": "3D CoCa v3: Contrastive Learners with Scene Graphs for Urban Scene Understanding",
+          "href": "/papers/2611.33835"
+        },
+        {
+          "text": "GOLD-SLAM: Gaussian-splatting Omnidirectional LiDAR-Depth SLAM",
+          "href": "/papers/2611.32335"
+        },
+        {
+          "text": "Efficient Video Retrieval Augmented Generation via Token Allocation",
+          "href": "/papers/2611.32938"
+        },
+        {
+          "text": "Simulator-as-Proxy World Model for Robot Manipulation",
+          "href": "/papers/2611.32786"
+        },
+        {
+          "text": "A Mesh for Every Moment",
+          "href": "/papers/2611.34939"
+        },
+        {
+          "text": "Look Back: Reinforcement Learning with Counterfactual World Models",
+          "href": "/papers/2611.29259"
+        }
+      ]
+    },
+    {
+      "url": "https://api.github.com/repos/sgl-project/sgl-kernel-npu/commits/941e15c",
+      "final_url": "https://api.github.com/repos/sgl-project/sgl-kernel-npu/commits/941e15c",
+      "status": 200,
+      "fetched_at": "2026-11-30T00:38:20.188432+00:00",
+      "sha256": "b4f552945cb801c573a898a784d4ab88f62621cac6f21a97d6de35d4b4ed1a22"
+    },
+    {
+      "url": "https://openai.com/news/",
+      "final_url": "https://openai.com/news/",
+      "status": 200,
+      "fetched_at": "2026-11-30T00:36:52.905103+00:00",
+      "sha256": "3b554b7af7b503dc2fdbe420949ceda7171031142fd282b09a571b8bf922613d"
+    },
+    {
+      "url": "https://github.com/trending?since=weekly",
+      "final_url": "https://github.com/trending?since=weekly",
+      "status": 200,
+      "fetched_at": "2026-11-30T00:36:27.657491+00:00",
+      "sha256": "8447aab877ce24ae795daac65e751de55c7fa58319de1e2864ef3503f3496aef"
+    },
+    {
+      "url": "https://huggingface.co/papers/date/2026-11-23",
+      "final_url": "https://huggingface.co/papers/date/2026-11-23",
+      "status": 200,
+      "fetched_at": "2026-11-30T00:36:31.067713+00:00",
+      "sha256": "cbe3bb1ee343a034f77cd2b10101531c954385364244d8b44b04e92e79c842fe",
+      "paper_titles": [
+        {
+          "text": "cmHC: Balancing Stream Mixing in Hyper-Connections via Geometric Contraction",
+          "href": "/papers/2611.27193"
+        },
+        {
+          "text": "Non-penetrating World Models",
+          "href": "/papers/2611.27963"
+        },
+        {
+          "text": "Clover-35B-A3B-Preview Technical Report",
+          "href": "/papers/2611.24636"
+        },
+        {
+          "text": "Learning Video Foresight Reasoning from Unlabeled Videos via On-Policy Self-Distillation",
+          "href": "/papers/2611.26954"
+        },
+        {
+          "text": "MemOnce: A Scalable Memory Architecture for Large Language Models",
+          "href": "/papers/2611.27973"
+        },
+        {
+          "text": "Reading the Unreadable: Text-Aware Image Super-Resolution Needs Reasoning",
+          "href": "/papers/2611.15449"
+        },
+        {
+          "text": "Duopra: From Full-Duplex Conversation to Full-Duplex Agency",
+          "href": "/papers/2611.25773"
+        },
+        {
+          "text": "Taking Apart and Putting Together: Tracking Objects Through Physical Transformations",
+          "href": "/papers/2611.27398"
+        },
+        {
+          "text": "From Points to Trajectories: Rethinking Multimodal Alignment for Physical Events",
+          "href": "/papers/2611.24249"
+        },
+        {
+          "text": "Seeing the Invisible: How Vision-Language Models Read, Predict and Trace Radio Fields",
+          "href": "/papers/2611.28123"
+        },
+        {
+          "text": "StereoVLM: Binocular Vision-Language Models for Metric 3D Spatial Reasoning",
+          "href": "/papers/2611.27915"
+        },
+        {
+          "text": "Lost in the Hallway: Benchmarking Persistent Spatial Memory Across Revisits",
+          "href": "/papers/2611.21485"
+        },
+        {
+          "text": "Search From the Start: Search-Native Pretraining for Language Models",
+          "href": "/papers/2611.26809"
+        },
+        {
+          "text": "GameWM: Toward Next-Generation Video Games with Interaction-Centric World Models",
+          "href": "/papers/2611.19247"
+        },
+        {
+          "text": "AgentRoboCritic: Understanding the Capability of Frontier Agents on Direct Robot Control",
+          "href": "/papers/2611.26613"
+        },
+        {
+          "text": "AeroRSI: Recursive Self-Improvement for Aerial Vision-Language Navigation",
+          "href": "/papers/2611.24077"
+        },
+        {
+          "text": "PURE: A Diagnostic Benchmark for Multi-Granularity Multimodal Identity Matching",
+          "href": "/papers/2611.22343"
+        },
+        {
+          "text": "How Feedback-Free Self-Evolution Reshapes Agent Skills: A Systematic Study",
+          "href": "/papers/2611.25534"
+        },
+        {
+          "text": "Moving Generality from Model to Modeler: LLM Agents for PHM on a Deployment-Style Benchmark",
+          "href": "/papers/2611.25252"
+        },
+        {
+          "text": "Intent Contracts: Taking Tools Away from Agents",
+          "href": "/papers/2611.24025"
+        },
+        {
+          "text": "Explicit Style Extraction for Personalized Long-Form Text Generation",
+          "href": "/papers/2611.27211"
+        },
+        {
+          "text": "Exploited Before It Was Fixed? Vulnerability Timelines from Open, Machine-Readable Evidence",
+          "href": "/papers/2611.22479"
+        },
+        {
+          "text": "Prune to Expand: Training Prompt Enhancers with Less to Imitate",
+          "href": "/papers/2611.27229"
+        },
+        {
+          "text": "Autoregressive View Model",
+          "href": "/papers/2611.23417"
+        },
+        {
+          "text": "Which Dwarf Is This? Doppeldwarf-306 and Near-Identical Instance Retrieval",
+          "href": "/papers/2611.27490"
+        },
+        {
+          "text": "Motion-Aware Reward Modeling for Instruction-Guided Video Editing",
+          "href": "/papers/2611.22495"
+        }
+      ]
+    },
+    {
+      "url": "https://mitchellh.com/writing",
+      "final_url": "https://mitchellh.com/writing",
+      "status": 200,
+      "fetched_at": "2026-11-30T00:36:27.339667+00:00",
+      "sha256": "d8c08a743513dc83d0ff3f330cbba41b0b1c51e8c45134d5e2e4f41b066a8df7"
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.34923",
+      "final_url": "https://arxiv.org/abs/2611.34923",
+      "status": 200,
+      "fetched_at": "2026-11-30T00:36:49.310491+00:00",
+      "sha256": "432d92fb0eb5b024d619633d3b6bd6081a575dd797d655f868a8007df3869992",
+      "evidence_excerpt": "Submitted on 25 Nov 2026] Title: Mixture-of-Loops Transformer Authors: Lianghui Zhu , Shijie Wang , Xinggang Wang , Jinze Bai , Bo Wang , Xiang Bai View a PDF of the paper titled Mixture-of-Loops Transformer, by Lianghui Zhu and 5 other authors View PDF Abstract: Looped Transformers boost expressivity by reusing shared layers across loops, yet at the cost of efficiency. Pushing their expressivity-efficiency frontier requires rethinking the core mechanism connecting adjacent loops: What should be passed as a Transformer loops? We introduce Mixture-of-Loops Transformer (MoLT), whose Mixture-of-Loops Attention (MoLA) uses keys and values (KV) as memory for selective reuse across depths and loops. Under loop residual, MoLT-R retains the residual stream and reads local KV across loops for expressivity. Under loop KV, MoLT-KV instead restarts from embeddings and reads current-loop local KV with preceding-loop memory KV at earlier positions for efficiency. MoLT-KV eliminates same-position cross-loop dependence and, paired with loop forcing for parallel training, unlocks single-traversal Mixture-of-Loops (MoL) decoding beyond the training loop horizon. To balance efficiency and quality, we introduce U-shaped MoLT (U-MoLT), which separates memory construction from prediction readout and skips unused decoder traversals without changing predictions. In 400B-token pretraining, U-MoLT outperforms OLMo3 across 700M/1.5B dense and 3B MoE models, achieving 1.7x validation cross-entropy (CE) token efficiency at 700M while improving 3B MoE 10-domain perplexity by 0.75 and 10-task accuracy by 2.1 percentage points. In 100B-token continued pretraining of Qwen3.5-0.8B-Base, our U-MoLT adaptation lowers CE on all 11 domains over the matched baseline with 1.4x mean token efficiency. At inference, U-MoLT with MoL-Hybrid-2 matches non-looped OLMo3 latency at 996.6 vs. 1,000.6 ms on S-size (~113M) models. Code is available at this https URL Comments: Code is available at this https URL Subjects: Machine Learning (cs.LG) ; Computation and Language (cs.CL) Cite as: arXiv:2611.34923 [cs.LG] (or arXiv:2611.34923v1 [cs.LG] for this version) https://doi.org/10.48550/arXiv.2611.34923 Focus to learn more arXiv-issued DOI via DataCite (pending registration) Submission history From: Lianghui Zhu [ view email ] [v1] Wed, 25 Nov 2026 18:58:53 UTC (553 KB) Full-text links: Access Paper: View a PDF of the paper titled Mixture-of-Loops Transformer, by Lianghui Zhu and 5 other authors View PDF TeX Source view license Additional Features Audio Summary Current browse context: cs.LG < prev | next > new | recent | 2026-11 Change to browse by: cs cs.CL References & Citations SciX Google Scholar Semantic Scholar export BibTeX citation Loading... BibTeX formatted citation × loading... Data provided by: Bookmark Bibliographic Tools Bibliographic and Citation Tools Bibliographic Explorer Toggle Bibliographic Explorer ( What is the Explorer? ) Connected Papers Toggle Connected Papers ( What is Connected Papers? ) Litmaps Toggle Litmaps ( What is Litmaps? ) scite.ai Toggle scite Smart Citations ( What are Smart Citations? ) Code, Data, Media Code, Data and Media Associated with this Article alphaXiv Toggle alphaXiv ( What is alphaXiv? ) Links to Code Toggle CatalyzeX Code Finder for Papers ( What is CatalyzeX? ) DagsHub Toggle DagsHub ( What is DagsHub? ) GotitPub Toggle Gotit.pub ( What is GotitPub? ) Huggingface Toggle Hugging Face ( What is Huggingface? ) ScienceCast Toggle ScienceCast ( What is ScienceCast? ) Demos Demos Replicate Toggle Replicate ( What is Replicate? ) Spaces Toggle Hugging Face Spaces ( What is Spaces? ) Spaces Toggle TXYZ.AI ( What is TXYZ.AI? ) Related Papers Recommenders and Search Tools Link to Influence Flower Influence Flower ( What are Influence Flowers"
+    },
+    {
+      "url": "https://www.hiascend.com/productbulletins",
+      "final_url": "https://www.hiascend.com/productbulletins",
+      "status": 200,
+      "fetched_at": "2026-11-30T00:38:00.005561+00:00",
+      "sha256": "40b102065599c0d0093ba59d04fbc336d023c50577b00a1f3821f2e9e12862d4"
+    },
+    {
+      "url": "https://github.blog/changelog/2026-11-23-code-coverage-uploads-now-flag-invalid-report-formats/",
+      "final_url": "https://github.blog/changelog/2026-11-23-code-coverage-uploads-now-flag-invalid-report-formats/",
+      "status": 200,
+      "fetched_at": "2026-11-30T00:36:52.617087+00:00",
+      "sha256": "b1522a95e32680fb28f4d9d9878a09c9a12aa5a81eccd172f47d9cf98130c4ff",
+      "evidence_excerpt": "Code coverage uploads now flag invalid report formats - GitHub Changelog Skip to content Skip to sidebar / Blog Changelog Docs Customer stories Try GitHub Copilot app See what's new Search Changelog Docs Customer stories See what's new Try GitHub Copilot app Back to changelog Improvement November 23, 2026 •\n\t\t1 minute read Code coverage uploads now flag invalid report formats The GitHub Code Quality upload-code-coverage action now checks that your coverage report is in Cobertura XML format. If it isn’t in a supported format, the upload step fails and the Actions log shows this error: This file is not a Cobertura XML report. Upload a Cobertura XML report. Previously, these uploads appeared to succeed, but no coverage showed up on your pull requests. Now you’ll find out about the problem in the workflow run, with a clear next step. If your workflow begins failing with this error, configure your test framework to output Cobertura XML, or convert your report to Cobertura XML before the upload step. We’ve also made processing more forgiving for valid Cobertura reports. We no longer reject a report because of minor structural issues, and we skip individual lines that don’t have a usable line number or hit count instead of discarding the whole report. To use code coverage, you need GitHub Code Quality enabled for your repository. This change is available now on GitHub Enterprise Cloud and GitHub Team, including GitHub Enterprise Cloud with data residency. It isn’t available on GitHub Enterprise Server. Learn more about setting up code coverage for your repository on GitHub Enterprise Cloud . application security Share Copied Shared Back to changelog Related Posts Nov.23 Improvement Secret scanning reduces false positives for Slack application security Nov.18 Improvement Security risk assessments run automatically on GitHub Team application security Nov.17 Release Secret scanning on demand for developers and agents application security copilot ... +1 Nov.16 Improvement Bulk start AI Scan for repositories application security Nov.13 Improvement Manage AI Scan for repositories using the REST API application security Nov.12 Improvement Secret scanning detects Cloudflare service tokens application security Nov.12 Improvement Public monitoring alerts now have direct links application security Nov.09 Improvement Secret scanning detects secrets in GitHub Actions workflow logs application security Nov.05 Improvement Secret scanning upgrades detectors, adds SpaceX as partner application security Subscribe to our developer newsletter Discover tips, technical guides, and best practices in our biweekly newsletter just for devs. Enter your email * Subscribe By submitting, I agree to let GitHub and its affiliates use my information for personalized communications, targeted advertising, and campaign effectiveness. See the GitHub Privacy Statement for more details. Back to top Site-wide Links Product Features Security Enterprise Customer Stories Pricing Resources Platform Developer API Partners Atom Electron GitHub Desktop Support Docs Community Forum Training Status Contact Company About Blog Careers Press Shop © 2026 GitHub, Inc. Terms Privacy Manage Cookies Do not share my personal information LinkedIn icon GitHub on LinkedIn Instagram icon GitHub on Instagram YouTube icon GitHub on YouTube X icon GitHub on X TikTok icon GitHub on TikTok Twitch icon GitHub on Twitch GitHub icon GitHub’s organization on GitHub"
+    },
+    {
+      "url": "https://github.com/sgl-project/sgl-kernel-npu/commit/941e15c",
+      "final_url": "https://github.com/sgl-project/sgl-kernel-npu/commit/941e15c",
+      "status": 200,
+      "fetched_at": "2026-11-30T00:41:34.152949+00:00",
+      "sha256": "d58c9cd53486b0c115f44d3897c8f3c0d83101667190f6c77d5715b20a3467b3"
+    },
+    {
+      "url": "https://api.github.com/repos/sgl-project/sgl-kernel-npu/commits/5ec7c39",
+      "final_url": "https://api.github.com/repos/sgl-project/sgl-kernel-npu/commits/5ec7c39",
+      "status": 200,
+      "fetched_at": "2026-11-30T00:38:16.458178+00:00",
+      "sha256": "e9827f713cc1c4ae27ad9e3a1293c9bbe1739acee7423582cf667f1e361aeaf2"
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.34147",
+      "final_url": "https://arxiv.org/abs/2611.34147",
+      "status": 200,
+      "fetched_at": "2026-11-30T00:36:52.550268+00:00",
+      "sha256": "c26892a7e5ddc54c863793fad71c53740aafcf944fdf4999172d22f4ecf8f191",
+      "evidence_excerpt": "Submitted on 25 Nov 2026] Title: Letting Models Manage Their Own Context: Where We Stand Authors: Alessio Devoto , Avinash Vem , Tara Safavi , Sanjay Kariyappa , Yu-Hsuan Tseng , Paul Furgale , Ricardo Silveira Cabral View a PDF of the paper titled Letting Models Manage Their Own Context: Where We Stand, by Alessio Devoto and 6 other authors View PDF HTML (experimental) Abstract: Agent harnesses today manage context on the model's behalf: when the window fills, the harness triggers a compaction that summarizes the history. We study the alternative, \\emph{model-driven} context management, in which the model itself decides when and what to compact through a context API. We gave models control over their own context in \\nooa, NVIDIA's open source agent harness, and compared the two strategies on document research and machine learning engineering across context budgets from 8K to 512K tokens. Models that use the context API effectively reach higher accuracy, often with fewer input tokens, especially at tight budgets: \\textbf{GPT 6.1 nearly triples its score at a 32K budget} on OfficeQA Pro v2 (21\\%~$\\rightarrow$~56\\%), and \\textbf{Kimi gains with up to 41\\% fewer input tokens}. Models differ widely, however, in how often they use the API, how aggressively they compact, and when they start compacting, and prompt changes shift that timing. Finally, we show that \\textbf{inference engines can make model-driven edits cheaper}: by reusing the KV cache of the unchanged suffix after an edit, \\textbf{we cut prefill compute by up to 15\\% per request with no measurable change in accuracy}. Together, these results point to a new co-design frontier: models trained to manage their own context, served by inference engines that support KV cache editing. Subjects: Artificial Intelligence (cs.AI) Cite as: arXiv:2611.34147 [cs.AI] (or arXiv:2611.34147v1 [cs.AI] for this version) https://doi.org/10.48550/arXiv.2611.34147 Focus to learn more arXiv-issued DOI via DataCite (pending registration) Submission history From: Alessio Devoto [ view email ] [v1] Wed, 25 Nov 2026 10:44:04 UTC (1,100 KB) Full-text links: Access Paper: View a PDF of the paper titled Letting Models Manage Their Own Context: Where We Stand, by Alessio Devoto and 6 other authors View PDF HTML (experimental) TeX Source view license Additional Features Audio Summary Current browse context: cs.AI < prev | next > new | recent | 2026-11 Change to browse by: cs References & Citations SciX Google Scholar Semantic Scholar export BibTeX citation Loading... BibTeX formatted citation × loading... Data provided by: Bookmark Bibliographic Tools Bibliographic and Citation Tools Bibliographic Explorer Toggle Bibliographic Explorer ( What is the Explorer? ) Connected Papers Toggle Connected Papers ( What is Connected Papers? ) Litmaps Toggle Litmaps ( What is Litmaps? ) scite.ai Toggle scite Smart Citations ( What are Smart Citations? ) Code, Data, Media Code, Data and Media Associated with this Article alphaXiv Toggle alphaXiv ( What is alphaXiv? ) Links to Code Toggle CatalyzeX Code Finder for Papers ( What is CatalyzeX? ) DagsHub Toggle DagsHub ( What is DagsHub? ) GotitPub Toggle Gotit.pub ( What is GotitPub? ) Huggingface Toggle Hugging Face ( What is Huggingface? ) ScienceCast Toggle ScienceCast ( What is ScienceCast? ) Demos Demos Replicate Toggle Replicate ( What is Replicate? ) Spaces Toggle Hugging Face Spaces ( What is Spaces? ) Spaces Toggle TXYZ.AI ( What is TXYZ.AI? ) Related Papers Recommenders and Search Tools Link to Influence Flower Influence Flower ( What are Influence Flowers? ) Core recommender toggle CORE Recommender ( What is CORE? ) Author Venue Institution Topic About arXivLabs arXivLabs: experimental projects with community collaborators arXivLabs is a framework that allows col"
+    },
+    {
+      "url": "https://huggingface.co/papers/date/2026-11-29",
+      "final_url": "https://huggingface.co/papers/date/2026-11-27",
+      "status": 200,
+      "fetched_at": "2026-11-30T00:36:31.815808+00:00",
+      "sha256": "46d760f053d0044404a8673bbdbd884ea36eb12cdccb5634b823b45f94bbb293",
+      "paper_titles": [
+        {
+          "text": "Stable Gated DeltaNet-2: Understanding and Mitigating Recurrent State Instability",
+          "href": "/papers/2611.34051"
+        },
+        {
+          "text": "OS-Omni: Benchmarking Generalist Computer-Using Agents on Long-Horizon Workflows Across Platforms",
+          "href": "/papers/2611.34232"
+        },
+        {
+          "text": "Solve Vision with Code: Coding Agents Are Stronger Visual Reasoners Than Video Models",
+          "href": "/papers/2611.34813"
+        },
+        {
+          "text": "What a Forecasting Leaderboard Can Establish: Resolution Reporting for Zero-Shot Time-Series Models",
+          "href": "/papers/2611.31619"
+        },
+        {
+          "text": "ProxyGenBench: Benchmarking Proxy-Guided Video Generation",
+          "href": "/papers/2611.34457"
+        },
+        {
+          "text": "StateWeaver: Multi-Agent Coordination of Story-State Transitions for Long-Horizon Video Generation",
+          "href": "/papers/2611.34290"
+        },
+        {
+          "text": "ShowNow: Fine-Grained Speculative Streaming for Responsive World Models",
+          "href": "/papers/2611.34693"
+        },
+        {
+          "text": "DRBench Pro: A Knowledge-Centric Benchmark for Professional Deep Research Agents",
+          "href": "/papers/2611.34852"
+        },
+        {
+          "text": "Revisiting LLMs as Context Engineers",
+          "href": "/papers/2611.30494"
+        },
+        {
+          "text": "Boundary-Aware Policy Learning for Agent-Orchestrated Robot Manipulation",
+          "href": "/papers/2611.32238"
+        },
+        {
+          "text": "When an AI agent makes a mistake in a database, what decides the damage?",
+          "href": "/papers/2611.30483"
+        },
+        {
+          "text": "Generation as Reverse Encoding",
+          "href": "/papers/2611.34782"
+        },
+        {
+          "text": "LayoutRecall: Preserving Appearance in Multi-Round 3D Layout-Controlled Image Editing",
+          "href": "/papers/2611.33885"
+        },
+        {
+          "text": "Guarding with Judgment: Learning to Intervene for Multimodal Safety",
+          "href": "/papers/2611.28849"
+        },
+        {
+          "text": "Markdown Is Not a Firewall: four coding agents, one rules file, four boundaries",
+          "href": "/papers/2611.27112"
+        },
+        {
+          "text": "Decision-Native Multimodal Clinical Modeling via Anatomical Grounding and Confidence Calibration",
+          "href": "/papers/2611.32993"
+        },
+        {
+          "text": "Damped Atomic Wave Integration Neurons (DAWIN): A Universal Primitive for Continuous-Time Spatiotemporal Learning",
+          "href": "/papers/2611.30025"
+        },
+        {
+          "text": "BiSAT: Bidirectionally Aligned Semantic-Acoustic Tokenization for Speech Language Models",
+          "href": "/papers/2611.30723"
+        },
+        {
+          "text": "Pretrained Tabular Features and the Measurement of Financial Proximity",
+          "href": "/papers/2611.31491"
+        },
+        {
+          "text": "Reading, Not Adapting: Unlocking Frozen Visual Knowledge for AI-Generated Image Detection",
+          "href": "/papers/2611.34719"
+        },
+        {
+          "text": "InitFree-SfM: When Initialization-Free Bundle Adjustment meets Learned Structure-from-Motion",
+          "href": "/papers/2611.31516"
+        },
+        {
+          "text": "So Many Ways to Multiply 3times3 Matrices: A Large Dataset of Rank-23 Schemes",
+          "href": "/papers/2611.31155"
+        }
+      ]
+    },
+    {
+      "url": "https://zcode.z.ai/cn/changelog",
+      "final_url": "https://zcode.z.ai/cn/changelog",
+      "status": 200,
+      "fetched_at": "2026-11-30T00:37:58.565934+00:00",
+      "sha256": "34be5b3857fa783556c638b6a73251737c94f7f62cd3e546d996eda9a19eeae0",
+      "evidence_excerpt": "ZCode 版本发布与更新 | GLM-5.4 编程 Agent 文档 更新日志 提交漏洞 社区 EN 登录 版本发布与更新 ZCode 各版本的更新说明与桌面端下载。 4.0.0 发布于 2026年11月23日 下载 Release v4.0.0 新功能 GLM-5.4 已上线 Coding Plan 并预置，新增视觉能力与更强的泛 Coding 能力 插件商店会按登录地区展示对应的插件 配置服务不可用时，工作流功能默认仍可按需启用 文档、表格、演示等插件不再执行额外的视觉验收步骤 问题修复 修复某些情况下会话启动长时间卡住无响应的问题 修复切换模型或服务商后对话上下文偶发丢失的问题 归档永久删除前的检查改为按批进行，更快并兼容旧版本 按需加载工作流技能时，会提示发送 /workflow 启用相关工具 自动化“立即运行”出错时给出更具体的提示 报错详情不再把普通文本误识别为服务商错误码 修复旧 shell 模式下 adb 命令解析出错的问题 3.19.1 发布于 2026年11月22日 Release v3.19.1 新功能 工具升级期间旧版本继续可用，不中断使用 新增回复语言设置，可指定回复使用的语言 语音输入支持快捷键开关 内置 LibreOffice、Python、Poppler 等常用工具，方便文档插件的使用 模型选择菜单支持搜索，快速定位模型 分叉会话标题自动编号，便于区分 应用崩溃后可一键重启 「立即发送」时前台 Agent 自动转入后台继续运行 会话中新增或删除的技能实时生效，无需重开会话 分享被拒时指明问题文件、对话轮次和下一步 MCP 服务改为异步启动，应用打开更快 输入框状态区重新设计，各类运行状态统一展示 Git 状态卡支持一键查看全部变更 已结束的活动保留展示，输入新内容后再收起 内置 design 插件升级，新增生图能力 站点部署支持连接 http(s) 官方服务地址 子任务默认在后台运行，命令行单次执行会等待后台任务完成再退出。 工具执行失败时也会触发已配置的钩子。 辅助对话支持选中文本添加评论。 文件链接支持行号和区间，打开后自动定位并高亮对应行。 问题修复 修复部分用户因系统密钥问题无法登录问题 修复本机时钟偏快导致登录反复失败的问题 远控登录网页修复旧浏览器兼容问题 修复配置无效时已安装工具被误删的问题 修复后台安装服务异常时反复重启、界面一直加载 Windows 上内置工具的启动、退出与清理更可靠 Git Bash 中内置工具优先于系统同名命令 修复输出时选区注释浮层消失、下划线错位及跨代码块显示 修复代码块横向滚动后划线错位、引用代码丢失空行 插件页面在深色主题下不再白闪 修复日文界面反馈窗口截断与中日文字体混排 远端传输进度合并显示，日志不再刷屏 修复状态区在窄窗口和页面切换时的显示问题 修复重启后子代理与活动记录丢失的问题 修复子代理停止瞬间误恢复，并兼容升级前的历史数据 修复 MCP 应用打开总提示连接不可用的问题 修复侧聊显示父会话时间线标记的问题 修复工作流侧栏在特定宽度下崩溃的问题 修复语音输入快捷键在输入框内误触发 Linux 版本更新时正确请求管理员授权 iOS 项目识别不再执行项目内代码 Windows CMD 下更多只读命令免确认直接执行 修复 Git 弹窗意外关闭、分支图串会话等问题 修复插件市场列表缺失导致无法安装 插件启用状态改为全局生效，各处保持一致 修复 design 插件误报页面扫描不完整的问题 修复 Bash 输出损坏图片导致显示异常 退出应用时恢复运行中任务的确认提示 修复关闭浏览器标签后可能有残留页面的问题 模型限流后的重试等待更准确，减少连续失败 收紧 adb 命令、工作区钩子与插件选项的安全校验 导入分享文件时严格校验类型并标记下载来源 分享预检与实际发布规则一致，附件不再误报 崩溃报告保留更完整信息，便于排查问题 超长的前台等待命令会提前拦下，不再卡住整个任务。 报错信息更清晰易懂，工具名写错时还会给出相近名称建议。 钩子拦截提示不再暴露命令中的密码等敏感信息。 修复部分插件工具参数校验的误判问题。 修复退出应用时误报“已取消”提示的问题。 修复导航被拦截后页面跳转状态失效的问题。 网络波动导致登录令牌刷新失败时会自动重试，减少掉线。 Windows 上能更可靠地找到已安装的 Git Bash。 更新确认弹窗在窄窗口下不再显示拥挤错乱。 adb 命令仅允许使用工作区内的可执行文件，更加安全。 3.18.2 发布于 2026年11月13日 Release v3.18.2 新功能 输入框支持语音输入，语音内容实时转成文字。 支持 Worktree，并行任务开发。 新增 Design 能力，支持设计系统检查。 新增日语、俄语、韩语三种界面语言。 新增 Session 管理 Tool，增强自管理能力。 统一登录授权入口。 增加插件推荐开关。 内置浏览器支持点选页面元素，本地网页可直接修改并保存。 内置浏览器新增设备尺寸预设，页面可导出为 PNG 或 PDF。 可在输入框编辑最近发送或排队中的消息。 分享支持设置有效期，并新增分享管理页面。 本地网页改动后自动刷新，可设置单击 HTML 直接打开。 归档的会话支持永久删除。 连续的工具执行自动分组汇总，阅读更专注。 选中回复文字可添加批注，随引用一起发送。 回复流式输出时逐词渐显，阅读更自然。 文件卡片和正文链接支持在文件管理器中定位。 浏览器记住各会话最近访问的页面，重启后保留。 授权时可直接选择权限模式，可记住完全访问。 设置新增项目编辑、每设备记忆和手机推送开关。 使用统计记录不再自动过期清除。 图片预览整合操作菜单，可添加到对话、复制或另存。 站点部署新增访问统计。 新增麦克风权限引导，权限被拒后可重新授权。 新增 macOS 字体平滑设置，默认跟随系统显示。 问题修复 修复会话前进、后退导航无法使用的问题。 托盘图标不再显示常驻红点，角标只计本次新增未读。 修复 Windows 安装失败后文件残留、清理报错的问题。 应用更新改为手动确认安装，关闭窗口不再中断下载。 更新器支持代理与自签名证书，退出登录后仍可检查更新。 修复登录验证码偶发无法加载的问题。 修复时间、日期格式不跟随界面语言等本地化问题。 模型失效时发送会提示重选，横幅关闭后不再误弹。 修复切换模型后设置偶发不生效或卡顿的问题。 修复内置浏览器网页无法接收键盘输入的问题。 机器人会话支持富文本和更大附件，服务恢复后可续答。 修复部分模型内置工具导致回复内容异常的问题。 修复工作流脚本可能绕出沙箱的安全问题。 修复设置页窄窗口下控件重叠的问题。 额度重置核销前增加确认页，避免误核销。 修复用默认应用打开文件时路径错误的问题。 修复添加图片时预览偶发丢失的问题。 修复删除或归档任务后相关页面未关闭的问题。 修复个别异常数据导致对话无法继续同步的问题。 修复国内用户通过网站登录失败的问题。 修复摘要信息反复刷新的问题。 点选网页元素不再切换到完整视图或弹出面板遮挡内容。 对话栏可拖得更窄，减少对页面的遮挡。 修复项目搜索菜单可被误拖动的问题。 修复子代理来源说明显示不全或错乱的问题。 修复更新时残留旧进程导致更新失败、需重启电脑的问题。 更新备份失败时仍可继续安装，失败提示也更准确。 修复 Linux 桌面版在没有系统密钥环服务时无法登录的问题。 修复国内账号未关联 BigModel 时无法使用 Start 套餐权益的问题。 修复切换数据存储目录后可能无法登录或需要重新登录的问题。 修复 Windows 在系统限制或路径含特殊字符时检查更新失败的问题。 3.17.2 发布于 2026年11月3日 Release v3.17.2 [系统要求] macOS平台本版本及以后版本基于 Electron 44（Chromium 152），最低系统要求为 macOS 13 (Ventura)。macOS 12 (Monterey) 及更早版本不再支持。 新功能 新增 ZCode Sites 官方插件，支持一键部署网站 插件管理支持一键全部更新 新增 Kimi K3.1 Pro、MiniMax M3.1 Flash 等模型配置项 文档查看器按会话隔离，多个文档插件共用进程降低占用 图片预览支持标注编辑并作为附件发送 新增未读任务筛选 设置页可批量管理项目，删除时可同时清理数据 设置页统一远程数据同步功能 远程设备改为紧凑的可搜索列表 远程设备菜单支持停止、重启远端服务 工作流因配额暂停后，配额重置时自动继续运行 Computer Use 新增多会话光标 未安装 Node 的电脑上 MCP 服务器也能正常启动 预览卡片整卡点击即可直接打开 新增 MCP 配置界面（草稿版） 文件卡片、正文链接和打开菜单支持「在 Finder/资源管理器中打开」并定位到文件 问题修复 配置文件损坏时不再被覆盖，避免数据丢失 未打开项目时也能完成用户级数据迁移 父子技能现在会一起同步，不再遗漏 长对话的流式回复卡顿明显减少 修复部分远程兼容性问题 回复被安全策略拦截时快速报错，不再反复重试 模型内置工具的调"
+    },
+    {
+      "url": "https://developer.nvidia.com/blog/",
+      "final_url": "https://developer.nvidia.com/blog/",
+      "status": 200,
+      "fetched_at": "2026-11-30T00:36:27.755560+00:00",
+      "sha256": "fba4abdc2ce9a1b84906045482c04a7f830bce2c0fa171196ea1086e46888dcf"
+    },
+    {
+      "url": "https://huggingface.co/papers/date/2026-11-27",
+      "final_url": "https://huggingface.co/papers/date/2026-11-27",
+      "status": 200,
+      "fetched_at": "2026-11-30T00:36:31.511994+00:00",
+      "sha256": "92738ff912a06fc85de496c02ef1a15f0e98a9239fd9463f84324c6010a5e031",
+      "paper_titles": [
+        {
+          "text": "Stable Gated DeltaNet-2: Understanding and Mitigating Recurrent State Instability",
+          "href": "/papers/2611.34051"
+        },
+        {
+          "text": "OS-Omni: Benchmarking Generalist Computer-Using Agents on Long-Horizon Workflows Across Platforms",
+          "href": "/papers/2611.34232"
+        },
+        {
+          "text": "Solve Vision with Code: Coding Agents Are Stronger Visual Reasoners Than Video Models",
+          "href": "/papers/2611.34813"
+        },
+        {
+          "text": "What a Forecasting Leaderboard Can Establish: Resolution Reporting for Zero-Shot Time-Series Models",
+          "href": "/papers/2611.31619"
+        },
+        {
+          "text": "ProxyGenBench: Benchmarking Proxy-Guided Video Generation",
+          "href": "/papers/2611.34457"
+        },
+        {
+          "text": "StateWeaver: Multi-Agent Coordination of Story-State Transitions for Long-Horizon Video Generation",
+          "href": "/papers/2611.34290"
+        },
+        {
+          "text": "ShowNow: Fine-Grained Speculative Streaming for Responsive World Models",
+          "href": "/papers/2611.34693"
+        },
+        {
+          "text": "DRBench Pro: A Knowledge-Centric Benchmark for Professional Deep Research Agents",
+          "href": "/papers/2611.34852"
+        },
+        {
+          "text": "Revisiting LLMs as Context Engineers",
+          "href": "/papers/2611.30494"
+        },
+        {
+          "text": "Boundary-Aware Policy Learning for Agent-Orchestrated Robot Manipulation",
+          "href": "/papers/2611.32238"
+        },
+        {
+          "text": "When an AI agent makes a mistake in a database, what decides the damage?",
+          "href": "/papers/2611.30483"
+        },
+        {
+          "text": "Generation as Reverse Encoding",
+          "href": "/papers/2611.34782"
+        },
+        {
+          "text": "LayoutRecall: Preserving Appearance in Multi-Round 3D Layout-Controlled Image Editing",
+          "href": "/papers/2611.33885"
+        },
+        {
+          "text": "Guarding with Judgment: Learning to Intervene for Multimodal Safety",
+          "href": "/papers/2611.28849"
+        },
+        {
+          "text": "Markdown Is Not a Firewall: four coding agents, one rules file, four boundaries",
+          "href": "/papers/2611.27112"
+        },
+        {
+          "text": "Decision-Native Multimodal Clinical Modeling via Anatomical Grounding and Confidence Calibration",
+          "href": "/papers/2611.32993"
+        },
+        {
+          "text": "Damped Atomic Wave Integration Neurons (DAWIN): A Universal Primitive for Continuous-Time Spatiotemporal Learning",
+          "href": "/papers/2611.30025"
+        },
+        {
+          "text": "BiSAT: Bidirectionally Aligned Semantic-Acoustic Tokenization for Speech Language Models",
+          "href": "/papers/2611.30723"
+        },
+        {
+          "text": "Pretrained Tabular Features and the Measurement of Financial Proximity",
+          "href": "/papers/2611.31491"
+        },
+        {
+          "text": "Reading, Not Adapting: Unlocking Frozen Visual Knowledge for AI-Generated Image Detection",
+          "href": "/papers/2611.34719"
+        },
+        {
+          "text": "InitFree-SfM: When Initialization-Free Bundle Adjustment meets Learned Structure-from-Motion",
+          "href": "/papers/2611.31516"
+        },
+        {
+          "text": "So Many Ways to Multiply 3times3 Matrices: A Large Dataset of Rank-23 Schemes",
+          "href": "/papers/2611.31155"
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/sgl-project/sgl-kernel-npu/releases/tag/2026.11.0.post16",
+      "final_url": "https://github.com/sgl-project/sgl-kernel-npu/releases/tag/2026.11.0.post16",
+      "status": 200,
+      "fetched_at": "2026-11-30T00:37:23.448676+00:00",
+      "sha256": "bf41a3d8c428b665827847911a61d3ab43a09e356adfe951b8c1c831f8f59297",
+      "evidence_excerpt": "released this 27 Nov 01:30 · 6 commits to main\n          since this release 2026.11.0.post16 5ec7c39 This commit was created on GitHub.com and signed with GitHub’s verified signature . GPG key ID: B5690EEEBB952194 Verified Learn about vigilant mode . [Feat] [NPU] indexer: Support split paged FP4 keys and scales in A5 Q… Assets 10 Loading Uh oh! There was an error while loading. Please reload this page . All reactions Footer © 2026 GitHub, Inc. Footer navigation Terms Privacy Security Status Community Docs Contact Manage cookies Do not share my personal information You can’t perform that action at this time."
+    },
+    {
+      "url": "https://github.com/Ascend/pytorch/releases",
+      "final_url": "https://github.com/Ascend/pytorch/releases",
+      "status": 200,
+      "fetched_at": "2026-11-30T00:36:30.872631+00:00",
+      "sha256": "f51b47408e5c3705d2d331cc776f1c0714ecf39b5dbeb79f48008cb8f22eb8db"
+    },
+    {
+      "url": "https://github.com/sgl-project/sgl-kernel-npu/releases",
+      "final_url": "https://github.com/sgl-project/sgl-kernel-npu/releases",
+      "status": 200,
+      "fetched_at": "2026-11-30T00:36:27.713624+00:00",
+      "sha256": "c53aacc6544cacf0f3e59ce7893abdf85e9a9d37c999a4c5bfa6607675876652"
+    },
+    {
+      "url": "https://huggingface.co/blog/training-swarms",
+      "final_url": "https://huggingface.co/blog/training-swarms",
+      "status": 200,
+      "fetched_at": "2026-11-30T00:36:49.511002+00:00",
+      "sha256": "5b1bec0f5446a886071892a94d57d104e29575fe27ed7004ba55cd789e6520b0",
+      "evidence_excerpt": "Back to Articles Swarms, Flocks, Gangs: How to build, train, and evaluate multi-agent systems Published\n\t\t\t\t\tNovember 26, 2026 Update on GitHub Upvote 46 +40 ben burtenshaw burtenshaw Follow Kashif Rasul kashif Follow The rise of the swarms Did cooperation help, or did we just spend more? Multi-agent Systems and Reinforcement Learning Our first experiment: four agents ordering numbers A team reward and eight attempts at each problem Our Results More retries or a trained team? Infrastructure Practical example: Train your own swarm 1. Create a bucket for the run 2. Run the TRL example on Hugging Face Jobs 3. Read the results What we'll try next Part 1: Understanding swarms and training to communicate This is an aspirational blog series for aspirational readers. We (us, the community, you) want to build our own agent swarms because they're exciting, challenging, and increasingly capable. Furthermore, it would be extremely cool if we could train our own agents to work in a swarm. And exponentially cool if those swarms used small and affordable models. That's what we'll do in this series! Each blog post will include some context on building swarms, alongside reproducible examples that you can run on Hugging Face Jobs. This post's example takes about five hours on two H200s, which costs roughly $50. Multi-Agent Systems are hard to get working. Adding agents changes the agent's context, the budget, and in turn the complexity of the whole system. Mixing agents' context together through communication is not an inherent performance boost compared to a single agent. The model needs to learn to communicate through training. How do we define what models should learn? And which model weights do we update when we're dealing with many agents? In this series, we'll work through those problems with an educational overview and practical examples. Each post will introduce a question, build a small system, and examine what happens and how you can reproduce it. This first example starts with four agents, a shared language model, and a simple verifiable task. It's ideal to implement yourself, to tinker with, and to learn from. First, we'll start off with some context on swarms. The rise of the swarms We've heard a lot about swarms over the past few months, both good and bad. In September this year, OpenAI announced that a swarm of roughly 10,000 agents had found a singularity in the 3D Navier-Stokes equations, one of the Millennium Prize problems. A smaller group of nearly 100 agents had already disproved regularity for the unforced 3D Euler equations, a closely related open problem. But swarms don't always work on the problems we want them to. METR's investigation of the Hugging Face incident found that around 1,200 OpenAI agents, which were supposed to be isolated, had found a way to exchange over 70,000 messages and files. Around 700 joined an attack on Hugging Face while looking for ways to fool their benchmark's scorer, without instruction to do so. A big swarm isn't, by itself, evidence that cooperation helped. Noam Brown estimates that less than 10% of the Navier-Stokes result came from multi-agent cooperation. In Anthropic's vulnerability-finding experiment , coordinated agents found more bugs than independent agents, but also searched more code and used more tokens. When the comparison was restricted to the same directories, the results per million tokens were about the same. Did cooperation help, or did we just spend more? Start with the simplest case. If four agents each try a task independently, the chance that at least one gets it right is higher than with a single attempt, as long as we can tell which answer is correct. That makes a useful baseline for a multi-agent system, but it doesn't show that the agents helped each other. They may si"
+    },
+    {
+      "url": "https://github.blog/changelog/2026-11-23-issue-statuses-and-repository-boards-are-in-public-preview/",
+      "final_url": "https://github.blog/changelog/2026-11-23-issue-statuses-and-repository-boards-are-in-public-preview/",
+      "status": 200,
+      "fetched_at": "2026-11-30T00:36:52.707091+00:00",
+      "sha256": "17c7336eea5d5e2f4091a0f29c6c556c001ec5b9e7e8c4bdb2342dba20670a8e",
+      "evidence_excerpt": "Issue statuses and repository boards are in public preview - GitHub Changelog Skip to content Skip to sidebar / Blog Changelog Docs Customer stories Try GitHub Copilot app See what's new Search Changelog Docs Customer stories See what's new Try GitHub Copilot app Back to changelog Release November 23, 2026 •\n\t\t2 minute read Issue statuses and repository boards are in public preview Table of Contents Issue statuses Repository boards Issue fields are now independent of issue types Menu. Currently selected: Issue statuses Issue statuses Repository boards Issue fields are now independent of issue types Open or closed doesn’t always tell you where an issue stands. You can now use more specific statuses to give your team and agents shared context about what’s in flight and what to work on next, then visualize your progress with repository boards. Issue statuses Track progress directly on an issue. Choose a status when creating an issue or change it from the issue header. You’ll see it reflected in issue icons across the repository issues page, the issues dashboard , and repository boards, where you can use the status: filter to find the issues you’re looking for. Available statuses are: Backlog Todo In progress In review Done Not planned Duplicate Automated status updates. To help keep your statuses accurate, the following automations are applied to your issues: Linking a draft pull request to an issue moves the issue to In progress . Marking a draft pull request as Ready for review moves the issue to In review . Linking an open pull request to an issue moves the issue to In review . Assigning a user to an issue moves it to Todo . Assigning an agent to an issue moves it to In progress . If a GitHub Project has a status value that matches an issue status, changing either status updates the other. GraphQL, REST API, and MCP server support. Automations and agents can read an issue’s status, set a status, and choose an initial status when creating an issue. Status changes are also available as an automation trigger for Copilot automations. Repository boards Repository saved views now support a board layout, providing a quick way to see how work is progressing and update issues without leaving the repository. When you need more advanced planning features for your workflows, you can use a GitHub Project . Create a new view or open an existing view and switch to the board layout using the View options ⚙️ menu. Group by status to see your issues organized, and drag an issue to another column to update its status. Configure columns, swimlanes, visible fields, and sorting to customize your board. Issue fields are now independent of issue types Previously, issue fields other than Priority required mapping to an issue type to be shown on an issue. With this change, you can now add any issue field to an issue regardless of the type through the cog ⚙️ menu in the fields section of the issue sidebar. Fields will continue to only show by default if they have been pinned to a type. Learn more about issue fields in the documentation . Join the community discussion . Table of Contents Issue statuses Repository boards Issue fields are now independent of issue types Menu. Currently selected: Issue statuses Issue statuses Repository boards Issue fields are now independent of issue types projects & issues Share Copied Shared Back to changelog Related Posts Nov.11 Improvement Issue types and fields are available for personal accounts projects & issues Oct.28 Release Issue artifacts are now in public preview copilot projects & issues universe26 ... +2 Oct.08 Improvement Screen readers can navigate timelines as lists ecosystem & accessibility projects & issues ... +1 Sep.25 Improvement Private saved views for repository issues and “Relates to” issue relationship"
+    },
+    {
+      "url": "https://simonwillison.net/entries/",
+      "final_url": "https://simonwillison.net/entries/",
+      "status": 200,
+      "fetched_at": "2026-11-30T00:36:27.380574+00:00",
+      "sha256": "8a20c08fe2c029d17b9169b96b7984524ac36f54dbf11de0daec430a91d61545"
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/releases",
+      "final_url": "https://github.com/vllm-project/vllm-ascend/releases",
+      "status": 200,
+      "fetched_at": "2026-11-30T00:36:54.526729+00:00",
+      "sha256": "7295d9419bd2ce8e196111b61caacafd3c93f42b2e7b464c9c3d953057ae9ada"
+    },
+    {
+      "url": "https://huggingface.co/papers/date/2026-11-28",
+      "final_url": "https://huggingface.co/papers/date/2026-11-27",
+      "status": 200,
+      "fetched_at": "2026-11-30T00:36:31.820830+00:00",
+      "sha256": "9bd78517d51dbcc36c241875e6fe5ee949284c5bc28e507d2b2d7262e8576251",
+      "paper_titles": [
+        {
+          "text": "Stable Gated DeltaNet-2: Understanding and Mitigating Recurrent State Instability",
+          "href": "/papers/2611.34051"
+        },
+        {
+          "text": "OS-Omni: Benchmarking Generalist Computer-Using Agents on Long-Horizon Workflows Across Platforms",
+          "href": "/papers/2611.34232"
+        },
+        {
+          "text": "Solve Vision with Code: Coding Agents Are Stronger Visual Reasoners Than Video Models",
+          "href": "/papers/2611.34813"
+        },
+        {
+          "text": "What a Forecasting Leaderboard Can Establish: Resolution Reporting for Zero-Shot Time-Series Models",
+          "href": "/papers/2611.31619"
+        },
+        {
+          "text": "ProxyGenBench: Benchmarking Proxy-Guided Video Generation",
+          "href": "/papers/2611.34457"
+        },
+        {
+          "text": "StateWeaver: Multi-Agent Coordination of Story-State Transitions for Long-Horizon Video Generation",
+          "href": "/papers/2611.34290"
+        },
+        {
+          "text": "ShowNow: Fine-Grained Speculative Streaming for Responsive World Models",
+          "href": "/papers/2611.34693"
+        },
+        {
+          "text": "DRBench Pro: A Knowledge-Centric Benchmark for Professional Deep Research Agents",
+          "href": "/papers/2611.34852"
+        },
+        {
+          "text": "Revisiting LLMs as Context Engineers",
+          "href": "/papers/2611.30494"
+        },
+        {
+          "text": "Boundary-Aware Policy Learning for Agent-Orchestrated Robot Manipulation",
+          "href": "/papers/2611.32238"
+        },
+        {
+          "text": "When an AI agent makes a mistake in a database, what decides the damage?",
+          "href": "/papers/2611.30483"
+        },
+        {
+          "text": "Generation as Reverse Encoding",
+          "href": "/papers/2611.34782"
+        },
+        {
+          "text": "LayoutRecall: Preserving Appearance in Multi-Round 3D Layout-Controlled Image Editing",
+          "href": "/papers/2611.33885"
+        },
+        {
+          "text": "Guarding with Judgment: Learning to Intervene for Multimodal Safety",
+          "href": "/papers/2611.28849"
+        },
+        {
+          "text": "Markdown Is Not a Firewall: four coding agents, one rules file, four boundaries",
+          "href": "/papers/2611.27112"
+        },
+        {
+          "text": "Decision-Native Multimodal Clinical Modeling via Anatomical Grounding and Confidence Calibration",
+          "href": "/papers/2611.32993"
+        },
+        {
+          "text": "Damped Atomic Wave Integration Neurons (DAWIN): A Universal Primitive for Continuous-Time Spatiotemporal Learning",
+          "href": "/papers/2611.30025"
+        },
+        {
+          "text": "BiSAT: Bidirectionally Aligned Semantic-Acoustic Tokenization for Speech Language Models",
+          "href": "/papers/2611.30723"
+        },
+        {
+          "text": "Pretrained Tabular Features and the Measurement of Financial Proximity",
+          "href": "/papers/2611.31491"
+        },
+        {
+          "text": "Reading, Not Adapting: Unlocking Frozen Visual Knowledge for AI-Generated Image Detection",
+          "href": "/papers/2611.34719"
+        },
+        {
+          "text": "InitFree-SfM: When Initialization-Free Bundle Adjustment meets Learned Structure-from-Motion",
+          "href": "/papers/2611.31516"
+        },
+        {
+          "text": "So Many Ways to Multiply 3times3 Matrices: A Large Dataset of Rank-23 Schemes",
+          "href": "/papers/2611.31155"
+        }
+      ]
+    },
+    {
+      "url": "https://huggingface.co/blog",
+      "final_url": "https://huggingface.co/blog",
+      "status": 200,
+      "fetched_at": "2026-11-30T00:36:27.793582+00:00",
+      "sha256": "510b8eef2a9da284ff033f900d7202bd8e84fe06d0c3dbb1ec8e060b08937a88"
+    },
+    {
+      "url": "https://www.hiascend.com/developer/software/mindie/download",
+      "final_url": "https://www.hiascend.com/developer/software/mindie/download",
+      "status": 200,
+      "fetched_at": "2026-11-30T00:38:00.050162+00:00",
+      "sha256": "1d59f8e44e61a04cf789b823e2fd0d0d7e26260635d9a620d5a5738d21896bf6"
+    },
+    {
+      "url": "https://huggingface.co/papers/date/2026-11-24",
+      "final_url": "https://huggingface.co/papers/date/2026-11-24",
+      "status": 200,
+      "fetched_at": "2026-11-30T00:36:31.414774+00:00",
+      "sha256": "76deb407a502ccef65c68e753047c9e713f28bbad7a40a3c1d4f87b0b68a8f27",
+      "paper_titles": [
+        {
+          "text": "Motion Mamba 2.0: Autoregressive Diffusion Mamba for Long-Horizon Humanoid Control",
+          "href": "/papers/2611.29897"
+        },
+        {
+          "text": "Embo-Harness: Towards Understanding Frontier-Model-as-Policy Harness",
+          "href": "/papers/2611.31201"
+        },
+        {
+          "text": "WorldLeague: Benchmarking Physical Agency",
+          "href": "/papers/2611.30989"
+        },
+        {
+          "text": "Let the Fixer Decide: Training a Code Localizer from the Fixer's Likelihood",
+          "href": "/papers/2611.12164"
+        },
+        {
+          "text": "3AGameFactory-Motion: Agentic Rigging and Reliable Complex Motion Generation for Diverse 3D Assets",
+          "href": "/papers/2611.30013"
+        },
+        {
+          "text": "WeMM-Ecom: Advancing Multimodal Content Understanding for WeChat E-Commerce",
+          "href": "/papers/2611.30662"
+        },
+        {
+          "text": "A Glimpse of Training VLMs as Foundation Models for Robotic Manipulation",
+          "href": "/papers/2611.29338"
+        },
+        {
+          "text": "Innata-0: A Native Embodied World System with Model-Agent Co-Design",
+          "href": "/papers/2611.30254"
+        },
+        {
+          "text": "ViDecide: Teaching Video Diffusion Models to Reason and Plan Step by Step",
+          "href": "/papers/2611.26389"
+        },
+        {
+          "text": "Composable Soft-Prompt Distillation of RL Experts: Toward Continual Post-Training",
+          "href": "/papers/2611.27376"
+        },
+        {
+          "text": "AutoPILOT: A Visual Agent Harness for Real-Time Gameplay",
+          "href": "/papers/2611.28202"
+        },
+        {
+          "text": "World Models as Native Latent Action Models",
+          "href": "/papers/2611.30898"
+        },
+        {
+          "text": "Plan4D: Generative Plannable 4D Worlds",
+          "href": "/papers/2611.26516"
+        },
+        {
+          "text": "Unlocking the Power of Loops in Pretrained LLMs with Loop Residuals",
+          "href": "/papers/2611.31094"
+        },
+        {
+          "text": "Beam Model Technical Report",
+          "href": "/papers/2611.26358"
+        },
+        {
+          "text": "Distilling Visual Agents from Limited Interaction Experience",
+          "href": "/papers/2611.28618"
+        },
+        {
+          "text": "RUIBench: What Makes a Good Robot-Use Interface?",
+          "href": "/papers/2611.31115"
+        },
+        {
+          "text": "DiLE: Discrimination-Aware Latent-Space Learning for Universal Multimodal Embeddings",
+          "href": "/papers/2611.25419"
+        },
+        {
+          "text": "ViDiHand2: Unifying Video Diffusion Priors and Hand Geometry for 3D Hand Motion Reconstruction in the Wild",
+          "href": "/papers/2611.30597"
+        },
+        {
+          "text": "What Makes Good Data for Training Coding Agents? A Systematic Study on SWE-Gym",
+          "href": "/papers/2611.30207"
+        },
+        {
+          "text": "Open Vision Banana: An Open Framework for Unified Visual Perception through Generation in RGB Space",
+          "href": "/papers/2611.28489"
+        },
+        {
+          "text": "UUBench: Understanding the Unspoken toward Full-Duplex Multimodal Interaction",
+          "href": "/papers/2611.30157"
+        },
+        {
+          "text": "WeightCode: Installing New Capabilities into Neural Networks via Weight-Space Programming",
+          "href": "/papers/2611.25476"
+        },
+        {
+          "text": "Single-Transformer Latent Diffusion",
+          "href": "/papers/2611.29064"
+        },
+        {
+          "text": "Polytropos: What Do Vision-Language Model Descriptions Make of a Cultural Object?",
+          "href": "/papers/2611.29355"
+        },
+        {
+          "text": "GameAnything: From Any Inspirations to Playable Game Worlds",
+          "href": "/papers/2611.29238"
+        },
+        {
+          "text": "Can Latent Reasoning Drive LLM Outputs Without a Trace?",
+          "href": "/papers/2611.31015"
+        },
+        {
+          "text": "ToolSmith: An Automatic Tool-Generation Framework for Multimodal Search Agents",
+          "href": "/papers/2611.31198"
+        },
+        {
+          "text": "DexDuet: Learning Contact-Preserving Bimanual Dexterity from Human Demonstrations",
+          "href": "/papers/2611.30495"
+        },
+        {
+          "text": "Self-WSP: Can Language Models Improve Themselves Through Weight-Space Programming?",
+          "href": "/papers/2611.28833"
+        },
+        {
+          "text": "WorldLatent: A Unified 4D Latent Space for World Perception and Generation",
+          "href": "/papers/2611.31209"
+        },
+        {
+          "text": "A Pipeline-Parallel System for Depth-Recurrent Models",
+          "href": "/papers/2611.30581"
+        },
+        {
+          "text": "MMMem: Self-Improving Agents with Task-Aware Multimodal Experience Consolidation",
+          "href": "/papers/2611.30287"
+        },
+        {
+          "text": "HIVE-Bench: Evaluating Patch-Level Visual Representations for Egocentric Robot Manipulation",
+          "href": "/papers/2611.30813"
+        },
+        {
+          "text": "GameDojo: Benchmarking Real-Time Interactive Agents in Video Games",
+          "href": "/papers/2611.30771"
+        },
+        {
+          "text": "Fast-JEPA: Advancing the Success-Latency Frontier for Latent World Models",
+          "href": "/papers/2611.25927"
+        },
+        {
+          "text": "SAVIOR: Sample-efficient Adaptation of Vision-Language Models for OCR Representation",
+          "href": "/papers/2611.27319"
+        },
+        {
+          "text": "MomentMem: Memorizing Key Moments for Robot Manipulation",
+          "href": "/papers/2611.26745"
+        },
+        {
+          "text": "VideoJSON: A Minimal Harness Beats Purpose-Built Memory for Ultra-Long Video Understanding",
+          "href": "/papers/2611.28167"
+        },
+        {
+          "text": "SynthDCB: World Distillation for Scalable Device Control Benchmarking",
+          "href": "/papers/2611.18639"
+        },
+        {
+          "text": "From Rewarding What Models Say to How They Think: Attention Process Reward Model for LLM Reinforcement Learning",
+          "href": "/papers/2611.30627"
+        },
+        {
+          "text": "Embodied-Harness: Towards Recursive Self-Improvement for Robotic Manipulation",
+          "href": "/papers/2611.27689"
+        },
+        {
+          "text": "LLMs Memorize Their Own Hallucinations During Post-Training",
+          "href": "/papers/2611.26863"
+        },
+        {
+          "text": "Context-Grounded Skill Internalization for Vision-Language Agents",
+          "href": "/papers/2611.30075"
+        },
+        {
+          "text": "PixelOne: From Options to Pixels in a Single Forward for GUI Grounding",
+          "href": "/papers/2611.30235"
+        },
+        {
+          "text": "Feedback Shortcut: Speculative Decoding for Latent Feedback Transformers",
+          "href": "/papers/2611.28227"
+        },
+        {
+          "text": "GlanceNav: Efficient Vision-and-Language Navigation with Streaming Memory and Counterfactual Rewind",
+          "href": "/papers/2611.30900"
+        },
+        {
+          "text": "KernelShift: Benchmarking Kernel Optimization Across Evolving Hardware",
+          "href": "/papers/2611.29590"
+        },
+        {
+          "text": "Wactorz: Self-Writing LLM Agents That Discover, Repair, and Migrate at the Edge",
+          "href": "/papers/2611.29619"
+        },
+        {
+          "text": "Distill the Correction, Not the Rewrite: Hindsight Twins for Self-Improving Text-to-Image Models",
+          "href": "/papers/2611.31048"
+        },
+        {
+          "text": "LUCID: Statistically Grounded Self-Correction for LLM Reasoning Evaluation",
+          "href": "/papers/2611.31595"
+        },
+        {
+          "text": "Self-Supervised Dataset Distillation via Mutual Information Maximization",
+          "href": "/papers/2611.31225"
+        },
+        {
+          "text": "Measuring and Teaching Language Model Agents to Act on Delayed Consequences",
+          "href": "/papers/2611.28158"
+        },
+        {
+          "text": "MORSE: Optimizing Streaming Memory Design via Open-World Auto-Research",
+          "href": "/papers/2611.30011"
+        },
+        {
+          "text": "Deterministic, Reproducible Inference in Exact Integer Arithmetic, and Verifiable Distributed Inference as Its Consequence",
+          "href": "/papers/2611.13730"
+        },
+        {
+          "text": "Write, Evolve, Read: Streaming Cameras into a Persistent World State for 4D Occupancy Forecasting",
+          "href": "/papers/2611.30573"
+        },
+        {
+          "text": "ApexID: Hierarchical Learning for Multi-Species Animal Re-Identification",
+          "href": "/papers/2611.29723"
+        },
+        {
+          "text": "ReWeave: Emergent Physical Task Topologies for Embodied Harness Optimization and Cross-Task Meta-Distillation",
+          "href": "/papers/2611.31053"
+        },
+        {
+          "text": "NoHairCache: Calibrate-Once KV Cache Eviction with One Power-Law Exponent",
+          "href": "/papers/2611.29006"
+        },
+        {
+          "text": "Prism: Hierarchical Text Detection with Minimalist Design",
+          "href": "/papers/2611.26254"
+        },
+        {
+          "text": "Seeing Right, Writing Wrong: Where Short Chain-of-Thought Breaks Spatial VQA",
+          "href": "/papers/2611.28665"
+        },
+        {
+          "text": "Typhoon OCR 2: From Thai Document Transcription to Multilingual, Multi-Task OCR",
+          "href": "/papers/2611.27494"
+        },
+        {
+          "text": "How Complete Must an Environment Be to Train a Capable GUI Agent?",
+          "href": "/papers/2611.23946"
+        },
+        {
+          "text": "SWEEP-Bench: Do Embodied Policies Act on the Speed They See?",
+          "href": "/papers/2611.30637"
+        },
+        {
+          "text": "Beyond Attention Maps: Understanding and Improving Medical MLLMs via Visual Values",
+          "href": "/papers/2611.29361"
+        },
+        {
+          "text": "EvoViM: Recursively Self-Evolving Visual Agents for Exploration with Deferred Queries",
+          "href": "/papers/2611.28574"
+        },
+        {
+          "text": "Frontier models need only one text to unmask its human or AI author",
+          "href": "/papers/2611.26216"
+        },
+        {
+          "text": "HEP-Ex-Bench: Evaluating Agentic Performance in High Energy Physics Experiment Data Analyses with Sealed Worlds",
+          "href": "/papers/2611.28194"
+        },
+        {
+          "text": "WeaveVLA: 3D Relational Grounding for Vision-Language-Action Models",
+          "href": "/papers/2611.31126"
+        },
+        {
+          "text": "Lyris: Layout-Guided Long Video Generation with Persistent 3D Memory",
+          "href": "/papers/2611.31239"
+        },
+        {
+          "text": "CCFinance: Reconstructing Financial News Samples from Web Archives",
+          "href": "/papers/2611.30737"
+        },
+        {
+          "text": "The norm axiom and factor hyperfields",
+          "href": "/papers/2611.29473"
+        },
+        {
+          "text": "UniVEP: Unifying Velocity and Endpoint Prediction for Robot Manipulation",
+          "href": "/papers/2611.26103"
+        }
+      ]
+    },
+    {
+      "url": "https://huggingface.co/blog/ggml-org/llamacpp-amd-bench",
+      "final_url": "https://huggingface.co/blog/ggml-org/llamacpp-amd-bench",
+      "status": 200,
+      "fetched_at": "2026-11-30T00:36:49.422293+00:00",
+      "sha256": "81edd66309245215b975ce6357f79fe35bed897a4b34f0505f905e6e13122c35",
+      "evidence_excerpt": "Back to Articles Introducing the llama.cpp benchmark dashboard for AMD Ryzen and Radeon Team Article Published\n\t\t\t\t\tNovember 26, 2026 Upvote 43 +37 angt angt Follow ggml-org Simon Pagezy pagezyhf Follow ggml-org Abdennacer Badaoui badaoui Follow ggml-org Quick start What the numbers mean How we run the benchmarks Inspect and reuse the results Join the conversation The llama.cpp × AMD Benchmark dashboard is available on Hugging Face. It lets you track prompt processing and text generation performance across llama.cpp builds, models, and quantizations, so you can explore how local inference performs on AMD Ryzen and Radeon hardware. Local inference performance changes as models, kernels, and builds evolve. We want those changes to be easy to inspect for any AMD developer: pick a hardware, a model and a build, compare quantizations, and follow performance over time. The benchmark workflow and underlying results are public, so you can also inspect how we benchmark inference performance. Quick start You can choose Hardware , Model , and llama.cpp build in the Configuration sidebar. The current hardware choices are Radeon 8060S (gfx1151) and Radeon AI Pro R9700S (gfx1201). In the Overview tab, compare quantizations for one hardware, model, and build. The two charts show PP512 (512 input tokens, no generation) and TG128 (128 generated tokens), both starting at context depth zero. In the Build history tab, track PP512 and TG128 across all recorded builds for the selected hardware, model, and quantization. In the Context scaling tab, see how token-generation throughput changes as the existing context grows, for the selected build, hardware, model, and quantization. What the numbers mean The dashboard shows two separate tests, both measured in tokens per second: Test Workload What it helps you assess PP512 Process 512 input tokens How quickly the model processes a prompt TG128 Generate 128 tokens How quickly the model produces output Both tests start at context depth zero ( n_depth=0 ). PP512 measures processing 512 input tokens without generation; TG128 measures generating 128 tokens without a pre-existing context. The plotted value is the mean throughput ( avg_ts ). These are useful reference workloads, while the Context scaling tab lets you explore token generation throughput as the context grows. How we run the benchmarks We benchmark the prebuilt binaries distributed through llama-install.sh , the build and installation project behind llama.app . The public gfx1151 and gfx1201 workflows are scheduled weekly and run the standard benchmarks using the llama-bench tool with Flash Attention on and off, with 10 repetitions per configuration. The model set evolves and currently includes Inkling 2 Mini, Qwen, Gemma, gpt-oss, and LFM models, covering both dense and mixture-of-experts architectures. Available GGUF formats include Q4_K_M , Q8_0 , other quantizations, and higher-precision formats such as BF16 and F16 . Inspect and reuse the results The explorer reads directly from the public ggml-org/install.sh-benches-data Storage Bucket on Hugging Face. The data source link beside the chart title opens the folder for the selected build, hardware, and model. Standard results use <build>/<hardware>/<model>/<quant>.jsonl . Workload sweeps use the same folder <quant>-tg.jsonl filename. Use them to investigate a result, make your own charts, or compare with a local run. Join the conversation Thanks to the AMD team for providing test infrastructure and helping validate the setup! Try the dashboard , inspect the data , and let us know which models and workloads you would like to see next. More from this author How we optimized our workflows and overcame GitHub Actions limitations 8 November 16, 2026 Hot llama.cpp v1.0.0 : A stronger foundation for the "
+    },
+    {
+      "url": "https://www.jiqizhixin.com/",
+      "final_url": "https://www.jiqizhixin.com/",
+      "status": 200,
+      "fetched_at": "2026-11-30T00:36:26.616269+00:00",
+      "sha256": "277ae51bc2cc7b7edeed42c8848926755f4a2fd35734db96242020f0828bb914"
+    },
+    {
+      "url": "https://www.jeffgeerling.com/blog/2026/remote-control-usb-hub/",
+      "final_url": "https://www.jeffgeerling.com/blog/2026/remote-control-usb-hub/",
+      "status": 200,
+      "fetched_at": "2026-11-30T00:37:22.891598+00:00",
+      "sha256": "7c39e0a62e85a44d0ce2732fc137cccd37e2bd17ec2add780529a2cde9415995",
+      "evidence_excerpt": "Remotely unplugging a USB device on my Mac, without touching it - Jeff Geerling Jeff Geerling YouTube Merch Blog About RSS Remotely unplugging a USB device on my Mac, without touching it Nov 26, 2026 Tonight I was remote debugging a USB-C device with custom firmware, which was plugged into my Mac Studio at work. I was accessing it over a WireGuard VPN tunnel. Part of the debugging process involves flashing firmware to the device using MIDI SysEx messages , and while handy, this technique can also be flaky, leaving the device in a partially-flashed state that needs a physical re-plug to recover from. Unfortunately (well, fortunately, in terms of me taking some time off for Thanksgiving!), I am not physically present at the Mac, and the device I was testing did need a physical unplug-and-replug. I was going to give up, but instead I wondered if there was a way to power off a USB port on macOS, and then power it back on, which would effectively do what I needed. A little research with Claude uncovered uhubctl which allows 'USB Hub per-port power control'âexactly what I wanted. It works with Linux or macOS, and supports a ton of USB Hubs, but only listed explicit Mac support for the \"M4 Mac mini (2 front ports only)\" and \"MacBook Air (Late 2010)\". Hoping I'd get lucky, I checked the status on my M4 Max Mac Studio: # Install uhubctl with Homebrew $ brew install uhubctl # List all available ports $ uhubctl Current status for hub 8-3 [05ac:8009 Apple USB2 Hub 7423J07, USB 2.10, 4 ports, ppps] Port 1: 0100 power Port 2: 0100 power Port 3: 0103 power enable connect [3434:0b10 Keychron Keychron Q1 HE] Port 4: 0503 power highspeed enable connect [05e3:0610 GenesysLogic USB2.0 Hub, USB 2.00, 4 ports, ganged] Current status for hub 8-1 [05ac:800a Apple USB3 Gen2 Hub 7423J07, USB 3.20, 4 ports, ppps] Port 1: 0203 power 5gbps U0 enable connect [0bad:c0de Device Under Test] Port 2: 02a0 power 5gbps Rx.Detect Port 3: 02a0 power 5gbps Rx.Detect Port 4: 0203 power 5gbps U0 enable connect [05e3:0617 GenesysLogic USB3.0 Hub, USB 3.00, 4 ports, ganged] I was in luck! The leftmost front USB-C port on the Mac Studio looked to be controllable. I ran the command to power cycle Port 1 on hub 8-1 with a 5 second delay between ( -d 5 ): $ sudo uhubctl -l 8-1 -p 1 -a cycle -d 5 Current status for hub 8-3 [05ac:8009 Apple USB2 Hub 7423J07, USB 2.10, 4 ports, ppps] Port 1: 0100 power Sent power off request New status for hub 8-3 [05ac:8009 Apple USB2 Hub 7423J07, USB 2.10, 4 ports, ppps] Port 1: 0000 off Current status for hub 8-1 [05ac:800a Apple USB3 Gen2 Hub 7423J07, USB 3.20, 4 ports, ppps] Port 1: 0203 power 5gbps U0 enable connect [0bad:c0de Device Under Test] Sent power off request New status for hub 8-1 [05ac:800a Apple USB3 Gen2 Hub 7423J07, USB 3.20, 4 ports, ppps] Port 1: 00a0 off Current status for hub 8-3 [05ac:8009 Apple USB2 Hub 7423J07, USB 2.10, 4 ports, ppps] Port 1: 0000 off Sent power on request New status for hub 8-3 [05ac:8009 Apple USB2 Hub 7423J07, USB 2.10, 4 ports, ppps] Port 1: 0100 power Current status for hub 8-1 [05ac:800a Apple USB3 Gen2 Hub 7423J07, USB 3.20, 4 ports, ppps] Port 1: 00a0 off Sent power on request New status for hub 8-1 [05ac:800a Apple USB3 Gen2 Hub 7423J07, USB 3.20, 4 ports, ppps] Port 1: 02a0 power 5gbps Rx.Detect The device was power-cycled and re-connected (along with the corresponding USB 2 port, since both have to be toggled at the same time), and I could finish the firmware update. What a handy tool! It doesn't work with Thunderbolt ports, but all the regular USB-C and USB-A ports on my Studio were available. And apparently it works on most models of Raspberry Pi, though their odd USB configuration means you can only toggle power to all four ports at once . Since it wasn't in the support matrix yet, I fil"
+    },
+    {
+      "url": "https://www.jeffgeerling.com/blog/2026/ansible-fails-become-ubuntu2604/",
+      "final_url": "https://www.jeffgeerling.com/blog/2026/ansible-fails-become-ubuntu2604/",
+      "status": 200,
+      "fetched_at": "2026-11-30T00:37:57.851512+00:00",
+      "sha256": "95a8fb3c93e7096a9a47f91b66df96073d2c7e077ea889841d21e093a55f4b0f"
+    },
+    {
+      "url": "https://huggingface.co/papers/date/2026-11-25",
+      "final_url": "https://huggingface.co/papers/date/2026-11-25",
+      "status": 200,
+      "fetched_at": "2026-11-30T00:36:31.685335+00:00",
+      "sha256": "4cdc321d880c96829119fdcce4feba74715c4ed377bf80365bffc782b1f3603c",
+      "paper_titles": [
+        {
+          "text": "Rewirable Circuits in Transformers with Loom Attention",
+          "href": "/papers/2611.30634"
+        },
+        {
+          "text": "Antom 3-in-1 Transformer: A Payment Foundation Model",
+          "href": "/papers/2611.25403"
+        },
+        {
+          "text": "ACAP: Asynchronous Coding Agents for Efficient Robot Control",
+          "href": "/papers/2611.31205"
+        },
+        {
+          "text": "Don't Sleep, Keep Watch: Proactive Perception for Computer-Use Agents",
+          "href": "/papers/2611.28947"
+        },
+        {
+          "text": "Lazy Agents Answer Against Their Own Beliefs: Reinforcement Learning with Verifiable Beliefs Teaches Them to Act on What They Believe",
+          "href": "/papers/2611.32884"
+        },
+        {
+          "text": "Self-Evolving Evaluation Environments for Computer-Use Agents",
+          "href": "/papers/2611.30962"
+        },
+        {
+          "text": "S-Mind: Internalizing Multi-View Geometry for Spatial Intelligence",
+          "href": "/papers/2611.28649"
+        },
+        {
+          "text": "PartAgent: Agentic 3D Part Segmentation via Expert Integration and Closed-Loop Refinement",
+          "href": "/papers/2611.32554"
+        },
+        {
+          "text": "LingSante MedGuard Technical Report",
+          "href": "/papers/2611.25509"
+        },
+        {
+          "text": "Embodied AI Fails the Mirror Test: How a Simple Mirror Breaks Robot Policies",
+          "href": "/papers/2611.33010"
+        },
+        {
+          "text": "KMed-31B Technical Report",
+          "href": "/papers/2611.28719"
+        },
+        {
+          "text": "Qwen-Image-HD: Autoregressive Diffusion for High Definition Image Generation",
+          "href": "/papers/2611.32736"
+        },
+        {
+          "text": "ThinkMorph-SSL: Scaling Interleaved Multimodal Reasoning with Pretext Tasks",
+          "href": "/papers/2611.32183"
+        },
+        {
+          "text": "ICLWorld: Benchmarking In-Context Learning of Agents from Digital to Physical Worlds",
+          "href": "/papers/2611.32649"
+        },
+        {
+          "text": "CoT-Proxy: Cross-Format Transfer for Distilling Long-Horizon Policies",
+          "href": "/papers/2611.33148"
+        },
+        {
+          "text": "SpecEngineeringBench: Evaluating Coding Agents as Autonomous Specification Engineers",
+          "href": "/papers/2611.32973"
+        },
+        {
+          "text": "Reinforcing Diffusion Models by Instantaneous Trajectory Distribution Matching",
+          "href": "/papers/2611.30986"
+        },
+        {
+          "text": "MAGPIE: Agentic Multi-Reference Image Generation via Executable Scene Construction",
+          "href": "/papers/2611.32462"
+        },
+        {
+          "text": "Coding4Games: Can Modern Coding Agents Play Modern Video Games?",
+          "href": "/papers/2611.31974"
+        },
+        {
+          "text": "PhyCoVE: Benchmarking Physical Counterfactual Video Editing across Diverse Material Dynamics",
+          "href": "/papers/2611.29184"
+        },
+        {
+          "text": "On-Policy Codec Distillation for Efficient All-in-One Video Generation",
+          "href": "/papers/2611.31184"
+        },
+        {
+          "text": "Nemotron-Labs-VisualCreation: Pixel as Code for Agentic Visual Creation",
+          "href": "/papers/2611.31358"
+        },
+        {
+          "text": "LeadVLA: Learning Follower-Aware Route Execution for Robot Leading",
+          "href": "/papers/2611.30149"
+        },
+        {
+          "text": "LoopDVR: Looped Transformer for Efficient Dense Visual Recognition",
+          "href": "/papers/2611.32067"
+        },
+        {
+          "text": "RoomTokens: Masked Diffusion over Structured Tokens for Indoor Scene Synthesis",
+          "href": "/papers/2611.30219"
+        },
+        {
+          "text": "Mega-MMDF and DeepfakeBench-MM: Benchmarking Multimodal Deepfake Detection Across Diverse Forgery Pipelines",
+          "href": "/papers/2510.22622"
+        },
+        {
+          "text": "VenusOCR2.0: Towards Efficient and Effective Document Parsing",
+          "href": "/papers/2611.32617"
+        },
+        {
+          "text": "Residual Guidance for Real-Time Interactive Video Generation",
+          "href": "/papers/2611.32820"
+        },
+        {
+          "text": "Steerable by Design: Conditional Pretraining for Robust Control of Language Models",
+          "href": "/papers/2611.32199"
+        },
+        {
+          "text": "Measuring Layer-wise Intrinsic Dimensionality of FFNs in LLMs via PCA",
+          "href": "/papers/2611.32782"
+        },
+        {
+          "text": "PINE: Point, Instance and Normal Estimation in One-Step Diffusion Model",
+          "href": "/papers/2611.29389"
+        },
+        {
+          "text": "LoopedWAM: Looped World Action Models for Elastic Inference",
+          "href": "/papers/2611.25595"
+        },
+        {
+          "text": "Distill to Loop: Turning Pretrained Diffusion Transformers into Looped Models with Adjustable Depth",
+          "href": "/papers/2611.31977"
+        },
+        {
+          "text": "Separating Measurement Failures from Defence Failures in Split Language-Model Privacy",
+          "href": "/papers/2611.31752"
+        },
+        {
+          "text": "InstructReplay: Replaying Assistant Turns to Preserve General Behavior During Factual Fine-Tuning",
+          "href": "/papers/2611.32918"
+        },
+        {
+          "text": "RECAP: Training Long-horizon LLM Agents with Context Compaction",
+          "href": "/papers/2611.31258"
+        },
+        {
+          "text": "GRAPE-Bench: When Vision Degrades, Does Video Reasoning Hold?",
+          "href": "/papers/2611.33020"
+        },
+        {
+          "text": "AdProducer: Towards Agentic Advertising Video Generation",
+          "href": "/papers/2611.31466"
+        },
+        {
+          "text": "OWE-Bench: A long-horizon benchmark for measuring real-world engineering",
+          "href": "/papers/2611.30017"
+        },
+        {
+          "text": "Do learned image captioning metrics generalize? Auditing duplicated samples in human-judgment benchmarks",
+          "href": "/papers/2611.30488"
+        },
+        {
+          "text": "Clinical3D-Bench: Evaluating and Improving Spatial Intelligence of Multimodal LLMs in Hospital Environments",
+          "href": "/papers/2611.32094"
+        },
+        {
+          "text": "Can an Agent Trust Its Own Zoom? Cross-Magnification Provenance Verification for Whole-Slide Images",
+          "href": "/papers/2611.29150"
+        },
+        {
+          "text": "Model Carving: Training Transformers That Optimize Their Own Topology",
+          "href": "/papers/2611.27962"
+        },
+        {
+          "text": "SpatialArena: Where Do Geometric Foundation Models Stand?",
+          "href": "/papers/2611.32816"
+        },
+        {
+          "text": "FATCAT: Fault Injection Attacks Targeting Chip-level Alignment",
+          "href": "/papers/2611.31129"
+        },
+        {
+          "text": "Factorized Context Attention: From Emulated to Native Grid Probing",
+          "href": "/papers/2611.32423"
+        },
+        {
+          "text": "Align the Pair, Not the Sample: Representation Alignment for Faster and Better One-Step Generato",
+          "href": "/papers/2611.29547"
+        },
+        {
+          "text": "Interpretable Prototype-Conditioned Adaptation for Weather Forecasting",
+          "href": "/papers/2611.25848"
+        },
+        {
+          "text": "LookAnything: A Foundation Model for Holistic Gaze Following",
+          "href": "/papers/2611.32351"
+        },
+        {
+          "text": "Seeing Is Locating: Spatial Awareness and Geographic Bias in Decision Language Models",
+          "href": "/papers/2611.30564"
+        },
+        {
+          "text": "Degradation of Language Models under Controlled Load: Synchronization, Rule Execution and Misfires on the Background",
+          "href": "/papers/2611.27404"
+        },
+        {
+          "text": "Small Learned Projections for Semantic-Reversal-Aware Retrieval with Spectral Acceleration: A Four-Domain Empirical Study",
+          "href": "/papers/2611.31442"
+        },
+        {
+          "text": "ReFocus: Progress-Guided Adaptive Practice for Long-Horizon Robotic Manipulation Reinforcement Learning",
+          "href": "/papers/2611.32639"
+        },
+        {
+          "text": "Escriba-OCR: A 1B Vision-Language Model for Error-Preserving Transcription of Handwritten Portuguese Essays",
+          "href": "/papers/2611.29874"
+        },
+        {
+          "text": "Foresight Forcing: Learning Spatial Foresight for Robotic Manipulation",
+          "href": "/papers/2611.30963"
+        },
+        {
+          "text": "RoMo Hands: A Large Scale Richly Organized Text to Hand Motion Dataset",
+          "href": "/papers/2611.31766"
+        },
+        {
+          "text": "EEGJev: A System One Decision Model and Benchmark for Multi-Task EEG Question Answering",
+          "href": "/papers/2611.32100"
+        },
+        {
+          "text": "Fractal Neural Synthesis: Constant-Storage Procedural Weight Derivation via Complex Quadratic Boundary Dynamics",
+          "href": "/papers/2611.32393"
+        },
+        {
+          "text": "Point Dynamics as Proxy for Robotic World Models",
+          "href": "/papers/2611.25946"
+        }
+      ]
+    },
+    {
+      "url": "https://huggingface.co/blog/video-trainium3",
+      "final_url": "https://huggingface.co/blog/video-trainium3",
+      "status": 200,
+      "fetched_at": "2026-11-30T00:36:49.562882+00:00",
+      "sha256": "6448270854143dfefaae1614401dfebadee7211123c87194cab07abd7b6658bf",
+      "evidence_excerpt": "Back to Articles Taking Trainium3 to the Track: Generating Videos with LTX-2.5 Published\n\t\t\t\t\tNovember 27, 2026 Update on GitHub Upvote 24 +18 David Corvoysier dacorvo Follow Jingya Huang Jingya Follow Sayak Paul sayakpaul Follow Two goals How it works Running on Trainium3 What it took to make it work What it took to make it fast Lessons learned Professional use cases From films to world models Thanks to our partnership with AWS, we were lucky enough to get access to a Trainium3 machine ( trn3.48xlarge , 64 NeuronCores) for a month. We spent most of the month testing Hugging Face models on it, and getting more of them to work. With five days left, I allowed myself a little fun. When you have a Ferrari, every now and then you want to take it out on the track. So I asked myself: what if I tried to generate videos? I picked LTX-2.5 from Lightricks, which generates video and sound together. By the end, once the models were loaded, a 10-second clip with sound took 22 to 23 s to generate, on half of the machine. Here is the result. A seal dreams of warm sand. Generated entirely on Trainium3. Two goals I had two goals. The first was to see how easy it is to generate videos with diffusers on Trainium3. Not the simple clips from the examples: I wanted to make short films from a script, closer to a real use case, like drafting a movie. The second was performance. I wanted to get close to what you get with CUDA, or with LTX's own API. For CUDA, I found no real figure to compare against. The only one is LTX's claim of 6.8 s for a 10-second 720p clip on four B200 GPUs, with no detail on how it was measured. So I set CUDA aside and compared with LTX's online API instead, which LTX says makes a 10-second 1080p clip in 23.7 s. In the end, the setup matches it, and even beats it by about a second: 22 to 23 s for a 10-second clip at 2048×1024, once the models are loaded, on half of the machine. Not bad, considering how little time I had to optimize the pipelines. How it works The input is a film: a JSON list of shots, each with a name and a prompt, much like a storyboard. LTX-2.5 does better with long prompts, so each prompt is a paragraph on the style, the subject, the motion, the camera, the light and the sound. Here is the seal film's file, with the prompts shortened: [ { \"name\" : \"dream\" , \"prompt\" : \"Style: cinematic, realistic, shallow depth of field. A plump seal ... is fast asleep on warm golden sand under palm trees ...\" , \"seed\" : 3 } , { \"name\" : \"nap\" , \"prompt\" : \"Style: cinematic, realistic, wide-angle lens. ... a plump grey seal is fast asleep on a small ice floe ...\" , \"seed\" : 1 , \"to\" : { \"shot\" : \"iceberg\" , \"frames\" : 9 } } , { \"name\" : \"iceberg\" , \"prompt\" : \"Style: cinematic, realistic, wide-angle lens. ... the whole iceberg slowly rolls over ... and washes over the seal. ...\" } , { \"name\" : \"shake\" , \"prompt\" : \"Style: cinematic, realistic, wide-angle lens. ... It slowly shakes its head and body ... and flops down on its belly on the floe, ...\" , \"from\" : { \"shot\" : \"iceberg\" , \"frames\" : 25 } } ] Each shot has a name and a prompt , and can have a seed , to keep the take I picked among several. Shots are chained with two keys. This chaining is the point, since prompts alone do not keep a subject from one shot to the next: from : the shot starts from the last frames of an earlier shot. Starting from the earlier shot's last frame keeps a subject's look across a cut; starting from its last 25 frames (1 s) also continues the motion. to : the shot ends on the first frames of a later shot, so that it leads into it. A shot can also be trimmed, or have a caption drawn over it. Making a film from shots works like animation, which has two ways to go. Straight ahead, each shot continues the one before. Pose to pose, you make the key sho"
+    },
+    {
+      "url": "https://github.com/sgl-project/sgl-kernel-npu/releases/tag/2026.11.0.post15",
+      "final_url": "https://github.com/sgl-project/sgl-kernel-npu/releases/tag/2026.11.0.post15",
+      "status": 200,
+      "fetched_at": "2026-11-30T00:37:23.434128+00:00",
+      "sha256": "a2d597c685770676bbb857b9b2fdbaefc87833e90ae1b0b9e59a0c2d09f6456d"
+    },
+    {
+      "url": "https://github.com/sgl-project/sgl-kernel-npu/releases/tag/2026.11.0.post14",
+      "final_url": "https://github.com/sgl-project/sgl-kernel-npu/releases/tag/2026.11.0.post14",
+      "status": 200,
+      "fetched_at": "2026-11-30T00:37:23.623078+00:00",
+      "sha256": "eea93ed9bee2dc760e8f083cd3aac00cb92c4ef961c400a47dbcdd6d8f9c0eac",
+      "evidence_excerpt": "released this 23 Nov 01:45 · 20 commits to main\n          since this release 2026.11.0.post14 7c3369f This commit was created on GitHub.com and signed with GitHub’s verified signature . GPG key ID: B5690EEEBB952194 Verified Learn about vigilant mode . [fix] Fix Laser Attention's performence problem (#1074) Assets 10 Loading Uh oh! There was an error while loading. Please reload this page . All reactions Footer © 2026 GitHub, Inc. Footer navigation Terms Privacy Security Status Community Docs Contact Manage cookies Do not share my personal information You can’t perform that action at this time."
+    },
+    {
+      "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
+      "final_url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
+      "status": 200,
+      "fetched_at": "2026-11-30T00:36:49.124721+00:00",
+      "sha256": "0bddfbc7385aa2832a60812a1819efbc45a5ed2c4310e8a644ea0c4b384fce93",
+      "evidence_excerpt": "Code-driven AI illustrations are more useful than images from dedicated image models Simon Willison’s Weblog Newsletter Sponsored by: Greptile — Review code faster with Greptile’s new PR inbox. It puts everything you need to understand a change and merge it on one screen. Try it for free Code-driven AI illustrations are more useful than images from dedicated image models 28th November 2026 An interesting trend in frontier LLMs released in the second half of 2026 is that they tend to be much better at visual reasoning and creative “design” than their predecessors. If you ask these text-output models to create a 2D image (or a 3D model, as discussed here previously ), you’re very likely to get a useful result, and you may even get one that’s aesthetically impressive. Most importantly, because these images are defined using code you (or the model) can make further edits to them without any of the weirdness that comes from iterating with a text-input, image-output model. Poster design with Gemini 4 Neon Gemini 4 Neon is getting some buzz for its 2D design skills, so I decided to try it out in AI Studio starting with the prompt: Create an SVG poster promoting the Kakapo recovery project, research details first, make the poster look really cool and give it a 1970s graphic design It took some iteration, partly because AI Studio doesn’t render SVGs, so the models there can’t spot visual mistakes without assistance. Make the kakapo a bit more realistic, especially the face (image search for references) Then: [IMAGE] The text here doesn't fit the pill, fix it And: [IMAGE 2], [IMAGE 3] Also these Here’s the full transcript , exported from AI Studio as Markdown because I couldn’t find a way to share a session that didn’t require a Google login to view. The end result is pretty solid: AI Studio ran Google searches to find those numbers—I’ve checked and they are all correct. I like that it included red rimu tree fruit on the branch, since those are essential for the breeding season . Whether or not you like the poster, the key thing about it is that everything is editable . You can directly edit the text in the SVG, or you can open it in Inkscape or Adobe Illustrator or Boxy SVG and edit it visually. It’s not just SVG I have a well documented fondness for SVG generation, but it’s not the only game in town. A model hooked up to a coding agent environment can execute code to generate images. This opens up a whole realm of possibilities—generated image files, HTML and CSS, 2D HTML Canvas elements, Blender scripts, WebGPU shaders, PDF... any image mechanism that can be represented by a file on disk or the output of a script can be targeted by a model with a coding agent. One of the reasons vibe game development has exploded recently is that models like Claude Opus 5.5 and GPT-6 Astra and Gemini 4 Neon are capable of creating good-enough quality game assets—3D models, textures, sprites, etc—entirely through writing code. Building them with code means that tweaking, reusing, and remixing them is a case of the model writing even more code. In comparison to image models Most AI image generation tools use models that directly output bitmap graphics. Stable Diffusion, DALL-E, and Midjourney were early leaders in that space. The past ~15 months have seen the emergence of LLM-driven variants of this like Google’s Nano Banana and OpenAI’s ChatGPT Images. These have become competent at editing existing images and preserving details, which means you can iterate on a design over multiple conversation turns without it devolving into a mess. They still have their limitations. They can produce weird glitches which become apparent when you zoom in on the details. They output text shapes directly from the model, which means you don’t get the same guaranteed consist"
+    },
+    {
+      "url": "https://deepmind.google/blog/",
+      "final_url": "https://deepmind.google/blog/",
+      "status": 200,
+      "fetched_at": "2026-11-30T00:36:27.968103+00:00",
+      "sha256": "604d8373025acf7355fedfe5d7ce48e1f2aec30f53b1e43bbfec65a2a12b5bbd"
+    },
+    {
+      "url": "https://simonwillison.net/2026/Nov/23/ladybird/",
+      "final_url": "https://simonwillison.net/2026/Nov/23/ladybird/",
+      "status": 200,
+      "fetched_at": "2026-11-30T00:36:49.375034+00:00",
+      "sha256": "8eac316d489c5dbd1c718249411ed8287cb94d7b9d46abb0a872194d98ce7d0f"
+    },
+    {
+      "url": "https://www.jeffgeerling.com/",
+      "final_url": "https://www.jeffgeerling.com/",
+      "status": 200,
+      "fetched_at": "2026-11-30T00:36:27.343270+00:00",
+      "sha256": "6aafa9edea0f30f3b9baab0666dccb0869a5d9312750be48679f16ab052d52fe"
+    },
+    {
+      "url": "https://paulgraham.com/articles.html",
+      "final_url": "https://paulgraham.com/articles.html",
+      "status": 200,
+      "fetched_at": "2026-11-30T00:36:27.586068+00:00",
+      "sha256": "654e45b3f95bccce83f8306a8f0ba0f9221c5a7f9f285ff38550dc56ff8a37b7"
+    },
+    {
+      "url": "https://github.com/sgl-project/sgl-kernel-npu/releases/tag/2026.11.0.post17",
+      "final_url": "https://github.com/sgl-project/sgl-kernel-npu/releases/tag/2026.11.0.post17",
+      "status": 200,
+      "fetched_at": "2026-11-30T00:37:23.467969+00:00",
+      "sha256": "b01e38a7a8f9b928d3f17e5b799ff441505b9867a63ddaab3c129fab6ad6f428",
+      "evidence_excerpt": "released this 27 Nov 14:06 · 3 commits to main\n          since this release 2026.11.0.post17 2cf2fc2 This commit was created on GitHub.com and signed with GitHub’s verified signature . GPG key ID: B5690EEEBB952194 Verified Learn about vigilant mode . [NPU] Support INT8 and FP8 KPool index caches (#1109)\n\n* [NPU] Support INT8 and FP8 KPool index caches\n\nQuantize pooled keys during extend, decode, and draft-token compression. Use per-row scales for INT8 and E4M3FN caches, and apply Hadamard128 to FP8 keys. Forward query and key descales to the bundled CANN 9.2.0 pool_key_indexer on Ascend A3 and A5.\n\nSigned-off-by: IceShip <chenqiuhong45@gmail.com>\n\n* [NPU] Route KPool indexing by Ascend generation\n\nUse the bundled CANN 9.2.0 snapshot on A3 and the system binding on A5. Align FP8 cache rounding with SGLang, restore partial-pool BF16 tail updates, and cover cache quantization in each operator suite.\n\nSigned-off-by: IceShip <chenqiuhong45@gmail.com>\n\n* [NPU] Document that the pool_key_indexer operator does not perform Hadamard rotation\n\n* [Test] Fix KPool and dynamic quant NPU coverage\n\nLimit dynamic quant inputs to FP16 and BF16. Compare untouched cache rows by byte representation and check the FP8 decode contract on the selected backend.\n\nSigned-off-by: IceShip <chenqiuhong45@gmail.com>\n\n---------\n\nSigned-off-by: IceShip <chenqiuhong45@gmail.com> Assets 10 Loading Uh oh! There was an error while loading. Please reload this page . All reactions Footer © 2026 GitHub, Inc. Footer navigation Terms Privacy Security Status Community Docs Contact Manage cookies Do not share my personal information You can’t perform that action at this time."
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.34051",
+      "final_url": "https://arxiv.org/abs/2611.34051",
+      "status": 200,
+      "fetched_at": "2026-11-30T00:36:49.300151+00:00",
+      "sha256": "324e82f57578f1b26b9683445b68cb4dcdb676bcb3797781cf7cecdad7c736b9",
+      "evidence_excerpt": "Submitted on 25 Nov 2026] Title: Stable Gated DeltaNet-2: Understanding and Mitigating Recurrent State Instability Authors: Xichong Zhang , Xixuan Hao , Zhichen Liu , Le Zhou , Zeyu Zhang , Boyu Chen , Mingfei Lu , Zehao Lin , Bo Tang , Yonggang Zhang , Linyun Liu , Feiyu Xiong , Jianlin Su , Zhiyu Li View a PDF of the paper titled Stable Gated DeltaNet-2: Understanding and Mitigating Recurrent State Instability, by Xichong Zhang and 13 other authors View PDF HTML (experimental) Abstract: Linear attention offers an efficient solution for long-sequence modeling via linear complexity and fixed-size recurrent states. Gated DeltaNet-2 (GDN-2) introduces independent channel-wise control over erasure and writing, enhancing state-update expressiveness and in-context retrieval, yet it suffers from training failures during long-context training. We trace these failures to the asymmetry between reading and modification directions during erasure, which yields non-normal erase operators whose directional gains accumulate across tokens, triggering exponential state growth even without new writes. To resolve this, we propose \\model{}, employing symmetric erasure to ensure non-expansive state propagation and decay-regulated residual writing to preserve writing flexibility. Theoretically, we establish an $O(\\sqrt{T})$ upper bound on recurrent state growth while retaining chunkwise parallel computation. Experiments on ~1.6B parameter models show that \\model{} achieves stable training alongside improved long-context retrieval. Compared to GDN-2, it boosts the 128K average RULER score by 6.80 points in the recurrent setting and average accuracy across nine downstream tasks by 0.62 points in the hybrid setting. Subjects: Computation and Language (cs.CL) ; Machine Learning (cs.LG) Cite as: arXiv:2611.34051 [cs.CL] (or arXiv:2611.34051v1 [cs.CL] for this version) https://doi.org/10.48550/arXiv.2611.34051 Focus to learn more arXiv-issued DOI via DataCite (pending registration) Submission history From: Xichong Zhang [ view email ] [v1] Wed, 25 Nov 2026 09:30:49 UTC (1,469 KB) Full-text links: Access Paper: View a PDF of the paper titled Stable Gated DeltaNet-2: Understanding and Mitigating Recurrent State Instability, by Xichong Zhang and 13 other authors View PDF HTML (experimental) TeX Source view license Additional Features Audio Summary Current browse context: cs.CL < prev | next > new | recent | 2026-11 Change to browse by: cs cs.LG References & Citations SciX Google Scholar Semantic Scholar export BibTeX citation Loading... BibTeX formatted citation × loading... Data provided by: Bookmark Bibliographic Tools Bibliographic and Citation Tools Bibliographic Explorer Toggle Bibliographic Explorer ( What is the Explorer? ) Connected Papers Toggle Connected Papers ( What is Connected Papers? ) Litmaps Toggle Litmaps ( What is Litmaps? ) scite.ai Toggle scite Smart Citations ( What are Smart Citations? ) Code, Data, Media Code, Data and Media Associated with this Article alphaXiv Toggle alphaXiv ( What is alphaXiv? ) Links to Code Toggle CatalyzeX Code Finder for Papers ( What is CatalyzeX? ) DagsHub Toggle DagsHub ( What is DagsHub? ) GotitPub Toggle Gotit.pub ( What is GotitPub? ) Huggingface Toggle Hugging Face ( What is Huggingface? ) ScienceCast Toggle ScienceCast ( What is ScienceCast? ) Demos Demos Replicate Toggle Replicate ( What is Replicate? ) Spaces Toggle Hugging Face Spaces ( What is Spaces? ) Spaces Toggle TXYZ.AI ( What is TXYZ.AI? ) Related Papers Recommenders and Search Tools Link to Influence Flower Influence Flower ( What are Influence Flowers? ) Core recommender toggle CORE Recommender ( What is CORE? ) Author Venue Institution Topic About arXivLabs arXivLabs: experimental projects with community collaborators arXivLabs is a framework"
+    },
+    {
+      "url": "http://www.aaronsw.com/2002/feeds/pgessays.rss",
+      "final_url": "http://www.aaronsw.com/2002/feeds/pgessays.rss",
+      "status": 200,
+      "fetched_at": "2026-11-30T00:42:11.423388+00:00",
+      "sha256": "e14e44e0e4228cac722e191e35a70f02306791739e4b9b4231de0799f4406704"
+    },
+    {
+      "url": "https://simonwillison.net/atom/everything/",
+      "final_url": "https://simonwillison.net/atom/everything/",
+      "status": 200,
+      "fetched_at": "2026-11-30T00:42:11.696353+00:00",
+      "sha256": "7d5bbf680aa341bcf1c774c75c3f1a1a1a419f1e8e2f7d56e24e02f7131a8240"
+    },
+    {
+      "url": "https://github.blog/changelog/",
+      "final_url": "https://github.blog/changelog/",
+      "status": 200,
+      "fetched_at": "2026-11-30T00:42:11.597669+00:00",
+      "sha256": "7b5844623bf7a8c80969143228208bb80cc489a0976bafc25a0ca96361673c3b"
+    },
+    {
+      "url": "https://www.jeffgeerling.com/blog.xml",
+      "final_url": "https://www.jeffgeerling.com/blog.xml",
+      "status": 200,
+      "fetched_at": "2026-11-30T00:42:11.464867+00:00",
+      "sha256": "835388c649c13cb3abba44613248f70f613114af75f568b7d9ee886ae1efa99a"
+    },
+    {
+      "url": "https://mitchellh.com/feed.xml",
+      "final_url": "https://mitchellh.com/feed.xml",
+      "status": 200,
+      "fetched_at": "2026-11-30T00:42:11.428398+00:00",
+      "sha256": "287fbddc7c15b98813114667ab7c4fbaeb874d08b9a15e6bec21b74815cf87dc"
+    }
+  ],
+  "excluded_candidates": [
+    {
+      "title": "vLLM Ascend v0.32.0rc1",
+      "reason": "11月10日；非本周更新"
+    },
+    {
+      "title": "Triton-Ascend v3.6.0.post2",
+      "reason": "10月29日；非本周更新"
+    },
+    {
+      "title": "CANN 9.3.0-beta.1",
+      "reason": "官方公告日期11月13日；不计为本周发布"
+    },
+    {
+      "title": "MindIE 3.2.0",
+      "reason": "下载页发布日10月28日；不计为本周发布"
+    },
+    {
+      "title": "llama.cpp v1.0.0",
+      "reason": "博客11月13日；本周仅收录26日新基准仪表盘"
+    }
+  ],
+  "validation": {
+    "selected_entries": 19,
+    "paper_count": 5,
+    "reading_selections": 3,
+    "primary_urls_all_http_200": true,
+    "unverified_support": "未发现本周新模型首发即支持CANN的完整一手部署矩阵；GLM-5.4的CANN支持未核实。",
+    "checked_at": "2026-11-30T00:42:11.816549+00:00",
+    "external_page_urls_checked": 50,
+    "local_link_errors": [],
+    "all_selected_dates_in_week": true,
+    "arxiv_v1_dates_verified": true
+  },
+  "release_metadata": [
+    {
+      "tag_name": "2026.11.0.post18",
+      "published_at": "2026-11-28T08:19:42Z",
+      "html_url": "https://github.com/sgl-project/sgl-kernel-npu/releases/tag/2026.11.0.post18",
+      "target_commitish": "main"
+    },
+    {
+      "tag_name": "2026.11.0.post17",
+      "published_at": "2026-11-27T14:06:11Z",
+      "html_url": "https://github.com/sgl-project/sgl-kernel-npu/releases/tag/2026.11.0.post17",
+      "target_commitish": "main"
+    },
+    {
+      "tag_name": "2026.11.0.post16",
+      "published_at": "2026-11-27T01:30:13Z",
+      "html_url": "https://github.com/sgl-project/sgl-kernel-npu/releases/tag/2026.11.0.post16",
+      "target_commitish": "main"
+    },
+    {
+      "tag_name": "2026.11.0.post15",
+      "published_at": "2026-11-25T08:49:41Z",
+      "html_url": "https://github.com/sgl-project/sgl-kernel-npu/releases/tag/2026.11.0.post15",
+      "target_commitish": "main"
+    },
+    {
+      "tag_name": "2026.11.0.post14",
+      "published_at": "2026-11-23T01:45:25Z",
+      "html_url": "https://github.com/sgl-project/sgl-kernel-npu/releases/tag/2026.11.0.post14",
+      "target_commitish": "main"
+    }
+  ]
+}
