@@ -1,0 +1,2648 @@
+{
+  "week": "2026-W49",
+  "period": {
+    "start": "2026-11-30",
+    "end": "2026-12-06"
+  },
+  "prepared_at": "2026-12-07T00:34:18.013767+00:00",
+  "method": {
+    "interpretation": "事实来自发布者；为何关注为编辑分析；CANN启发全部为推断/建议。未独立复现或上板。",
+    "date_policy": "论文按arXiv v1 UTC，解读采用抓取时周内版本；其他按正文日期或Release published_at UTC。",
+    "access_notes": "GitHub Trending仅作滚动发现入口，无周初/周末星数快照，不报告净周增排名。HF每日Papers API按11月30日至12月6日抓取并保存条目；日榜可能包含旧稿，本文5篇论文均回查arXiv v1日期。Simon首页直连仍显示11月内容，改查12月归档及逐文页面。Jeff最新直连文章仍为11月26日，Mitchell目录未发现本周署名新文；Paul Graham目录未取得可核验周内新文日期，不重复上周阅读。DeepMind目录仅有月份，未逐文确认周内日期的内容不纳入；OpenAI News抓取未取得可可靠解析的周内技术原文，未用搜索摘要充当技术事实。机器之心未取得可核验周内原文，媒体线索不作为核心证据。SGLang提交API返回429，改查标签页面，缺失版本矩阵明确为未核实。 HF 12月5日、6日API均返回空列表，未视为有独立日榜。CANN下载页和MindIE页直连仅返回动态页面壳，未据此宣布本周产品版本发布。"
+  },
+  "entries": [
+    {
+      "track": "AI Agent / Agentic",
+      "title": "DR Tulu 2：用模拟搜索环境训练长流程研究 Agent",
+      "date": "2026-12-01",
+      "url": "https://arxiv.org/abs/2612.02821",
+      "kind": "arXiv 本周新稿",
+      "fact": "DR-Anything 从文档集合与少量种子共同构造问题、验证器和本地搜索环境。作者报告搜索等待时间降低233倍，在通用、金融与科学三个领域未观察到模拟到真实的性能落差；DR-Tulu2-4B 在10个评测中的9个领先受测开放研究 Agent。",
+      "why": "233倍指搜索等待，不能解读成总训练加速。模拟语料是否覆盖真实搜索分布，是复用该方法时首先要重验的前提。",
+      "cann_implication": "可用固定 CANN 文档、代码和历史故障构建可重放研究环境，再在真实仓库与开发机留出测试；验证器必须检查引用和执行结果。未核实该模型的昇腾训练或推理支持。",
+      "extra_sources": [
+        "https://huggingface.co/blog/allenai/dr-tulu2"
+      ],
+      "environment": null,
+      "date_basis": "arXiv v1 UTC 首次提交；解读采用抓取时周内最新版本"
+    },
+    {
+      "track": "AI Agent / Agentic",
+      "title": "PrismGuard：把历史状态、风险信号与拦截策略分开",
+      "date": "2026-12-03",
+      "url": "https://arxiv.org/abs/2612.06137",
+      "kind": "arXiv 本周新稿",
+      "fact": "论文将确认历史压缩为任务意图和带来源的环境状态，保留待执行参数原文；Guard 一次前向并行评分安全问题，由确定性规则决定阻断。在 AgentDojo 闭环实验中，Qwen3.6 的攻击成功率由36.58%降至8.26%，保留89.41%的正常任务效用。",
+      "why": "分数依赖任务、阈值和主机重规划；离线 F1 与闭环攻击成功率不能混用。状态压缩自身也需要验证不会丢失用户约束。",
+      "cann_implication": "远程 NPU Agent 可把允许的工作目录、设备和命令范围作为独立状态，将环境观测与授权分开保存；模型建议与真正执行之间保留可审计的规则层。未核实 NPU 部署。",
+      "extra_sources": [],
+      "environment": null,
+      "date_basis": "arXiv v1 UTC 首次提交；解读采用抓取时周内最新版本"
+    },
+    {
+      "track": "AI Agent / Agentic",
+      "title": "CUGA 的 VAKRA 经验：固定模型，改进工具调用流程",
+      "date": "2026-12-01",
+      "url": "https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra",
+      "kind": "IBM 研究团队工程文章",
+      "fact": "IBM 固定 GPT-OSS-120B，对 CUGA 增加原生逐步函数调用、可配置工具候选筛选和最终答案流水线；作者报告 multihop 成功率从19%提高到52.8%，并将 VAKRA 适配放在独立 adapter 中。",
+      "why": "串行依赖任务若一次生成整段调用代码，可能在看到第一步结果前就猜错后续参数。结果说明 harness 设计值得单独消融，不能把全部收益归因于模型。",
+      "cann_implication": "算子研发 Agent 可先缩小 API 候选，再按编译与上板结果逐步执行；把通用流程与特定 benchmark adapter 分开。本文不构成 GPT-OSS 的昇腾支持声明。",
+      "extra_sources": [],
+      "environment": null,
+      "date_basis": "发布方正文日期 / GitHub Release published_at UTC"
+    },
+    {
+      "track": "AI Agent / Agentic",
+      "title": "Time to Ground：GUI 成功率需要和响应时间一起看",
+      "date": "2026-11-30",
+      "url": "https://arxiv.org/abs/2611.41659",
+      "kind": "arXiv 本周新稿；周内 v2",
+      "fact": "SS-E 收录9,160个真实录屏任务、36类场景，以逐任务人类耗时为参考构建 H-GATE；评测涉及7类 GPU、38个模型和87种配置。论文发现延长推理与放大裁剪通常降低效率，最优模型随硬件改变。",
+      "why": "命中目标但错过交互时机仍可能失败；减少视觉 token 也不保证更快。本文按11月30日 v1 纳入，摘要解读采用12月3日 v2。",
+      "cann_implication": "远程 Jupyter/NPU 控制台 Agent 应同时记录定位精度、模型耗时、截图与网络延迟，按设备验证 token 预算；此处 GPU 结果不外推昇腾。",
+      "extra_sources": [],
+      "environment": null,
+      "date_basis": "arXiv v1 UTC 首次提交；解读采用抓取时周内最新版本"
+    },
+    {
+      "track": "LLM 训练与推理",
+      "title": "Forge V2：Agent RL 调度利用可预测的工具等待",
+      "date": "2026-12-04",
+      "url": "https://huggingface.co/blog/MiniMaxAI/forge-v2",
+      "kind": "MiniMax 官方团队工程文章",
+      "fact": "MiniMax 介绍支撑 M4 的 Forge V2：覆盖3T参数、1M上下文和万加速器规模，AFlow 保存全局会话状态并每5秒预测工具耗时与输出长度；预先切换 Prefill/Decode 角色，相对固定比例与滞后响应调度的有效 rollout 吞吐分别提高51%和13%。",
+      "why": "这是作者生产负载结果。收益依赖预测准确率、5–10秒切换开销和执行图预捕获；不能照搬为任意在线服务的加速比例。",
+      "cann_implication": "昇腾 RL 系统可把工具等待纳入 rollout 成本模型，单独测权重重分片、图切换和长尾会话成本；先验证预测净收益，未核实 Forge 的 CANN 实现。",
+      "extra_sources": [],
+      "environment": null,
+      "date_basis": "发布方正文日期 / GitHub Release published_at UTC"
+    },
+    {
+      "track": "LLM 训练与推理",
+      "title": "Recurloop：深度循环与跨 token 状态要协同设计",
+      "date": "2026-12-02",
+      "url": "https://arxiv.org/abs/2612.03907",
+      "kind": "arXiv 本周新稿",
+      "fact": "论文用门控 RMS 反馈、双流结构与周期多遍调度结合深度权重复用和跨 token 反馈；在113M–1.3B、匹配 token/FLOPs 的实验中报告最多2.39倍 FLOP 效率，H100 训练墙钟加速1.64–1.85倍。Parallel KV 全前缀解码保留单遍87%–93%的速度。",
+      "why": "参数更少不等于时延按比例下降；跨 token 依赖改变并行性。论文仍是小规模模型证据，不能直接推到超大 MoE。",
+      "cann_implication": "可对照 CANN 图执行中的状态生命周期、跨步依赖和 KV 占用，将理论 FLOPs 与实际访存/同步开销分开测量；无昇腾复现证据。",
+      "extra_sources": [],
+      "environment": null,
+      "date_basis": "arXiv v1 UTC 首次提交；解读采用抓取时周内最新版本"
+    },
+    {
+      "track": "LLM 训练与推理",
+      "title": "Olmicro：小模型开放到中间 checkpoint",
+      "date": "2026-11-30",
+      "url": "https://huggingface.co/blog/allenai/olmicro",
+      "kind": "Ai2 官方团队模型发布",
+      "fact": "Ai2 发布275M、450M、810M、1.4B、2.7B五种 base 模型，采用80% Gated DeltaNet与20%全注意力、支持64K上下文，并开放训练代码、数据、评估和1,707个中间 checkpoint。最小模型预训练约需一台八卡 B300 节点一天。",
+      "why": "统一配方和中间状态便于做可控实验；base 模型与可直接使用的聊天模型不同，训练资源描述也不是整个生态的最低部署要求。",
+      "cann_implication": "可作为混合注意力算子、低精度累加和长序列状态回归的候选研究集；需另核模型 loader、GDN 与图执行覆盖，本周未发现 CANN 完整适配证据。",
+      "extra_sources": [],
+      "environment": null,
+      "date_basis": "发布方正文日期 / GitHub Release published_at UTC"
+    },
+    {
+      "track": "LLM 训练与推理",
+      "title": "NIM 自动调优：先锁定负载与延迟约束",
+      "date": "2026-12-04",
+      "url": "https://developer.nvidia.com/blog/how-nvidia-nim-tuning-delivers-2x-throughput-for-open-models/",
+      "kind": "NVIDIA 官方技术文章",
+      "fact": "NVIDIA 将配置调优组织为假设、补丁、专用硬件测量和验收循环；在37个模型、58组模型/GPU组合上，相对默认引擎的吞吐几何平均为1.39倍，最高约2倍，约束为平均 ITL≤20ms、TTFT≤10s。部分模型收益约3%以内。",
+      "why": "标题最大值不能代替总体收益；H200、B200与GB300上相同模型表现也不同。配置、精度和流量范围必须和数字一起保存。",
+      "cann_implication": "CANN 自动调优可固定 checkpoint、流量、硬件拓扑和上下文，保存失败假设与回滚结果，以满足 TTFT/TPOT 后的吞吐排序；NVIDIA 数字不是昇腾目标值。",
+      "extra_sources": [],
+      "environment": null,
+      "date_basis": "发布方正文日期 / GitHub Release published_at UTC"
+    },
+    {
+      "track": "开发者工具",
+      "title": "ty 1.0：类型检查性能与诊断质量一起验收",
+      "date": "2026-12-01",
+      "url": "https://astral.sh/blog/ty-1.0",
+      "kind": "Astral 官方发布",
+      "fact": "Astral 宣布 Rust 编写的 Python 类型检查器和语言服务器 ty 1.0，并推荐生产使用。其 M3 Max 命令行基准在18个项目中有16个最快；正文同时报告 Python typing conformance suite 的误报/漏报及 Pydantic、Django、pytest 支持。",
+      "why": "工具快不代表能无损替换现有检查器；推断规则、插件与误报差异需要按项目验证。作者引用的迁移加速属于特定组织负载。",
+      "cann_implication": "CANN Python 封装和测试工具可选择一个模块试迁移，记录既有诊断差异与 CI 时间；类型检查不能替代 torch_npu 运行时与上板精度验证。",
+      "extra_sources": [],
+      "environment": null,
+      "date_basis": "发布方正文日期 / GitHub Release published_at UTC"
+    },
+    {
+      "track": "开发者工具",
+      "title": "Copilot 服务端认证 GA：让后台 Agent 使用组织身份",
+      "date": "2026-12-03",
+      "url": "https://github.blog/changelog/2026-12-03-github-copilot-server-to-server-authentication-is-now-generally-available/",
+      "kind": "GitHub 官方更新",
+      "fact": "Copilot SDK 的 server-to-server 认证正式可用：服务可用短期 GitHub App installation token 代表组织请求，使用量归属组织，模型策略、预算与支出控制继续生效；管理员可暂停或卸载 App 撤销访问。",
+      "why": "后台任务不必依赖个人登录态，但应用安装范围与组织预算仍需管理。GA 是该认证能力的状态，不代表所有 SDK 功能一起稳定。",
+      "cann_implication": "社区构建、适配与评测机器人可借鉴应用身份、短期凭证和按服务计费的设计，减少个人凭证依赖；不意味着本地发布环境已配置凭证。",
+      "extra_sources": [],
+      "environment": null,
+      "date_basis": "发布方正文日期 / GitHub Release published_at UTC"
+    },
+    {
+      "track": "开发者工具",
+      "title": "AI usage API：缓存 token 也要单独核算",
+      "date": "2026-12-02",
+      "url": "https://github.blog/changelog/2026-12-02-per-model-token-breakdown-in-the-ai-usage-rest-api/",
+      "kind": "GitHub 官方更新",
+      "fact": "GitHub 的个人、组织和企业 AI credit usage API 增加六类原始 token 数：输入、输出、图像输入/输出、缓存读与写，支持既有时间/用户/模型筛选。通常从12月1日开始采集，之前的字段可能为0。",
+      "why": "原始 token 未加定价或折扣，历史0也不等于没有调用；看板必须保留采集起点和缓存口径。",
+      "cann_implication": "昇腾推理成本看板可同时记录 prefill、decode、缓存复用和设备时间，避免仅用输出 token 解释吞吐或费用。该接口不是 NPU 性能指标。",
+      "extra_sources": [],
+      "environment": null,
+      "date_basis": "发布方正文日期 / GitHub Release published_at UTC"
+    },
+    {
+      "track": "开发者工具",
+      "title": "npm 批量审批：批准绑定确切包与版本集合",
+      "date": "2026-11-30",
+      "url": "https://github.blog/changelog/2026-11-30-npm-batch-approval-releases-for-staged-packages/",
+      "kind": "GitHub/npm 官方更新",
+      "fact": "Staged Publishing Plans 将多个暂存版本组合在一次2FA审批下发布，每个包最多一个版本；批准绑定审批时展示的确切包/版本集合，减少 monorepo 逐包确认和依赖包尚未全部发布的窗口。",
+      "why": "关键是可复查的发布集合与统一审批；这不等于整个软件供应链已获正确性保证。",
+      "cann_implication": "CANN 周边多 wheel/插件发布可借鉴冻结清单、版本配套与审批绑定，减少部分发布造成的安装组合漂移；npm 的机制不能直接当作 PyPI 能力。",
+      "extra_sources": [],
+      "environment": null,
+      "date_basis": "发布方正文日期 / GitHub Release published_at UTC"
+    },
+    {
+      "track": "新兴生态",
+      "title": "Qwen4 发布：活跃参数不能代表全部部署体积",
+      "date": "2026-12-04",
+      "url": "https://huggingface.co/blog/qwen4",
+      "kind": "Hugging Face 官方协作公告",
+      "fact": "HF 与 Qwen 团队介绍 Qwen4-35B-A3B：约35B主参数、每 token 约3.8B活跃参数，另有约20.5B PLE（总量约56B），支持文本/图像/视频输入及原生1M上下文，Apache-2.0许可。文章列出 transformers、llama.cpp、vLLM、SGLang 等首日集成。",
+      "why": "稀疏激活降低计算量，但 PLE 权重、视觉编码器和长上下文缓存仍决定内存/带宽。通用框架集成名单不是各硬件后端支持矩阵。",
+      "cann_implication": "需要逐项核对 PLE 分片/卸载、GDN、QSA、视觉路径与量化格式。本周未发现足以确认 Qwen4 在 CANN 首日完整支持的版本矩阵，不能由上游 vLLM/SGLang 支持推定。",
+      "extra_sources": [
+        "https://huggingface.co/Qwen/Qwen4-35B-A3B/raw/main/README.md"
+      ],
+      "environment": null,
+      "date_basis": "发布方正文日期 / GitHub Release published_at UTC"
+    },
+    {
+      "track": "新兴生态",
+      "title": "开放生态报告：热度、可复现性与能力要分开",
+      "date": "2026-11-30",
+      "url": "https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026",
+      "kind": "Hugging Face 官方分析",
+      "fact": "HF 秋季报告称 Hub 已有超过300万公开模型、100万数据集和150万 Spaces，并分析开放模型、主权 AI 及机器人/评估数据增长。文中明确提到部分模型终端评测使用不同 harness。",
+      "why": "这些是平台口径和截面观察，不是本周净新增或全行业份额；不同 harness 的榜单分数不能直接横比。",
+      "cann_implication": "CANN 社区可把热度名单转为可复现适配台账：权重、许可、硬件、依赖、用例与维护状态比单个下载量更能说明部署成熟度。",
+      "extra_sources": [],
+      "environment": null,
+      "date_basis": "发布方正文日期 / GitHub Release published_at UTC"
+    },
+    {
+      "track": "新兴生态",
+      "title": "CUDA Tile/SIMT 互操作：库调用也要携带资源契约",
+      "date": "2026-12-03",
+      "url": "https://developer.nvidia.com/blog/combine-tile-code-and-simt-library-calls-in-one-kernel-with-nvidia-cuda-tile/",
+      "kind": "NVIDIA 官方技术文章",
+      "fact": "CUDA 13.5 预览允许 Tile kernel 调用支持的 SIMT 库设备函数。tilelib 提供 tile形状、dtype、目标 GPU、线程布局、共享内存和同步要求，由编译器选实现并链接到单一 kernel，减少中间全局内存交换。",
+      "why": "属于预览能力，依赖支持该机制的库。价值不只在融合，还在显式描述布局、同步和资源要求，避免把任意设备函数当成可组合模块。",
+      "cann_implication": "Ascend C 与张量 DSL 可借鉴可查询的资源/同步契约和编译缓存版本绑定；需按昇腾架构重新设计，CUDA API 和样例收益不可直接移植。",
+      "extra_sources": [],
+      "environment": null,
+      "date_basis": "发布方正文日期 / GitHub Release published_at UTC"
+    },
+    {
+      "track": "新兴生态",
+      "title": "SpecWAM：动作生成从草稿验收走向联合修正",
+      "date": "2026-12-03",
+      "url": "https://arxiv.org/abs/2612.05210",
+      "kind": "arXiv 本周新稿",
+      "fact": "SpecWAM 的草稿学生读取教师缓存，一次生成动作块；将低/高噪声副本合批交给冻结教师，用一步分别修正或重画。作者只训练3.3M LoRA参数、不到一 GPU 小时，在 RoboTwin 2.0 上相同草稿下优于传统 speculative decoding。",
+      "why": "论文最多23.7倍加速还包括位不变执行引擎，不能只归功于算法，也不能类比文本投机解码的分布保持性质。",
+      "cann_implication": "机器人推理适配可分别评测草稿、教师批处理、缓存复用与执行引擎贡献，同时保留任务成功率和控制延迟；未核实该 WAM 的昇腾适配。",
+      "extra_sources": [],
+      "environment": null,
+      "date_basis": "arXiv v1 UTC 首次提交；解读采用抓取时周内最新版本"
+    },
+    {
+      "track": "昇腾 CANN 生态",
+      "title": "vLLM Ascend v0.34.0rc1：模型适配与升级边界同时发布",
+      "date": "2026-12-03",
+      "url": "https://github.com/vllm-project/vllm-ascend/releases/tag/v0.34.0rc1",
+      "kind": "框架候选版；不是新模型发布",
+      "fact": "Release 新增 Kimi-K3.1-Pro 的 A3 W4A8 与950DT W4A8-MXFP路径，并增强 DeepSeek-V4.1-Flash 在 A2/A3/950DT 的服务能力。Kimi 指南明确 A2、950PR 不支持，PD proxy仅参考、不推荐生产；指南还称模型自v0.30.0起支持，与本次Release“新增”表述不一致，最早适配日期未核实。",
+      "why": "本次候选版可作为版本化支持证据，不能写成模型12月3日首发或首次适配。Model Runner V1移除；部分旧模型将在v0.34.0退出活跃维护，升级需单独回归。",
+      "cann_implication": "建议以固定标签指南和镜像组合验收模型、量化、长上下文及PD配置；不要混用旧框架与新CANN。硬件支持范围与生产拓扑限制应与启动命令一起交付。",
+      "extra_sources": [
+        "https://raw.githubusercontent.com/vllm-project/vllm-ascend/v0.34.0rc1/docs/source/tutorials/models/Kimi-K3.1-Pro.md",
+        "https://raw.githubusercontent.com/vllm-project/vllm-ascend/v0.34.0rc1/docs/source/community/versioning_policy.md",
+        "https://raw.githubusercontent.com/vllm-project/vllm-ascend/v0.34.0rc1/docs/source/getting_started/installation.md"
+      ],
+      "environment": {
+        "hardware": "Kimi: Atlas 800I A3、950DT；不支持A2/950PR。DeepSeek-V4.1-Flash: A2/A3/950DT",
+        "framework": "vLLM Ascend v0.34.0rc1 / vLLM 0.34.0",
+        "CANN": "9.3.0_20261128161700",
+        "driver_firmware": "未核实（抓取的安装源码使用模板变量，未当作具体版本）",
+        "pytorch": "2.10.0",
+        "torch_npu": "2.10.0.post7",
+        "triton_ascend": "3.6.0.post2",
+        "limits": "RC；Kimi指南对最早支持版本存在表述差异；PD proxy仅参考；Runner V1移除"
+      },
+      "date_basis": "发布方正文日期 / GitHub Release published_at UTC"
+    },
+    {
+      "track": "昇腾 CANN 生态",
+      "title": "v0.30.0.post1：KV 生命周期修复与 A5 镜像分支",
+      "date": "2026-12-04",
+      "url": "https://github.com/vllm-project/vllm-ascend/releases/tag/v0.30.0.post1",
+      "kind": "既有稳定分支补丁",
+      "fact": "补丁修复 DeepSeek-V4.1-Flash 在 Atlas 800I A3 启用 KV Pool 时的精度回归：chunked prefill 不再把释放的滑窗 slot发布到历史key；bulk save在所有worker读取完成前保留源块。另补 A5 UBX/PCIe镜像，SFA ACLNN入口改名为SparseFlashAttentionVllm。",
+      "why": "这是既有框架正确性与安装覆盖更新。恢复整批保存 fence可能影响吞吐；直接 ACLNN 调用方需更新入口并重编译，Python torch.ops入口未变。",
+      "cann_implication": "回归用例应覆盖跨chunk滑窗、异步保存、外部KV逐层加载与非root运行；升级先确认镜像分支和直接调用接口。不能将补丁归类为新模型首发支持。",
+      "extra_sources": [],
+      "environment": {
+        "hardware": "A2/A3/310P/A5镜像；新增A5 UBX与A5 PCIe Dockerfile",
+        "framework": "vLLM Ascend v0.30.0.post1 / vLLM 0.30.0",
+        "CANN": "常规镜像9.2.1；A5 UBX 9.2.0_20261128092700；A5 PCIe 9.2.3_20261201091500",
+        "driver_firmware": "未核实",
+        "torch_npu": "2.10.0.post7",
+        "triton_ascend": "3.6.0.post2",
+        "kv_pool": "memfabric-hybrid / memcache-hybrid 1.3.1",
+        "limits": "不是全平台全模型支持声明；SFA直接ACLNN消费者需要重编译"
+      },
+      "date_basis": "发布方正文日期 / GitHub Release published_at UTC"
+    },
+    {
+      "track": "昇腾 CANN 生态",
+      "title": "sgl-kernel-npu post1：先验证 split CopySFA 元数据",
+      "date": "2026-12-04",
+      "url": "https://github.com/sgl-project/sgl-kernel-npu/releases/tag/2026.12.0.post1",
+      "kind": "算子包标签更新",
+      "fact": "2026.12.0.post1 标签对应8b6fbaf，页面显示“Prepare request metadata for split CopySFA”：在后端派发前拒绝不支持的tensor几何、dtype和layout，保留ARCH22验证并标记ARCH35支持。API Release正文为空，提交API返回429，本条以标签页面可见提交说明为依据。",
+      "why": "元数据合法性是算子正确性入口；架构标记并不能证明某模型、完整推理框架或所有部署组合可用。",
+      "cann_implication": "可将 malformed input 与layout/dtype约束纳入算子门禁。硬件产品型号、CANN、驱动、torch_npu和SGLang完整版本矩阵均未核实，不对模型部署支持作外推。",
+      "extra_sources": [],
+      "environment": {
+        "package": "sgl-kernel-npu 2026.12.0.post1",
+        "commit": "8b6fbaf",
+        "hardware": "仅确认ARCH22/ARCH35标记；具体产品映射未核实",
+        "CANN": "未核实",
+        "driver_firmware": "未核实",
+        "torch_npu": "未核实",
+        "framework": "SGLang版本未核实",
+        "limits": "仅元数据检查/准备，不是模型适配公告"
+      },
+      "date_basis": "发布方正文日期 / GitHub Release published_at UTC"
+    }
+  ],
+  "reading": [
+    {
+      "title": "ty 1.0",
+      "author": "Charlie Marsh / Astral",
+      "date": "2026-12-01",
+      "url": "https://astral.sh/blog/ty-1.0",
+      "summary": "从类型推断、诊断正确性、真实项目性能与库适配解释1.0成熟度，给出可检查的例子。",
+      "why": "适合维护 Python SDK/测试设施的开发者；先对照项目诊断再决定迁移，不只看速度图。"
+    },
+    {
+      "title": "Large CSV imports in Datasette (Datasette Advent Day 1)",
+      "author": "Simon Willison",
+      "date": "2026-12-01",
+      "url": "https://simonwillison.net/2026/Dec/1/large-csv-imports-in-datasette-datasette-advent-day-1/",
+      "summary": "作者以配套短文和演示介绍浏览器流式解析 CSV/TSV、分批写入 API，并展示筛选与列排序。",
+      "why": "可借鉴为 profiling CSV 与测试结果的轻量浏览入口；属于演示短文，不作为长篇性能研究。"
+    },
+    {
+      "title": "Datasette Apps (Datasette Advent Day 6)",
+      "author": "Simon Willison",
+      "date": "2026-12-06",
+      "url": "https://simonwillison.net/2026/Dec/6/datasette-apps/",
+      "summary": "作者介绍在 Datasette 内运行 HTML/JS 小应用，通过沙箱受控查询数据库，附自定义看板演示与项目README。",
+      "why": "适合思考如何把性能数据做成可交互应用，同时明确数据查询权限；本周只选少量可核验内容。"
+    }
+  ],
+  "sources": [
+    {
+      "key": "hf",
+      "url": "https://huggingface.co/blog",
+      "final_url": "https://huggingface.co/blog",
+      "status": 200,
+      "sha256": "7404471a1a427edefaee186af05688a6b7e58fe818ae9aa6ba520086c51d0c3a",
+      "accessed_at": "2026-12-07T00:29:49.555543+00:00"
+    },
+    {
+      "key": "github",
+      "url": "https://github.blog/changelog/",
+      "final_url": "https://blog.github.com/changelog/",
+      "status": 200,
+      "sha256": "585d79ba5f1037940333fafca3d682bdcc4e3f94e62d139b9fb5e887bc7242a8",
+      "accessed_at": "2026-12-07T00:29:52.924432+00:00"
+    },
+    {
+      "key": "nvidia",
+      "url": "https://developer.nvidia.com/blog/",
+      "final_url": "https://developer.nvidia.com/blog/",
+      "status": 200,
+      "sha256": "c34f928525dc6174199017f7955cc88e8f2d65933420a2431a6fe9fb9e892592",
+      "accessed_at": "2026-12-07T00:29:50.399312+00:00"
+    },
+    {
+      "key": "simon",
+      "url": "https://simonwillison.net/",
+      "final_url": "https://simonwillison.net/",
+      "status": 200,
+      "sha256": "6ca6eec2883a2c9828ac31227fc97cdfc9821efd760192c009f38dfeecd7123a",
+      "accessed_at": "2026-12-07T00:29:49.318503+00:00"
+    },
+    {
+      "key": "jeff",
+      "url": "https://www.jeffgeerling.com/",
+      "final_url": "https://www.jeffgeerling.com/",
+      "status": 200,
+      "sha256": "6aafa9edea0f30f3b9baab0666dccb0869a5d9312750be48679f16ab052d52fe",
+      "accessed_at": "2026-12-07T00:29:49.171440+00:00"
+    },
+    {
+      "key": "mitchell",
+      "url": "https://mitchellh.com/writing",
+      "final_url": "https://mitchellh.com/writing",
+      "status": 200,
+      "sha256": "d8c08a743513dc83d0ff3f330cbba41b0b1c51e8c45134d5e2e4f41b066a8df7",
+      "accessed_at": "2026-12-07T00:29:49.182527+00:00"
+    },
+    {
+      "key": "pg",
+      "url": "https://paulgraham.com/articles.html",
+      "final_url": "https://paulgraham.com/articles.html",
+      "status": 200,
+      "sha256": "cd3e057bb9a51d7b8d30758c57100ec2ab8354368b43816c27bf20384bed7017",
+      "accessed_at": "2026-12-07T00:29:49.449209+00:00"
+    },
+    {
+      "key": "openai",
+      "url": "https://openai.com/news/",
+      "final_url": "https://openai.com/news/",
+      "status": 200,
+      "sha256": "05828623f00bd2b3c196435f62868aeaf4129ce46ed9bdd5322367292ed7d6bf",
+      "accessed_at": "2026-12-07T00:29:49.462784+00:00"
+    },
+    {
+      "key": "deepmind",
+      "url": "https://deepmind.google/blog/",
+      "final_url": "https://deepmind.google/blog/",
+      "status": 200,
+      "sha256": "dad57c5d6b807e0ef6697303776894c0878932c41897702bef32af63bc9bc854",
+      "accessed_at": "2026-12-07T00:29:49.812787+00:00"
+    },
+    {
+      "key": "trending",
+      "url": "https://github.com/trending?since=weekly",
+      "final_url": "https://github.com/trending?since=weekly",
+      "status": 200,
+      "sha256": "bb6c5650a3b746d2938ca596fec62d8642762f38825d29c92fec6ed0c6ed3426",
+      "accessed_at": "2026-12-07T00:29:50.588474+00:00"
+    },
+    {
+      "key": "jiqizhixin",
+      "url": "https://www.jiqizhixin.com/",
+      "final_url": "https://www.jiqizhixin.com/",
+      "status": 200,
+      "sha256": "7093666123edef70610540b9794f10a387b7c333899cf36c35b0b92586fa4875",
+      "accessed_at": "2026-12-07T00:29:48.490916+00:00"
+    },
+    {
+      "key": "vllm",
+      "url": "https://api.github.com/repos/vllm-project/vllm-ascend/releases?per_page=10",
+      "final_url": "https://api.github.com/repos/vllm-project/vllm-ascend/releases?per_page=10",
+      "status": 200,
+      "sha256": "8cb2f41e894a3a32602e4585da80cdf91d5b882c720ef0e8d2fc5848096b0855",
+      "accessed_at": "2026-12-07T00:29:49.705869+00:00",
+      "releases": [
+        {
+          "tag": "v0.30.0.post1",
+          "published_at": "2026-12-04T11:45:52Z",
+          "url": "https://github.com/vllm-project/vllm-ascend/releases/tag/v0.30.0.post1",
+          "target": "main"
+        },
+        {
+          "tag": "v0.34.0rc1",
+          "published_at": "2026-12-03T14:07:49Z",
+          "url": "https://github.com/vllm-project/vllm-ascend/releases/tag/v0.34.0rc1",
+          "target": "main"
+        },
+        {
+          "tag": "v0.32.0rc1",
+          "published_at": "2026-11-10T16:45:28Z",
+          "url": "https://github.com/vllm-project/vllm-ascend/releases/tag/v0.32.0rc1",
+          "target": "releases/v0.32.0rc"
+        },
+        {
+          "tag": "v0.30.0",
+          "published_at": "2026-10-29T14:07:04Z",
+          "url": "https://github.com/vllm-project/vllm-ascend/releases/tag/v0.30.0",
+          "target": "releases/v0.30.0"
+        },
+        {
+          "tag": "v0.30.0rc2",
+          "published_at": "2026-10-13T15:24:29Z",
+          "url": "https://github.com/vllm-project/vllm-ascend/releases/tag/v0.30.0rc2",
+          "target": "releases/v0.30.0rc2"
+        },
+        {
+          "tag": "v0.30.0rc1",
+          "published_at": "2026-10-12T13:46:38Z",
+          "url": "https://github.com/vllm-project/vllm-ascend/releases/tag/v0.30.0rc1",
+          "target": "releases/v0.30.0"
+        },
+        {
+          "tag": "v0.27.1rc1",
+          "published_at": "2026-09-29T11:55:02Z",
+          "url": "https://github.com/vllm-project/vllm-ascend/releases/tag/v0.27.1rc1",
+          "target": "main"
+        },
+        {
+          "tag": "v0.23.0.post1",
+          "published_at": "2026-09-22T02:47:19Z",
+          "url": "https://github.com/vllm-project/vllm-ascend/releases/tag/v0.23.0.post1",
+          "target": "1cdb8c4db6e50f36f1fb3283b3e3dd618f6821e8"
+        },
+        {
+          "tag": "v0.26.0rc1",
+          "published_at": "2026-09-03T15:41:14Z",
+          "url": "https://github.com/vllm-project/vllm-ascend/releases/tag/v0.26.0rc1",
+          "target": "main"
+        },
+        {
+          "tag": "v0.23.0",
+          "published_at": "2026-08-16T22:18:14Z",
+          "url": "https://github.com/vllm-project/vllm-ascend/releases/tag/v0.23.0",
+          "target": "releases/v0.23.0"
+        }
+      ]
+    },
+    {
+      "key": "sgl",
+      "url": "https://api.github.com/repos/sgl-project/sgl-kernel-npu/releases?per_page=20",
+      "final_url": "https://api.github.com/repos/sgl-project/sgl-kernel-npu/releases?per_page=20",
+      "status": 200,
+      "sha256": "01faa743e905c25b3e6fc41b1167709d61a5d7400b930ffde60e5358a3b81944",
+      "accessed_at": "2026-12-07T00:29:52.928116+00:00",
+      "releases": [
+        {
+          "tag": "2026.12.0.post1",
+          "published_at": "2026-12-04T08:26:20Z",
+          "url": "https://github.com/sgl-project/sgl-kernel-npu/releases/tag/2026.12.0.post1",
+          "target": "main"
+        },
+        {
+          "tag": "2026.11.0.post18",
+          "published_at": "2026-11-28T08:19:42Z",
+          "url": "https://github.com/sgl-project/sgl-kernel-npu/releases/tag/2026.11.0.post18",
+          "target": "main"
+        },
+        {
+          "tag": "2026.11.0.post17",
+          "published_at": "2026-11-27T14:06:11Z",
+          "url": "https://github.com/sgl-project/sgl-kernel-npu/releases/tag/2026.11.0.post17",
+          "target": "main"
+        },
+        {
+          "tag": "2026.11.0.post16",
+          "published_at": "2026-11-27T01:30:13Z",
+          "url": "https://github.com/sgl-project/sgl-kernel-npu/releases/tag/2026.11.0.post16",
+          "target": "main"
+        },
+        {
+          "tag": "2026.11.0.post15",
+          "published_at": "2026-11-25T08:49:41Z",
+          "url": "https://github.com/sgl-project/sgl-kernel-npu/releases/tag/2026.11.0.post15",
+          "target": "main"
+        },
+        {
+          "tag": "2026.11.0.post14",
+          "published_at": "2026-11-23T01:45:25Z",
+          "url": "https://github.com/sgl-project/sgl-kernel-npu/releases/tag/2026.11.0.post14",
+          "target": "main"
+        },
+        {
+          "tag": "2026.11.0.post13",
+          "published_at": "2026-11-20T09:04:23Z",
+          "url": "https://github.com/sgl-project/sgl-kernel-npu/releases/tag/2026.11.0.post13",
+          "target": "main"
+        },
+        {
+          "tag": "2026.11.0.post12",
+          "published_at": "2026-11-20T03:53:46Z",
+          "url": "https://github.com/sgl-project/sgl-kernel-npu/releases/tag/2026.11.0.post12",
+          "target": "main"
+        },
+        {
+          "tag": "2026.11.0.post9",
+          "published_at": "2026-11-19T11:50:39Z",
+          "url": "https://github.com/sgl-project/sgl-kernel-npu/releases/tag/2026.11.0.post9",
+          "target": "main"
+        },
+        {
+          "tag": "2026.11.0.post11",
+          "published_at": "2026-11-20T02:26:17Z",
+          "url": "https://github.com/sgl-project/sgl-kernel-npu/releases/tag/2026.11.0.post11",
+          "target": "main"
+        },
+        {
+          "tag": "2026.11.0.post10",
+          "published_at": "2026-11-19T14:02:50Z",
+          "url": "https://github.com/sgl-project/sgl-kernel-npu/releases/tag/2026.11.0.post10",
+          "target": "main"
+        },
+        {
+          "tag": "2026.11.0.post8",
+          "published_at": "2026-11-18T03:48:52Z",
+          "url": "https://github.com/sgl-project/sgl-kernel-npu/releases/tag/2026.11.0.post8",
+          "target": "main"
+        },
+        {
+          "tag": "2026.11.0.post7",
+          "published_at": "2026-11-17T12:05:41Z",
+          "url": "https://github.com/sgl-project/sgl-kernel-npu/releases/tag/2026.11.0.post7",
+          "target": "main"
+        },
+        {
+          "tag": "2026.11.0.post6",
+          "published_at": "2026-11-16T10:57:43Z",
+          "url": "https://github.com/sgl-project/sgl-kernel-npu/releases/tag/2026.11.0.post6",
+          "target": "main"
+        },
+        {
+          "tag": "2026.11.0.post5",
+          "published_at": "2026-11-13T11:49:42Z",
+          "url": "https://github.com/sgl-project/sgl-kernel-npu/releases/tag/2026.11.0.post5",
+          "target": "main"
+        },
+        {
+          "tag": "2026.11.0.post4",
+          "published_at": "2026-11-12T15:42:52Z",
+          "url": "https://github.com/sgl-project/sgl-kernel-npu/releases/tag/2026.11.0.post4",
+          "target": "main"
+        },
+        {
+          "tag": "2026.11.0.post3",
+          "published_at": "2026-11-11T06:50:59Z",
+          "url": "https://github.com/sgl-project/sgl-kernel-npu/releases/tag/2026.11.0.post3",
+          "target": "main"
+        },
+        {
+          "tag": "2026.11.0.post2",
+          "published_at": "2026-11-10T07:59:25Z",
+          "url": "https://github.com/sgl-project/sgl-kernel-npu/releases/tag/2026.11.0.post2",
+          "target": "main"
+        },
+        {
+          "tag": "2026.11.0.post1",
+          "published_at": "2026-11-04T01:12:09Z",
+          "url": "https://github.com/sgl-project/sgl-kernel-npu/releases/tag/2026.11.0.post1",
+          "target": "main"
+        },
+        {
+          "tag": "2026.9.0.post12",
+          "published_at": "2026-10-29T06:59:42Z",
+          "url": "https://github.com/sgl-project/sgl-kernel-npu/releases/tag/2026.9.0.post12",
+          "target": "main"
+        }
+      ]
+    },
+    {
+      "key": "triton",
+      "url": "https://triton-ascend.readthedocs.io/en/latest/release_note.html",
+      "final_url": "https://triton-ascend.readthedocs.io/en/latest/release_note.html",
+      "status": 200,
+      "sha256": "6a5557c3d081de338a3b18d2d12fb77f69fc2f5510d99ab92fb08f87f7efc26e",
+      "accessed_at": "2026-12-07T00:29:52.664452+00:00"
+    },
+    {
+      "key": "cann",
+      "url": "https://www.hiascend.com/cann/download",
+      "final_url": "https://www.hiascend.com/cann/download",
+      "status": 200,
+      "sha256": "29471cfcd6357c0b0124640abb1f94f324331890a012b4c75b9991d9c7f064d4",
+      "accessed_at": "2026-12-07T00:29:53.299434+00:00"
+    },
+    {
+      "key": "mindie",
+      "url": "https://www.hiascend.com/software/mindie",
+      "final_url": "https://www.hiascend.com/cn/developer/software/mindie",
+      "status": 200,
+      "sha256": "a6ad2075f739e037e3067ce7599ec8a76ae709df814d40793ce00233df8ee36f",
+      "accessed_at": "2026-12-07T00:29:54.402806+00:00"
+    },
+    {
+      "key": "hf2026-11-30",
+      "url": "https://huggingface.co/api/daily_papers?date=2026-11-30",
+      "final_url": "https://huggingface.co/api/daily_papers?date=2026-11-30",
+      "status": 200,
+      "sha256": "eb8aad710e5ddffdac8ae18f5b414fbf4e73c07d6a5736e62ff0b65f47600487",
+      "accessed_at": "2026-12-07T00:29:53.208981+00:00",
+      "papers": [
+        {
+          "id": "2611.35081",
+          "title": "EponaX: Recipes for Training and Deploying World-Action Models in the Real World",
+          "published_at": "2026-11-25T00:00:00.000Z",
+          "upvotes": 118
+        },
+        {
+          "id": "2611.24578",
+          "title": "BaseRSI: Recursive Self-Improvement of a Base Vision-Language Model via Training-Free Harness Internalization",
+          "published_at": "2026-11-18T00:00:00.000Z",
+          "upvotes": 81
+        },
+        {
+          "id": "2611.36088",
+          "title": "LongWM-Bench: Benchmarking Persistent and Navigable Worlds over Long-Horizon Interaction",
+          "published_at": "2026-11-26T00:00:00.000Z",
+          "upvotes": 63
+        },
+        {
+          "id": "2611.37375",
+          "title": "LightDecision-1: An Open-Vocabulary Probabilistic Multimodal Decision Model",
+          "published_at": "2026-11-27T00:00:00.000Z",
+          "upvotes": 53
+        },
+        {
+          "id": "2611.32172",
+          "title": "MediaStormBench-CameraLog: Can Multimodal Models Identify a Camera's Log Curve?",
+          "published_at": "2026-11-24T00:00:00.000Z",
+          "upvotes": 52
+        },
+        {
+          "id": "2611.34703",
+          "title": "Maco-RL: Scaling Agent Capabilities with Mixed-Task Reinforcement Learning",
+          "published_at": "2026-11-26T00:00:00.000Z",
+          "upvotes": 43
+        },
+        {
+          "id": "2611.34646",
+          "title": "REE: A Scientific Research Entrance Exam for AI Agents",
+          "published_at": "2026-11-25T00:00:00.000Z",
+          "upvotes": 35
+        },
+        {
+          "id": "2611.36545",
+          "title": "KVAE-3.0: Extending Tokenizers Capabilities with Latent Alignment",
+          "published_at": "2026-11-26T00:00:00.000Z",
+          "upvotes": 35
+        },
+        {
+          "id": "2611.36826",
+          "title": "More Informed Teachers, Less Reliable Supervision: An Empirical Analysis of Privileged On-Policy Distillation for Retrieval-Augmented Generation",
+          "published_at": "2026-11-27T00:00:00.000Z",
+          "upvotes": 32
+        },
+        {
+          "id": "2611.34043",
+          "title": "WISER-RL: A Wake-Sleep Learning Mechanism for Robot Reinforcement Learning from One Demonstration",
+          "published_at": "2026-11-25T00:00:00.000Z",
+          "upvotes": 32
+        },
+        {
+          "id": "2611.36564",
+          "title": "LEAP: Lean as Policy for Verifiable Robot Control",
+          "published_at": "2026-11-26T00:00:00.000Z",
+          "upvotes": 29
+        },
+        {
+          "id": "2611.29912",
+          "title": "SuperNav-1.5: Structured Spatial Memory For Agentic Navigation Systems",
+          "published_at": "2026-11-24T00:00:00.000Z",
+          "upvotes": 28
+        },
+        {
+          "id": "2611.37561",
+          "title": "DMTP: A Better First Token for Block Drafting via MTP",
+          "published_at": "2026-11-27T00:00:00.000Z",
+          "upvotes": 22
+        },
+        {
+          "id": "2611.35765",
+          "title": "Agent Learning from Single-Feedback Deployment Experience",
+          "published_at": "2026-11-26T00:00:00.000Z",
+          "upvotes": 22
+        },
+        {
+          "id": "2611.38444",
+          "title": "Mining and Simulating Engineer Workflows for Agentic CAD Modeling",
+          "published_at": "2026-11-28T00:00:00.000Z",
+          "upvotes": 19
+        },
+        {
+          "id": "2611.35321",
+          "title": "Verifying Visual Claims Step by Step for On-Policy Distillation",
+          "published_at": "2026-11-25T00:00:00.000Z",
+          "upvotes": 19
+        },
+        {
+          "id": "2611.37359",
+          "title": "MemoRenderer: Code-Driven Generative World Rendering with Geometry-Aligned Memory",
+          "published_at": "2026-11-27T00:00:00.000Z",
+          "upvotes": 19
+        },
+        {
+          "id": "2611.37854",
+          "title": "ALV: Advancing Whole-Body Intelligence in Reverse, from Action to Language to Vision",
+          "published_at": "2026-11-27T00:00:00.000Z",
+          "upvotes": 17
+        },
+        {
+          "id": "2611.36484",
+          "title": "MeshAxiom: An Agent-Native 3D Foundation Stack for Programmable Worlds",
+          "published_at": "2026-11-26T00:00:00.000Z",
+          "upvotes": 17
+        },
+        {
+          "id": "2611.32016",
+          "title": "RoboHarness-RL: Agentic Reinforcement Learning for VLM-Based Robot Manipulation",
+          "published_at": "2026-11-24T00:00:00.000Z",
+          "upvotes": 16
+        },
+        {
+          "id": "2611.36099",
+          "title": "Reconsolidatable Streaming 3D Reconstruction",
+          "published_at": "2026-11-26T00:00:00.000Z",
+          "upvotes": 15
+        },
+        {
+          "id": "2611.35735",
+          "title": "FiatLux: Video Relighting with Lightgrams and Reciprocal Illumination Learning",
+          "published_at": "2026-11-26T00:00:00.000Z",
+          "upvotes": 15
+        },
+        {
+          "id": "2611.35786",
+          "title": "GUI-JEV: Grounded Action Selection for Fast GUI Automation",
+          "published_at": "2026-11-26T00:00:00.000Z",
+          "upvotes": 14
+        },
+        {
+          "id": "2611.37846",
+          "title": "Intrinsic Layers: Unifying Amodal Layering and Intrinsic Decomposition for Object Editing and Cross-Scene Reinsertion",
+          "published_at": "2026-11-27T00:00:00.000Z",
+          "upvotes": 13
+        },
+        {
+          "id": "2611.34529",
+          "title": "AliceAI-Foundation-80B-A3B-Base",
+          "published_at": "2026-11-25T00:00:00.000Z",
+          "upvotes": 11
+        },
+        {
+          "id": "2611.32660",
+          "title": "Bathys: Advancing Deep Search Agents",
+          "published_at": "2026-11-24T00:00:00.000Z",
+          "upvotes": 11
+        },
+        {
+          "id": "2611.35782",
+          "title": "MaLiang: Painting Playable Game Worlds from Numbers",
+          "published_at": "2026-11-26T00:00:00.000Z",
+          "upvotes": 11
+        },
+        {
+          "id": "2611.35690",
+          "title": "Endogenous and Exogenous Memory for World Action Models",
+          "published_at": "2026-11-26T00:00:00.000Z",
+          "upvotes": 11
+        },
+        {
+          "id": "2611.36327",
+          "title": "EnRealWorld: 4D World Creation as Agentic Engineering",
+          "published_at": "2026-11-26T00:00:00.000Z",
+          "upvotes": 9
+        },
+        {
+          "id": "2611.32445",
+          "title": "A Mesh to Remember: Persistent Appearance for Interactive Video Worlds",
+          "published_at": "2026-11-24T00:00:00.000Z",
+          "upvotes": 9
+        },
+        {
+          "id": "2611.35375",
+          "title": "VideoCoS: When Do Executable World States Help Video Reasoning and Generation?",
+          "published_at": "2026-11-26T00:00:00.000Z",
+          "upvotes": 8
+        },
+        {
+          "id": "2611.37898",
+          "title": "AnyStitch: Generative Large Parallax Image Stitching",
+          "published_at": "2026-11-27T00:00:00.000Z",
+          "upvotes": 7
+        },
+        {
+          "id": "2611.36436",
+          "title": "Learning to Persist in Visual Search",
+          "published_at": "2026-11-26T00:00:00.000Z",
+          "upvotes": 7
+        },
+        {
+          "id": "2611.37857",
+          "title": "Monitoring Activations for Real-Time Detection of Cyber Misuse",
+          "published_at": "2026-11-27T00:00:00.000Z",
+          "upvotes": 7
+        },
+        {
+          "id": "2611.37118",
+          "title": "HABI-12K: A Synthetic Indoor World Dataset",
+          "published_at": "2026-11-27T00:00:00.000Z",
+          "upvotes": 7
+        },
+        {
+          "id": "2611.35909",
+          "title": "Entity3R: An End-to-End Entity-Aware Geometric Foundation Model",
+          "published_at": "2026-11-26T00:00:00.000Z",
+          "upvotes": 7
+        },
+        {
+          "id": "2611.34920",
+          "title": "μ-Bench: Benchmarking Multi-User Task Completion in Shared Interaction Voice Agents",
+          "published_at": "2026-11-25T00:00:00.000Z",
+          "upvotes": 7
+        },
+        {
+          "id": "2611.26835",
+          "title": "Non-Expanding Gated Continued Fraction Architecture for Feedforward Layers in Language Models",
+          "published_at": "2026-11-23T00:00:00.000Z",
+          "upvotes": 6
+        },
+        {
+          "id": "2611.36611",
+          "title": "Iris Content Guard: Conversation Review at Scale",
+          "published_at": "2026-11-26T00:00:00.000Z",
+          "upvotes": 6
+        },
+        {
+          "id": "2611.36480",
+          "title": "Ternix: Learning and Deploying Ternary Language Models with Shared Scaling",
+          "published_at": "2026-11-26T00:00:00.000Z",
+          "upvotes": 6
+        },
+        {
+          "id": "2611.36935",
+          "title": "G-Skill: Graph-Grounded Skill Evolution for Agentic Reinforcement Learning",
+          "published_at": "2026-11-27T00:00:00.000Z",
+          "upvotes": 6
+        },
+        {
+          "id": "2611.26722",
+          "title": "TOUMAII: A 4.5M-Pair Tool-Calling Preference Dataset and Its Source-Agnostic Generator",
+          "published_at": "2026-11-19T00:00:00.000Z",
+          "upvotes": 5
+        },
+        {
+          "id": "2611.37942",
+          "title": "PocketRL: Training a 7B Language Model with Reinforcement Learning on One RTX 5090",
+          "published_at": "2026-11-27T00:00:00.000Z",
+          "upvotes": 5
+        },
+        {
+          "id": "2611.36565",
+          "title": "ReelCodeBench: Can Frontier LLMs Edit What They Rebuild?",
+          "published_at": "2026-11-26T00:00:00.000Z",
+          "upvotes": 5
+        },
+        {
+          "id": "2611.36888",
+          "title": "DSArena: Evaluating LLMs as Data Science Agents through Human Preferences",
+          "published_at": "2026-11-27T00:00:00.000Z",
+          "upvotes": 5
+        },
+        {
+          "id": "2611.30728",
+          "title": "Same Seed, Different Picture? Deciding Early at Low Resolution for Seed-Faithful Few-Step Flow Sampling",
+          "published_at": "2026-11-23T00:00:00.000Z",
+          "upvotes": 5
+        },
+        {
+          "id": "2611.35430",
+          "title": "TACO-Zero: Zero-Shot Multi-Reference Compositional Video Editing",
+          "published_at": "2026-11-26T00:00:00.000Z",
+          "upvotes": 5
+        },
+        {
+          "id": "2611.35119",
+          "title": "Metric 4D Modeling for Embodied Perception",
+          "published_at": "2026-11-25T00:00:00.000Z",
+          "upvotes": 4
+        },
+        {
+          "id": "2611.37090",
+          "title": "FantasyEvo: Self-Evolving Harnesses for Physically Faithful Video Generation",
+          "published_at": "2026-11-27T00:00:00.000Z",
+          "upvotes": 4
+        },
+        {
+          "id": "2611.35465",
+          "title": "VideoNPC: Agentic Navigation with Multimodal Memory and Predictive Control for Long-Video Understanding",
+          "published_at": "2026-11-26T00:00:00.000Z",
+          "upvotes": 4
+        }
+      ]
+    },
+    {
+      "key": "hf2026-12-01",
+      "url": "https://huggingface.co/api/daily_papers?date=2026-12-01",
+      "final_url": "https://huggingface.co/api/daily_papers?date=2026-12-01",
+      "status": 200,
+      "sha256": "2f07f6c57eaca03d561093d56701b27ecff5d50e50c4caa7a31d9a15ff7d116d",
+      "accessed_at": "2026-12-07T00:29:53.349069+00:00",
+      "papers": [
+        {
+          "id": "2611.41434",
+          "title": "AgentDoG2: An Efficient Alignment Framework for Emergent Risk in Long-Horizon Agent Tasks",
+          "published_at": "2026-11-30T00:00:00.000Z",
+          "upvotes": 114
+        },
+        {
+          "id": "2611.38800",
+          "title": "AAAWorld: How Far Are We From Generating AAA Games With a Single Prompt?",
+          "published_at": "2026-11-28T00:00:00.000Z",
+          "upvotes": 112
+        },
+        {
+          "id": "2611.34821",
+          "title": "LoopTitan: What Does Parameter Revisit Buy a Mixture-of-Experts?",
+          "published_at": "2026-11-25T00:00:00.000Z",
+          "upvotes": 110
+        },
+        {
+          "id": "2611.38132",
+          "title": "Skill-Venus: Towards Agent-Oriented Skill Search",
+          "published_at": "2026-11-27T00:00:00.000Z",
+          "upvotes": 94
+        },
+        {
+          "id": "2611.36464",
+          "title": "EmbodiedExploreGym: Completing Embodied Tasks through Exploration, Interaction, and Memory",
+          "published_at": "2026-11-26T00:00:00.000Z",
+          "upvotes": 88
+        },
+        {
+          "id": "2611.37452",
+          "title": "When Does Temporal Grounding Help Video Reasoning?",
+          "published_at": "2026-11-27T00:00:00.000Z",
+          "upvotes": 78
+        },
+        {
+          "id": "2611.37432",
+          "title": "Native Scalable Memory Models with Transformers",
+          "published_at": "2026-11-27T00:00:00.000Z",
+          "upvotes": 68
+        },
+        {
+          "id": "2611.38006",
+          "title": "MarrBench: Can Multimodal Agents Solve Classic Vision Tasks?",
+          "published_at": "2026-11-22T00:00:00.000Z",
+          "upvotes": 62
+        },
+        {
+          "id": "2611.40972",
+          "title": "DriveStreamBench: Evaluating User-Conditioned Watch-and-Notify in Streaming Driving Video",
+          "published_at": "2026-11-30T00:00:00.000Z",
+          "upvotes": 57
+        },
+        {
+          "id": "2611.41909",
+          "title": "Semantic Forcing: Unfolding Semantic Evolution for Streaming Interactive Video Generation",
+          "published_at": "2026-11-30T00:00:00.000Z",
+          "upvotes": 56
+        },
+        {
+          "id": "2611.37932",
+          "title": "Mundo: Towards Customizable World Models",
+          "published_at": "2026-11-27T00:00:00.000Z",
+          "upvotes": 51
+        },
+        {
+          "id": "2611.39858",
+          "title": "Edits Without Abilities: Weight-Space Programming on a Small Vision-Language Model",
+          "published_at": "2026-11-29T00:00:00.000Z",
+          "upvotes": 45
+        },
+        {
+          "id": "2611.28878",
+          "title": "Eidetic Code World Model",
+          "published_at": "2026-11-21T00:00:00.000Z",
+          "upvotes": 45
+        },
+        {
+          "id": "2611.38268",
+          "title": "PAN 2: Joint Conceptual and Perceptual Modeling Enables World Simulation and Simulative Reasoning",
+          "published_at": "2026-11-27T00:00:00.000Z",
+          "upvotes": 41
+        },
+        {
+          "id": "2611.41506",
+          "title": "GuaVAE: Guidance-Aligned End-to-End VAE Training for Latent Diffusion",
+          "published_at": "2026-11-30T00:00:00.000Z",
+          "upvotes": 39
+        },
+        {
+          "id": "2611.36517",
+          "title": "ZETA: Towards Real-time AGI in the Frontier AAA Game with Zeroth Embodied Task Agent",
+          "published_at": "2026-11-26T00:00:00.000Z",
+          "upvotes": 34
+        },
+        {
+          "id": "2611.41879",
+          "title": "Vision in the Era of Agents: Toward Recursive Self-Improvement",
+          "published_at": "2026-11-30T00:00:00.000Z",
+          "upvotes": 33
+        },
+        {
+          "id": "2611.37943",
+          "title": "Bowerbird: Evolving and Internalizing Behavioral Strategies for Long-Horizon Visual Coding",
+          "published_at": "2026-11-27T00:00:00.000Z",
+          "upvotes": 32
+        },
+        {
+          "id": "2611.40926",
+          "title": "Youtu-VL 2.0: Unlocking Native Multimodal Intelligence with Modality-Aware Capacity, Routing, and Memory",
+          "published_at": "2026-11-30T00:00:00.000Z",
+          "upvotes": 31
+        },
+        {
+          "id": "2611.40933",
+          "title": "LiveCue: Your VLM Is Secretly a Proactive Streaming Assistant",
+          "published_at": "2026-11-30T00:00:00.000Z",
+          "upvotes": 31
+        },
+        {
+          "id": "2611.40295",
+          "title": "ThinkerBell: Understanding Before Generation for Track-Conditioned Video Motion Editing",
+          "published_at": "2026-11-30T00:00:00.000Z",
+          "upvotes": 30
+        },
+        {
+          "id": "2611.37952",
+          "title": "Native Position Reindexing for Sparse Attention",
+          "published_at": "2026-11-27T00:00:00.000Z",
+          "upvotes": 30
+        },
+        {
+          "id": "2611.39519",
+          "title": "Omni-modal Compression can be Surprisingly Simple",
+          "published_at": "2026-11-29T00:00:00.000Z",
+          "upvotes": 29
+        },
+        {
+          "id": "2611.41224",
+          "title": "LiT: Towards Efficient Training for Continual Learning Intelligence",
+          "published_at": "2026-11-30T00:00:00.000Z",
+          "upvotes": 29
+        },
+        {
+          "id": "2611.31098",
+          "title": "Real2Worlds2Real: Scaling Self-Improving Agentic Real2Sim2Real for Robot Manipulation",
+          "published_at": "2026-11-23T00:00:00.000Z",
+          "upvotes": 28
+        },
+        {
+          "id": "2611.39655",
+          "title": "EmbodiedBrain: 3D Visual Harness for Embodied Agents",
+          "published_at": "2026-11-29T00:00:00.000Z",
+          "upvotes": 25
+        },
+        {
+          "id": "2611.38972",
+          "title": "Beyond Task Success: A Tool-Use Agent Efficiency Benchmark",
+          "published_at": "2026-11-28T00:00:00.000Z",
+          "upvotes": 24
+        },
+        {
+          "id": "2611.39988",
+          "title": "FrontierVideo: Benchmarking Coding Agents for Professional Video Production",
+          "published_at": "2026-11-29T00:00:00.000Z",
+          "upvotes": 23
+        },
+        {
+          "id": "2611.38050",
+          "title": "NL2Repo-Pro: Benchmarking Multilingual Production-Scale Library Development Feature by Feature",
+          "published_at": "2026-11-25T00:00:00.000Z",
+          "upvotes": 19
+        },
+        {
+          "id": "2611.37349",
+          "title": "Kiln: Asynchronous Flow for Artist Mesh Generation, Editing, and Refinement",
+          "published_at": "2026-11-27T00:00:00.000Z",
+          "upvotes": 18
+        },
+        {
+          "id": "2611.41862",
+          "title": "Sampler Replay: Train The Sampler Not The Trainer in Reinforcement Learning with Verifiable Rewards",
+          "published_at": "2026-11-30T00:00:00.000Z",
+          "upvotes": 17
+        },
+        {
+          "id": "2611.41446",
+          "title": "ReSQue: Representative Surrogate Query for Streaming Video KV Cache Compression",
+          "published_at": "2026-11-30T00:00:00.000Z",
+          "upvotes": 17
+        },
+        {
+          "id": "2611.32622",
+          "title": "RoboRecast: Intent-Preserving Demonstration Augmentation via Diagnosis-Driven Optimization",
+          "published_at": "2026-11-24T00:00:00.000Z",
+          "upvotes": 16
+        },
+        {
+          "id": "2611.37640",
+          "title": "ANON: Asymmetric and Narrated Outward-expansion Network for Photo Composition Repair",
+          "published_at": "2026-11-27T00:00:00.000Z",
+          "upvotes": 15
+        },
+        {
+          "id": "2611.41277",
+          "title": "Ref-Renderer: Beyond Geometric Proxies for Appearance-Aware Video Worlds",
+          "published_at": "2026-11-30T00:00:00.000Z",
+          "upvotes": 15
+        },
+        {
+          "id": "2611.40922",
+          "title": "Adversarial Procedural Modeling: Learning Programs for Building Interiors",
+          "published_at": "2026-11-30T00:00:00.000Z",
+          "upvotes": 14
+        },
+        {
+          "id": "2611.39694",
+          "title": "Breaking the KV Cache Bottleneck in Looped Transformers with Shared Token Latents",
+          "published_at": "2026-11-29T00:00:00.000Z",
+          "upvotes": 14
+        },
+        {
+          "id": "2611.41846",
+          "title": "Harness^2: Building Robotic Harnesses with a VLM Harness for Fine-Grained Manipulation",
+          "published_at": "2026-11-30T00:00:00.000Z",
+          "upvotes": 13
+        },
+        {
+          "id": "2611.39434",
+          "title": "SE-JEPA: Self-Evolving Latent World Models",
+          "published_at": "2026-11-29T00:00:00.000Z",
+          "upvotes": 13
+        },
+        {
+          "id": "2611.38731",
+          "title": "Metacognitive Unison Self-Evolution",
+          "published_at": "2026-11-28T00:00:00.000Z",
+          "upvotes": 13
+        },
+        {
+          "id": "2611.35956",
+          "title": "IrisMix: Compositional Makeup Transfer and Editing with Layered Diffusion",
+          "published_at": "2026-11-26T00:00:00.000Z",
+          "upvotes": 13
+        },
+        {
+          "id": "2611.35456",
+          "title": "Memryoshka: Adaptive-Fidelity Video Memory for Streaming VLMs",
+          "published_at": "2026-11-26T00:00:00.000Z",
+          "upvotes": 12
+        },
+        {
+          "id": "2611.39431",
+          "title": "RoboAgentLab: A Taxonomy and Open Research Platform for Agentic Robotics Across Acting, Building, and Evolving",
+          "published_at": "2026-11-29T00:00:00.000Z",
+          "upvotes": 12
+        },
+        {
+          "id": "2611.37727",
+          "title": "Granite Docling V2: Technical Report",
+          "published_at": "2026-11-27T00:00:00.000Z",
+          "upvotes": 12
+        },
+        {
+          "id": "2611.40544",
+          "title": "Acting on Recorded Events: Agentic Viewpoint Authoring via Dynamic Target Grounding and Correction",
+          "published_at": "2026-11-30T00:00:00.000Z",
+          "upvotes": 12
+        },
+        {
+          "id": "2611.40240",
+          "title": "Clipstral: Image, Video, and Multilingual Text Embedder",
+          "published_at": "2026-11-30T00:00:00.000Z",
+          "upvotes": 11
+        },
+        {
+          "id": "2611.36487",
+          "title": "IdeaReward: Benchmarking and Training Reward Models for Research Idea Generation",
+          "published_at": "2026-11-26T00:00:00.000Z",
+          "upvotes": 11
+        },
+        {
+          "id": "2611.34067",
+          "title": "When to Respond, Where to Ground: Streaming 3D Affordance Grounding",
+          "published_at": "2026-11-25T00:00:00.000Z",
+          "upvotes": 10
+        },
+        {
+          "id": "2611.41292",
+          "title": "Eureka: Lean Proofs as a Public Research Service",
+          "published_at": "2026-11-30T00:00:00.000Z",
+          "upvotes": 9
+        },
+        {
+          "id": "2611.40952",
+          "title": "Progress-Aware On-Policy Distillation for Multimodal Agents",
+          "published_at": "2026-11-30T00:00:00.000Z",
+          "upvotes": 9
+        }
+      ]
+    },
+    {
+      "key": "hf2026-12-02",
+      "url": "https://huggingface.co/api/daily_papers?date=2026-12-02",
+      "final_url": "https://huggingface.co/api/daily_papers?date=2026-12-02",
+      "status": 200,
+      "sha256": "af18caec768ad61244cafc2661dd27424cb41d88e0bda3e2d0caf34975dce39d",
+      "accessed_at": "2026-12-07T00:29:53.313781+00:00",
+      "papers": [
+        {
+          "id": "2612.02442",
+          "title": "Freehand: The Bitter Lesson Comes to Agent Harnesses",
+          "published_at": "2026-12-01T00:00:00.000Z",
+          "upvotes": 185
+        },
+        {
+          "id": "2612.02428",
+          "title": "Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond",
+          "published_at": "2026-12-01T00:00:00.000Z",
+          "upvotes": 124
+        },
+        {
+          "id": "2611.41901",
+          "title": "EnvOpt: Closed-Loop Environment Optimization for Agent Post-Training",
+          "published_at": "2026-11-30T00:00:00.000Z",
+          "upvotes": 99
+        },
+        {
+          "id": "2612.02431",
+          "title": "EvalOpt: Evolving Evaluators for Open-Ended Tasks with Human Feedback",
+          "published_at": "2026-12-01T00:00:00.000Z",
+          "upvotes": 71
+        },
+        {
+          "id": "2612.02084",
+          "title": "Sage-Interaction, an Omni Interaction Model with Agentic Task Delegation",
+          "published_at": "2026-12-01T00:00:00.000Z",
+          "upvotes": 59
+        },
+        {
+          "id": "2611.38151",
+          "title": "VideoRSI: Verifiable Self-Improvement for Code-to-Video Generation",
+          "published_at": "2026-11-27T00:00:00.000Z",
+          "upvotes": 58
+        },
+        {
+          "id": "2612.02356",
+          "title": "Sage-Med-Harness: Scaling Medical Agents with a Co-Evolving Component Ecosystem",
+          "published_at": "2026-12-01T00:00:00.000Z",
+          "upvotes": 53
+        },
+        {
+          "id": "2612.02452",
+          "title": "CohereWorld: Reinforcing Spatial and Long-Horizon Consistency in Interactive World Models",
+          "published_at": "2026-12-01T00:00:00.000Z",
+          "upvotes": 39
+        },
+        {
+          "id": "2611.40699",
+          "title": "EZCAM: Data, Benchmark, and Policy for Embodied Photography",
+          "published_at": "2026-11-30T00:00:00.000Z",
+          "upvotes": 33
+        },
+        {
+          "id": "2611.39353",
+          "title": "LIFE-VLR: Revisiting Formation, Evolution, and Readout in Visual Latent Reasoning",
+          "published_at": "2026-11-29T00:00:00.000Z",
+          "upvotes": 33
+        },
+        {
+          "id": "2612.02077",
+          "title": "LeanWAM: Lean Imagination for Efficient World Action Model Training",
+          "published_at": "2026-12-01T00:00:00.000Z",
+          "upvotes": 32
+        },
+        {
+          "id": "2611.35688",
+          "title": "MemJev: Training Jev for Hierarchical Action Policy with Recurrent Visual Memory",
+          "published_at": "2026-11-26T00:00:00.000Z",
+          "upvotes": 31
+        },
+        {
+          "id": "2612.02403",
+          "title": "DominoPlanner: Making Physical Dynamics Programmable in Video Generation",
+          "published_at": "2026-12-01T00:00:00.000Z",
+          "upvotes": 27
+        },
+        {
+          "id": "2612.00577",
+          "title": "Zero-Data On-Policy Self-Evolution of Large Language Models",
+          "published_at": "2026-11-30T00:00:00.000Z",
+          "upvotes": 25
+        },
+        {
+          "id": "2611.39488",
+          "title": "DOMINO: A Cause-and-Effect-Aware Graph-based Agent and Real-World Benchmark for Physically Plausible Multi-Turn Image Editing",
+          "published_at": "2026-11-29T00:00:00.000Z",
+          "upvotes": 24
+        },
+        {
+          "id": "2611.34115",
+          "title": "A Simple Yet Effective Agent for Open-World Aerial Object Search",
+          "published_at": "2026-11-25T00:00:00.000Z",
+          "upvotes": 23
+        },
+        {
+          "id": "2611.35509",
+          "title": "DuoEdit: A Unified Local Video Editing Model Learning Only Two Primitive Operators",
+          "published_at": "2026-11-26T00:00:00.000Z",
+          "upvotes": 23
+        },
+        {
+          "id": "2611.40962",
+          "title": "InsightPro: Condensed Domain Knowledge as a First Step toward Autonomous Research",
+          "published_at": "2026-11-30T00:00:00.000Z",
+          "upvotes": 21
+        },
+        {
+          "id": "2612.00862",
+          "title": "LegoReview: Scaling Code Review Data with Verification from Pull Request Histories",
+          "published_at": "2026-12-01T00:00:00.000Z",
+          "upvotes": 20
+        },
+        {
+          "id": "2611.24892",
+          "title": "On Evaluating User Simulators for Interactive Agents",
+          "published_at": "2026-11-18T00:00:00.000Z",
+          "upvotes": 19
+        },
+        {
+          "id": "2611.41907",
+          "title": "DiffRAC: Repetitive Action Counting with Video Diffusion Motion Priors",
+          "published_at": "2026-11-30T00:00:00.000Z",
+          "upvotes": 19
+        },
+        {
+          "id": "2612.00750",
+          "title": "Agentic Group Evolution For Frontier Scientific Discovery",
+          "published_at": "2026-12-01T00:00:00.000Z",
+          "upvotes": 18
+        },
+        {
+          "id": "2611.40610",
+          "title": "VaRL: Value-assisted Reinforcement Learning for Diffusion Post-Training",
+          "published_at": "2026-11-30T00:00:00.000Z",
+          "upvotes": 18
+        },
+        {
+          "id": "2612.01153",
+          "title": "Visual In-Context Reinforcement Learning with General-Purpose Pretrained Regressors",
+          "published_at": "2026-12-01T00:00:00.000Z",
+          "upvotes": 17
+        },
+        {
+          "id": "2611.39630",
+          "title": "Steering What VLMs Should See Beyond the Limits of Prompting",
+          "published_at": "2026-11-29T00:00:00.000Z",
+          "upvotes": 16
+        },
+        {
+          "id": "2612.01681",
+          "title": "Self-Context: Graph-Based Context Self-Management for Long-Horizon Agents",
+          "published_at": "2026-12-01T00:00:00.000Z",
+          "upvotes": 16
+        },
+        {
+          "id": "2611.36272",
+          "title": "Diff4Diff: Differential Activation Quantization for Diffusion Transformers",
+          "published_at": "2026-11-26T00:00:00.000Z",
+          "upvotes": 15
+        },
+        {
+          "id": "2611.35529",
+          "title": "Endogenous Forgetting in RL Post-Training",
+          "published_at": "2026-11-26T00:00:00.000Z",
+          "upvotes": 15
+        },
+        {
+          "id": "2612.01964",
+          "title": "MySAM: Inverting Any Object Identity into the Prompt Space of SAM3",
+          "published_at": "2026-12-01T00:00:00.000Z",
+          "upvotes": 14
+        },
+        {
+          "id": "2611.40397",
+          "title": "LiveCraft: Benchmarking Long-Horizon Visual Agents in Real-Time Open Worlds",
+          "published_at": "2026-11-30T00:00:00.000Z",
+          "upvotes": 14
+        },
+        {
+          "id": "2611.41797",
+          "title": "RoMA: VLM as Universal Robot Policy via Environment Scaling",
+          "published_at": "2026-11-30T00:00:00.000Z",
+          "upvotes": 14
+        },
+        {
+          "id": "2612.02432",
+          "title": "OpenEmbed: A Family of Frontier Multimodal Embedding Models with Open Data, Code, and Weights",
+          "published_at": "2026-12-01T00:00:00.000Z",
+          "upvotes": 13
+        },
+        {
+          "id": "2612.02012",
+          "title": "RoboEscape: Generating Verifiable Escape Rooms for Long-Horizon Robot-Use Agents",
+          "published_at": "2026-12-01T00:00:00.000Z",
+          "upvotes": 13
+        },
+        {
+          "id": "2611.38227",
+          "title": "LoopVGGT: Training-Free Looped Vision Geometry Transformers",
+          "published_at": "2026-11-27T00:00:00.000Z",
+          "upvotes": 12
+        },
+        {
+          "id": "2611.35793",
+          "title": "Mem-TTT: Plug-in Memory for Pretrained VLAs via Recall-Supervised Test-Time Training",
+          "published_at": "2026-11-30T00:00:00.000Z",
+          "upvotes": 12
+        },
+        {
+          "id": "2611.41757",
+          "title": "WorldOlympiad 2.0: Evaluating Embodied World Models with a Self-Evolving Agent Harness and Continuous Action Evaluation",
+          "published_at": "2026-11-30T00:00:00.000Z",
+          "upvotes": 12
+        },
+        {
+          "id": "2612.00565",
+          "title": "Policy-Constrained Causal Repair for Tool-Using Agents",
+          "published_at": "2026-11-30T00:00:00.000Z",
+          "upvotes": 11
+        },
+        {
+          "id": "2612.02439",
+          "title": "Agent2Figure: Evidence-Grounded Scientific Figure Generation via Geometry Compilation to Editable Vectors",
+          "published_at": "2026-12-01T00:00:00.000Z",
+          "upvotes": 11
+        },
+        {
+          "id": "2611.36315",
+          "title": "ProxyVerse-15K: Scaling Editable 3D Proxies for Real Video through Harness Distillation",
+          "published_at": "2026-11-26T00:00:00.000Z",
+          "upvotes": 11
+        },
+        {
+          "id": "2611.36109",
+          "title": "RadContour: Can Frozen Multimodal LLMs Segment 3D Medical Images?",
+          "published_at": "2026-11-26T00:00:00.000Z",
+          "upvotes": 10
+        },
+        {
+          "id": "2612.00189",
+          "title": "SCoPE: Leveraging Search and Confirmatory Patterns in Eye-Gaze Improves Gaze-Guided Medical Image Analysis",
+          "published_at": "2026-11-30T00:00:00.000Z",
+          "upvotes": 10
+        },
+        {
+          "id": "2611.40814",
+          "title": "MLLM-as-an-Annotator: Online Video Annotation for On-Policy Self Distillation",
+          "published_at": "2026-11-30T00:00:00.000Z",
+          "upvotes": 10
+        },
+        {
+          "id": "2611.39719",
+          "title": "SCENARIO: Physically Controllable Video Generation with Physical Scene Guidance",
+          "published_at": "2026-11-29T00:00:00.000Z",
+          "upvotes": 10
+        },
+        {
+          "id": "2611.40556",
+          "title": "DriveRender: Geometry-Grounded Autoregressive Generative Rendering for Driving Scenes",
+          "published_at": "2026-12-02T00:00:00.000Z",
+          "upvotes": 9
+        },
+        {
+          "id": "2612.01696",
+          "title": "PoolBot: A Humanoid Robot for Playing Complete Racks of Pool",
+          "published_at": "2026-12-01T00:00:00.000Z",
+          "upvotes": 9
+        },
+        {
+          "id": "2612.00917",
+          "title": "Can VLMs Reason When to Stop for Human Safety?",
+          "published_at": "2026-12-01T00:00:00.000Z",
+          "upvotes": 9
+        },
+        {
+          "id": "2612.02438",
+          "title": "SniffQA: Smelling and Reasoning about Hidden Sources in Odor Mixtures",
+          "published_at": "2026-12-01T00:00:00.000Z",
+          "upvotes": 8
+        },
+        {
+          "id": "2611.36206",
+          "title": "ReWorldBench: Evaluating Code-Based Reconstruction and Editing of Realistic 3D Scenes",
+          "published_at": "2026-11-26T00:00:00.000Z",
+          "upvotes": 8
+        },
+        {
+          "id": "2611.41722",
+          "title": "Stable3R: Streaming 3D Reconstruction with Stable Geometric References",
+          "published_at": "2026-11-30T00:00:00.000Z",
+          "upvotes": 8
+        },
+        {
+          "id": "2612.00853",
+          "title": "GROW: A Diagnostic Egocentric VideoQA Benchmark for Orchard Decision Reasoning",
+          "published_at": "2026-12-01T00:00:00.000Z",
+          "upvotes": 8
+        }
+      ]
+    },
+    {
+      "key": "hf2026-12-03",
+      "url": "https://huggingface.co/api/daily_papers?date=2026-12-03",
+      "final_url": "https://huggingface.co/api/daily_papers?date=2026-12-03",
+      "status": 200,
+      "sha256": "cebb3eb76993a844951646e06130423d332346e8cd38017dc5a7806a4b315eaa",
+      "accessed_at": "2026-12-07T00:29:53.444849+00:00",
+      "papers": [
+        {
+          "id": "2612.04362",
+          "title": "EmbodiVerse: Benchmarking General Physical Intelligence for Open-World Embodiments",
+          "published_at": "2026-12-02T00:00:00.000Z",
+          "upvotes": 217
+        },
+        {
+          "id": "2612.03216",
+          "title": "Beers: Unlocking Pixel-Space Generation in Pretrained Vision-Language Model",
+          "published_at": "2026-12-02T00:00:00.000Z",
+          "upvotes": 110
+        },
+        {
+          "id": "2612.01618",
+          "title": "WeGen2: Native Pixel-Space Modeling for Unified Multimodal Creation",
+          "published_at": "2026-12-01T00:00:00.000Z",
+          "upvotes": 87
+        },
+        {
+          "id": "2612.04349",
+          "title": "Seeing Motion from the Right Perspective: Improving MLLMs with Question-Aligned Relative Trajectories for 4D Understanding",
+          "published_at": "2026-12-02T00:00:00.000Z",
+          "upvotes": 72
+        },
+        {
+          "id": "2612.03900",
+          "title": "DiffusionPOND: Scalable and Online Reinforcement Learning for Few-step Diffusion Models",
+          "published_at": "2026-12-02T00:00:00.000Z",
+          "upvotes": 64
+        },
+        {
+          "id": "2612.01413",
+          "title": "3AGameFactory-GameBench: A Benchmark for Evaluating LLMs' Real-World Game Development Capabilities",
+          "published_at": "2026-12-01T00:00:00.000Z",
+          "upvotes": 59
+        },
+        {
+          "id": "2612.02557",
+          "title": "Neso: Unlocking Robot-Use Capability in LLMs Efficiently via Reinforcement Learning",
+          "published_at": "2026-12-01T00:00:00.000Z",
+          "upvotes": 49
+        },
+        {
+          "id": "2612.04169",
+          "title": "DriveBlox: Driving Video Generation from Code-Defined Blocks World with Instance-Level Memory",
+          "published_at": "2026-12-02T00:00:00.000Z",
+          "upvotes": 46
+        },
+        {
+          "id": "2612.04359",
+          "title": "WAMderer: Spatially Grounded World-Action Model for Coherent Traversals",
+          "published_at": "2026-12-02T00:00:00.000Z",
+          "upvotes": 44
+        },
+        {
+          "id": "2612.02018",
+          "title": "PrevisWorld: Benchmarking Agentic Video Creation through Multi-Level 3D Previsualization",
+          "published_at": "2026-12-01T00:00:00.000Z",
+          "upvotes": 43
+        },
+        {
+          "id": "2611.36706",
+          "title": "MemRSI: Learning Self-Improving Memory Agents via Recursive Policy-Harness Evolution",
+          "published_at": "2026-11-26T00:00:00.000Z",
+          "upvotes": 38
+        },
+        {
+          "id": "2612.02632",
+          "title": "fwDiT: Boosting Diffusion Transformers with Cross-Step Feature Forwarding",
+          "published_at": "2026-12-01T00:00:00.000Z",
+          "upvotes": 31
+        },
+        {
+          "id": "2612.03329",
+          "title": "Fantastic ML Discoveries and Where to Find Them: Expert-Verified Evaluation of Agents at the Frontier of ML Research",
+          "published_at": "2026-12-02T00:00:00.000Z",
+          "upvotes": 30
+        },
+        {
+          "id": "2612.00589",
+          "title": "VERVE: Verified Visual Search",
+          "published_at": "2026-12-01T00:00:00.000Z",
+          "upvotes": 25
+        },
+        {
+          "id": "2612.04177",
+          "title": "JeVLM: System 1.5 Made Easy for VLMs",
+          "published_at": "2026-12-02T00:00:00.000Z",
+          "upvotes": 24
+        },
+        {
+          "id": "2612.04209",
+          "title": "PaddleOCR-VL-1.8: Higher Accuracy, Faster Inference and Broader Language Coverage for Document Parsing",
+          "published_at": "2026-12-02T00:00:00.000Z",
+          "upvotes": 17
+        },
+        {
+          "id": "2611.36547",
+          "title": "KEEP: Dynamic Expert Sparsification for Mixture-of-Experts Models",
+          "published_at": "2026-11-26T00:00:00.000Z",
+          "upvotes": 16
+        },
+        {
+          "id": "2612.00098",
+          "title": "EvoMA: Evolving Entity Memory Agent for Consistent Long Video Generation",
+          "published_at": "2026-11-30T00:00:00.000Z",
+          "upvotes": 16
+        },
+        {
+          "id": "2611.39516",
+          "title": "GameSWE: Evaluating Coding Agents in Live Game Runtimes",
+          "published_at": "2026-11-29T00:00:00.000Z",
+          "upvotes": 14
+        },
+        {
+          "id": "2612.04228",
+          "title": "Synchro: Learning a Unified Video World Model with View-Time Autoregression",
+          "published_at": "2026-12-02T00:00:00.000Z",
+          "upvotes": 13
+        },
+        {
+          "id": "2611.30134",
+          "title": "WASP: Continual Weight Adaptation for Streaming LLM Personalization",
+          "published_at": "2026-11-23T00:00:00.000Z",
+          "upvotes": 13
+        },
+        {
+          "id": "2612.04354",
+          "title": "Rover: Interaction-Preserving Video Reshooting",
+          "published_at": "2026-12-02T00:00:00.000Z",
+          "upvotes": 12
+        },
+        {
+          "id": "2612.00140",
+          "title": "World Turing Machine: Learning Read-Write Memory for 3D Worlds",
+          "published_at": "2026-11-30T00:00:00.000Z",
+          "upvotes": 11
+        },
+        {
+          "id": "2611.35460",
+          "title": "Game408: Deep Reasoning from Clues to Actions in Long-Horizon Narrative Game Worlds",
+          "published_at": "2026-11-26T00:00:00.000Z",
+          "upvotes": 11
+        },
+        {
+          "id": "2612.01173",
+          "title": "RePin: Benchmarking Interaction-Grounded Object Memory in Egocentric Video",
+          "published_at": "2026-12-01T00:00:00.000Z",
+          "upvotes": 11
+        },
+        {
+          "id": "2612.03230",
+          "title": "STLoD-GS: Spatio-Temporal Level-of-Detail 4D Gaussian Splatting via On-Demand Test-Time Densification",
+          "published_at": "2026-12-02T00:00:00.000Z",
+          "upvotes": 10
+        },
+        {
+          "id": "2612.04257",
+          "title": "Crashtral: A Foundation Model for Full-Vehicle Crash Simulation",
+          "published_at": "2026-12-02T00:00:00.000Z",
+          "upvotes": 9
+        },
+        {
+          "id": "2612.02425",
+          "title": "Characterizing Latent Reasoning Dynamics in LLMs",
+          "published_at": "2026-12-01T00:00:00.000Z",
+          "upvotes": 9
+        },
+        {
+          "id": "2611.37479",
+          "title": "Particle Forcing: Guiding Spatio-Temporal Layouts, Learning Physics-Aware Generation",
+          "published_at": "2026-11-27T00:00:00.000Z",
+          "upvotes": 8
+        },
+        {
+          "id": "2612.02942",
+          "title": "UnboundRun: Real-Time Endless Parkour Worlds with 3D Visibility-Guided Memory",
+          "published_at": "2026-12-02T00:00:00.000Z",
+          "upvotes": 8
+        },
+        {
+          "id": "2612.03471",
+          "title": "Simulate, Render, Measure: A Video Generation Agent That Measures Its Own Physics",
+          "published_at": "2026-12-02T00:00:00.000Z",
+          "upvotes": 8
+        },
+        {
+          "id": "2611.40797",
+          "title": "Exceeding Structural Pruning for Diffusion Transformers without Training",
+          "published_at": "2026-11-30T00:00:00.000Z",
+          "upvotes": 8
+        },
+        {
+          "id": "2611.40798",
+          "title": "AgentAssemble: Self-Improving Agents for Articulated 3D Asset Assembly",
+          "published_at": "2026-11-30T00:00:00.000Z",
+          "upvotes": 8
+        },
+        {
+          "id": "2611.31891",
+          "title": "Open-OmniCoach: Evidence-Enhanced Trajectory Learning for Omni Video Agents",
+          "published_at": "2026-11-24T00:00:00.000Z",
+          "upvotes": 7
+        },
+        {
+          "id": "2612.00215",
+          "title": "GRAVITY: Physically Grounded Audio-Visual Object Removal",
+          "published_at": "2026-11-30T00:00:00.000Z",
+          "upvotes": 7
+        },
+        {
+          "id": "2612.04174",
+          "title": "Fast and Adaptive Visual Memory for Video and World Models",
+          "published_at": "2026-12-02T00:00:00.000Z",
+          "upvotes": 6
+        },
+        {
+          "id": "2612.02878",
+          "title": "Loop2Scenic: A Self-Refining Agentic Framework with Closed-Loop Visual Feedback for Multimodal Safety-Critical Driving Scenario Generation",
+          "published_at": "2026-12-01T00:00:00.000Z",
+          "upvotes": 6
+        },
+        {
+          "id": "2612.03790",
+          "title": "PVGT: Pixel-Aware Visual Geometry Transformer for Feed-Forward 3D Reconstruction",
+          "published_at": "2026-12-02T00:00:00.000Z",
+          "upvotes": 6
+        },
+        {
+          "id": "2611.35928",
+          "title": "VideoBanana: Agentic Multi-Turn Conversational Video Editing",
+          "published_at": "2026-11-26T00:00:00.000Z",
+          "upvotes": 6
+        },
+        {
+          "id": "2612.03426",
+          "title": "MemE-WAM: Memory-Efficient World Action Models with Multiscale Context and Latent Transition Supervision",
+          "published_at": "2026-12-02T00:00:00.000Z",
+          "upvotes": 6
+        },
+        {
+          "id": "2611.33257",
+          "title": "SWGDN: Improving Gated Delta Networks with Sliding-Window Attention",
+          "published_at": "2026-11-30T00:00:00.000Z",
+          "upvotes": 5
+        },
+        {
+          "id": "2612.03065",
+          "title": "AscendInfraBench: Benchmarking Coding Agents for Full-Lifecycle LLM Infrastructure Engineering on Ascend NPUs",
+          "published_at": "2026-12-02T00:00:00.000Z",
+          "upvotes": 5
+        },
+        {
+          "id": "2612.04204",
+          "title": "CORO-V: Consistent Orientations of Multiple Objects in Video",
+          "published_at": "2026-12-02T00:00:00.000Z",
+          "upvotes": 4
+        },
+        {
+          "id": "2612.02623",
+          "title": "Rethinking Cross-View Geo-Localization: A Probabilistic Motivation",
+          "published_at": "2026-12-01T00:00:00.000Z",
+          "upvotes": 4
+        },
+        {
+          "id": "2612.03183",
+          "title": "Critical Sequence Length: A Note on How Document Structure Bounds Gradient-Noise Reduction",
+          "published_at": "2026-12-02T00:00:00.000Z",
+          "upvotes": 3
+        },
+        {
+          "id": "2611.41874",
+          "title": "Millie 2: Streaming a 177-Billion-Parameter Language Model on Phones at Million-Token Context",
+          "published_at": "2026-11-30T00:00:00.000Z",
+          "upvotes": 3
+        },
+        {
+          "id": "2612.04274",
+          "title": "What Survives Preregistered Testing in Multi-Agent Handoffs?",
+          "published_at": "2026-12-02T00:00:00.000Z",
+          "upvotes": 3
+        },
+        {
+          "id": "2612.02208",
+          "title": "GovernRAG: Governance of Retrieval and Response Generation",
+          "published_at": "2026-12-01T00:00:00.000Z",
+          "upvotes": 3
+        },
+        {
+          "id": "2612.01612",
+          "title": "Used Is Not READ: Testing LiDAR and Radar Grounding in Driving VLMs",
+          "published_at": "2026-12-01T00:00:00.000Z",
+          "upvotes": 3
+        },
+        {
+          "id": "2611.32828",
+          "title": "SAVERA: Bridging Frozen Vision and Language Models via Sparse Alignment and Visual Evidence Reuse",
+          "published_at": "2026-11-24T00:00:00.000Z",
+          "upvotes": 3
+        }
+      ]
+    },
+    {
+      "key": "hf2026-12-04",
+      "url": "https://huggingface.co/api/daily_papers?date=2026-12-04",
+      "final_url": "https://huggingface.co/api/daily_papers?date=2026-12-04",
+      "status": 200,
+      "sha256": "0a0dda0367ea804d8e25df918a5dde95f7e409fb7aff742873338fec9875694a",
+      "accessed_at": "2026-12-07T00:29:53.508742+00:00",
+      "papers": [
+        {
+          "id": "2611.41659",
+          "title": "Time to Ground: Can GUI Grounding Match Human Efficiency?",
+          "published_at": "2026-11-30T00:00:00.000Z",
+          "upvotes": 275
+        },
+        {
+          "id": "2612.00725",
+          "title": "PuzzleMixEscape: Let Multimodal Large Language Models Explore, Think, and Act",
+          "published_at": "2026-12-01T00:00:00.000Z",
+          "upvotes": 237
+        },
+        {
+          "id": "2612.03907",
+          "title": "Recurloop Transformer: Superposition Across Depth and Tokens",
+          "published_at": "2026-12-02T00:00:00.000Z",
+          "upvotes": 131
+        },
+        {
+          "id": "2612.05086",
+          "title": "Seoul World Model 2: Agentic Simulation of a Real City from Ground to Sky",
+          "published_at": "2026-12-03T00:00:00.000Z",
+          "upvotes": 103
+        },
+        {
+          "id": "2612.06322",
+          "title": "Agentic Geometric Perception",
+          "published_at": "2026-12-03T00:00:00.000Z",
+          "upvotes": 81
+        },
+        {
+          "id": "2612.05524",
+          "title": "AnyFlow 2.0: Large-Scale Video Diffusion Distillation with Distributional Trajectory Regression",
+          "published_at": "2026-12-03T00:00:00.000Z",
+          "upvotes": 50
+        },
+        {
+          "id": "2612.03411",
+          "title": "USDCraft v2: Self-Improving Physics-Typed Programmatic Modeling of Everyday Objects for Simulation",
+          "published_at": "2026-12-02T00:00:00.000Z",
+          "upvotes": 47
+        },
+        {
+          "id": "2612.05163",
+          "title": "From Visual Questions to Execution: Learning Embodied Agents via Evidence-Grounded Agentic Post-Training",
+          "published_at": "2026-12-03T00:00:00.000Z",
+          "upvotes": 42
+        },
+        {
+          "id": "2612.04357",
+          "title": "Grounded Policy Learning for Computer Use Agents",
+          "published_at": "2026-12-02T00:00:00.000Z",
+          "upvotes": 42
+        },
+        {
+          "id": "2612.06137",
+          "title": "Signals, Not Verdicts: Stateful Runtime Protection for Tool-Using Agents",
+          "published_at": "2026-12-03T00:00:00.000Z",
+          "upvotes": 39
+        },
+        {
+          "id": "2612.06310",
+          "title": "Divide and Accelerate: Exploiting Source-Target Asymmetry for Efficient Video Editing",
+          "published_at": "2026-12-03T00:00:00.000Z",
+          "upvotes": 35
+        },
+        {
+          "id": "2612.05396",
+          "title": "WBench-Long: Benchmarking Interactive World Models from Minute to Hour",
+          "published_at": "2026-12-03T00:00:00.000Z",
+          "upvotes": 33
+        },
+        {
+          "id": "2612.03306",
+          "title": "Rethinking Active Perception with Passive VLMs",
+          "published_at": "2026-12-02T00:00:00.000Z",
+          "upvotes": 31
+        },
+        {
+          "id": "2612.02821",
+          "title": "DR Tulu 2: Scaling Simulated Environments for Deep Research Agents",
+          "published_at": "2026-12-01T00:00:00.000Z",
+          "upvotes": 30
+        },
+        {
+          "id": "2612.05439",
+          "title": "AirViewCars: Aerial Views for Active Fine-Grained Vehicle Recognition",
+          "published_at": "2026-12-03T00:00:00.000Z",
+          "upvotes": 27
+        },
+        {
+          "id": "2612.05675",
+          "title": "Dream-Folding-Bench: Can Coding Agents Fold Proteins on Their Own?",
+          "published_at": "2026-12-03T00:00:00.000Z",
+          "upvotes": 26
+        },
+        {
+          "id": "2612.05986",
+          "title": "ABot-World-0.5: Reliable Physical Intelligence via Scaling",
+          "published_at": "2026-12-03T00:00:00.000Z",
+          "upvotes": 24
+        },
+        {
+          "id": "2612.05210",
+          "title": "SpecWAM: Unlocking Real-Time World Action Models in One GPU-Hour with Draft-and-Correct Decoding",
+          "published_at": "2026-12-03T00:00:00.000Z",
+          "upvotes": 19
+        },
+        {
+          "id": "2612.05233",
+          "title": "Compatible Multimodal Continual Learning Across Model Upgrades",
+          "published_at": "2026-12-03T00:00:00.000Z",
+          "upvotes": 18
+        },
+        {
+          "id": "2612.04347",
+          "title": "TTT-Drive: Test-Time Scene Memory for Feed-Forward Dynamic Urban Reconstruction",
+          "published_at": "2026-12-02T00:00:00.000Z",
+          "upvotes": 18
+        },
+        {
+          "id": "2611.40817",
+          "title": "CodingDINO: Learning to Represent What We See as Code with Agentic Reinforcement Learning",
+          "published_at": "2026-11-30T00:00:00.000Z",
+          "upvotes": 15
+        },
+        {
+          "id": "2612.05501",
+          "title": "RadGB: Joint Radar-RGB Driving Video Generation, Rain or Shine",
+          "published_at": "2026-12-03T00:00:00.000Z",
+          "upvotes": 15
+        },
+        {
+          "id": "2612.04657",
+          "title": "PixelProof: Visual Question Generation through Forward-Inverse Agreement",
+          "published_at": "2026-12-02T00:00:00.000Z",
+          "upvotes": 14
+        },
+        {
+          "id": "2612.05810",
+          "title": "Probabilistic Transformers for Generative Models",
+          "published_at": "2026-12-03T00:00:00.000Z",
+          "upvotes": 13
+        },
+        {
+          "id": "2611.38866",
+          "title": "Small Vision-Language Models Are Fast Self-Checking Pointing Decision Models",
+          "published_at": "2026-11-28T00:00:00.000Z",
+          "upvotes": 13
+        },
+        {
+          "id": "2611.41408",
+          "title": "Programmatic Multimodal Memory: Learning to Read Long Videos with Code",
+          "published_at": "2026-11-30T00:00:00.000Z",
+          "upvotes": 13
+        },
+        {
+          "id": "2612.06318",
+          "title": "LiteCa: Memory-Efficient Feature Caching for Diffusion Acceleration",
+          "published_at": "2026-12-03T00:00:00.000Z",
+          "upvotes": 12
+        },
+        {
+          "id": "2612.05654",
+          "title": "TensorLean: Formal Verification of Production GPU Kernels",
+          "published_at": "2026-12-03T00:00:00.000Z",
+          "upvotes": 12
+        },
+        {
+          "id": "2612.04334",
+          "title": "Native Autoregressive Few-step Video Diffusion Model",
+          "published_at": "2026-12-02T00:00:00.000Z",
+          "upvotes": 12
+        },
+        {
+          "id": "2612.04874",
+          "title": "TMin: Efficiently Post-Training Terminal Agents Enables Studying Reward Hacking with Academic Compute",
+          "published_at": "2026-12-03T00:00:00.000Z",
+          "upvotes": 10
+        },
+        {
+          "id": "2612.04123",
+          "title": "Variable-size Discovery and Representation of Atomic Propositions",
+          "published_at": "2026-12-02T00:00:00.000Z",
+          "upvotes": 10
+        },
+        {
+          "id": "2611.40816",
+          "title": "ZoomLynx: Learning to Zoom In on What Matters",
+          "published_at": "2026-11-30T00:00:00.000Z",
+          "upvotes": 10
+        },
+        {
+          "id": "2611.34778",
+          "title": "Toward Agentic Robotics: A Large-Scale Study of Harness Design for Robot-Use Agents",
+          "published_at": "2026-11-25T00:00:00.000Z",
+          "upvotes": 9
+        },
+        {
+          "id": "2612.02243",
+          "title": "What and Where: Side-Decoupled Language-Image Pre-Training",
+          "published_at": "2026-12-01T00:00:00.000Z",
+          "upvotes": 9
+        },
+        {
+          "id": "2612.06207",
+          "title": "Diffusion-Based View Synthesis Revisited",
+          "published_at": "2026-12-03T00:00:00.000Z",
+          "upvotes": 7
+        },
+        {
+          "id": "2612.06003",
+          "title": "Towards Training Your Language Flow Model from Scratch",
+          "published_at": "2026-12-03T00:00:00.000Z",
+          "upvotes": 7
+        },
+        {
+          "id": "2612.06161",
+          "title": "NetHack+: A Configurable Environment for Long-Horizon Agent Research",
+          "published_at": "2026-12-03T00:00:00.000Z",
+          "upvotes": 6
+        },
+        {
+          "id": "2612.06254",
+          "title": "Rethinking Text Simplification Evaluation as Preference Learning",
+          "published_at": "2026-12-03T00:00:00.000Z",
+          "upvotes": 6
+        },
+        {
+          "id": "2612.06090",
+          "title": "SageVLA-A2: Zero-Shot Instruction Following with Unified Autoregressive Reasoning",
+          "published_at": "2026-12-03T00:00:00.000Z",
+          "upvotes": 6
+        },
+        {
+          "id": "2611.41695",
+          "title": "Dynamics-Claw: Harnessing Streaming Video in the Physical 4D World",
+          "published_at": "2026-11-30T00:00:00.000Z",
+          "upvotes": 6
+        },
+        {
+          "id": "2611.32562",
+          "title": "Sol^{3}: Accelerating Video Diffusion for Free via Hierarchical Sparse Attention Routing",
+          "published_at": "2026-11-24T00:00:00.000Z",
+          "upvotes": 6
+        },
+        {
+          "id": "2612.02332",
+          "title": "Lumine 2: An Open Generalist Agent for Completing Full-Length AAA Games",
+          "published_at": "2026-12-01T00:00:00.000Z",
+          "upvotes": 5
+        },
+        {
+          "id": "2612.06302",
+          "title": "Self-Reinforcing Creativity in Diffusion Generative Models",
+          "published_at": "2026-12-03T00:00:00.000Z",
+          "upvotes": 5
+        },
+        {
+          "id": "2612.06312",
+          "title": "Training Expressive Video Diffusion World Models from Scratch in Under 50 GPU Hours",
+          "published_at": "2026-12-03T00:00:00.000Z",
+          "upvotes": 5
+        },
+        {
+          "id": "2612.04946",
+          "title": "Predict the Product, Not the Observation: Product-Level World Models for Coding Agents",
+          "published_at": "2026-12-03T00:00:00.000Z",
+          "upvotes": 5
+        },
+        {
+          "id": "2612.06293",
+          "title": "Not All Tokens Are Worth Seeing: The Role of Background Tokens in Object-Centric Video Reasoning",
+          "published_at": "2026-12-03T00:00:00.000Z",
+          "upvotes": 4
+        },
+        {
+          "id": "2612.04814",
+          "title": "DStreamer: Acceptance-Aligned Diffusion Streaming for High-Throughput Serving and Online RLVR",
+          "published_at": "2026-12-03T00:00:00.000Z",
+          "upvotes": 4
+        },
+        {
+          "id": "2612.04415",
+          "title": "InSync: Aligning System 1 and System 2 in Agentic Robotics via Reinforcement Learning",
+          "published_at": "2026-12-01T00:00:00.000Z",
+          "upvotes": 4
+        },
+        {
+          "id": "2612.01893",
+          "title": "KnowinAgent-for-RoboDojo Technical Report",
+          "published_at": "2026-12-01T00:00:00.000Z",
+          "upvotes": 4
+        },
+        {
+          "id": "2612.04936",
+          "title": "Copanion: Towards a Trustworthy Autonomous Research Agent",
+          "published_at": "2026-12-03T00:00:00.000Z",
+          "upvotes": 3
+        }
+      ]
+    },
+    {
+      "key": "hf2026-12-05",
+      "url": "https://huggingface.co/api/daily_papers?date=2026-12-05",
+      "final_url": "https://huggingface.co/api/daily_papers?date=2026-12-05",
+      "status": 200,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "accessed_at": "2026-12-07T00:29:53.611772+00:00",
+      "papers": []
+    },
+    {
+      "key": "hf2026-12-06",
+      "url": "https://huggingface.co/api/daily_papers?date=2026-12-06",
+      "final_url": "https://huggingface.co/api/daily_papers?date=2026-12-06",
+      "status": 200,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "accessed_at": "2026-12-07T00:29:53.815534+00:00",
+      "papers": []
+    },
+    {
+      "key": "forge",
+      "url": "https://huggingface.co/blog/MiniMaxAI/forge-v2",
+      "final_url": "https://huggingface.co/blog/MiniMaxAI/forge-v2",
+      "status": 200,
+      "sha256": "39d7e6cfe42b60b43677e05a35db83c4a240efe8c5b8b3572ad88bc394c8c572",
+      "accessed_at": "2026-12-07T00:30:46.551740+00:00"
+    },
+    {
+      "key": "tulu",
+      "url": "https://huggingface.co/blog/allenai/dr-tulu2",
+      "final_url": "https://huggingface.co/blog/allenai/dr-tulu2",
+      "status": 200,
+      "sha256": "4caf0925c4c5201a5ccdb4b44e519675163707a14bd01c754d1802f447940731",
+      "accessed_at": "2026-12-07T00:30:46.479432+00:00"
+    },
+    {
+      "key": "olmicro",
+      "url": "https://huggingface.co/blog/allenai/olmicro",
+      "final_url": "https://huggingface.co/blog/allenai/olmicro",
+      "status": 200,
+      "sha256": "fa1818bd32d15a5f3d773c18022be13ddbf132942f6131765c79993ee93fee2f",
+      "accessed_at": "2026-12-07T00:30:46.462333+00:00"
+    },
+    {
+      "key": "qwen4",
+      "url": "https://huggingface.co/blog/qwen4",
+      "final_url": "https://huggingface.co/blog/qwen4",
+      "status": 200,
+      "sha256": "5a9499d104ff542f687dc5b248289afd85b553aa8b09b704d1e106968ab5ec93",
+      "accessed_at": "2026-12-07T00:30:46.689434+00:00"
+    },
+    {
+      "key": "state",
+      "url": "https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026",
+      "final_url": "https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026",
+      "status": 200,
+      "sha256": "690a881346adfb35a27720708fc3d0bdb389919ed4761c135c7d212c2eaf1780",
+      "accessed_at": "2026-12-07T00:30:46.770193+00:00"
+    },
+    {
+      "key": "harness",
+      "url": "https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra",
+      "final_url": "https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra",
+      "status": 200,
+      "sha256": "034b5e6498f603fd0928b912a74b37072c18f698a38761a6259958b6b84d7570",
+      "accessed_at": "2026-12-07T00:30:46.518418+00:00"
+    },
+    {
+      "key": "nim",
+      "url": "https://developer.nvidia.com/blog/how-nvidia-nim-tuning-delivers-2x-throughput-for-open-models/",
+      "final_url": "https://developer.nvidia.com/blog/how-nvidia-nim-tuning-delivers-2x-throughput-for-open-models/",
+      "status": 200,
+      "sha256": "1a72b796856740d4d6d9b8cbe6315d83f0ce055513f53525584d0e15ee9879c5",
+      "accessed_at": "2026-12-07T00:30:46.516414+00:00"
+    },
+    {
+      "key": "tile",
+      "url": "https://developer.nvidia.com/blog/combine-tile-code-and-simt-library-calls-in-one-kernel-with-nvidia-cuda-tile/",
+      "final_url": "https://developer.nvidia.com/blog/combine-tile-code-and-simt-library-calls-in-one-kernel-with-nvidia-cuda-tile/",
+      "status": 200,
+      "sha256": "6947855b158efc1925df62e03285bd63397c9d2b8352ca39d7d8d6645ea83270",
+      "accessed_at": "2026-12-07T00:30:46.592287+00:00"
+    },
+    {
+      "key": "auth",
+      "url": "https://github.blog/changelog/2026-12-03-github-copilot-server-to-server-authentication-is-now-generally-available/",
+      "final_url": "https://blog.github.com/changelog/2026-12-03-github-copilot-server-to-server-authentication-is-now-generally-available/",
+      "status": 200,
+      "sha256": "f52258e8538469b2155bf515e6d2462e62d2a58de4b33bec59907c9a74cee43c",
+      "accessed_at": "2026-12-07T00:30:49.366699+00:00"
+    },
+    {
+      "key": "tokens",
+      "url": "https://github.blog/changelog/2026-12-02-per-model-token-breakdown-in-the-ai-usage-rest-api/",
+      "final_url": "https://blog.github.com/changelog/2026-12-02-per-model-token-breakdown-in-the-ai-usage-rest-api/",
+      "status": 200,
+      "sha256": "365ffcf4377e2918d6cf957ce5f437477026ca158c9a4bd8cd0d9ae0c2be9a2e",
+      "accessed_at": "2026-12-07T00:30:49.310761+00:00"
+    },
+    {
+      "key": "npm",
+      "url": "https://github.blog/changelog/2026-11-30-npm-batch-approval-releases-for-staged-packages/",
+      "final_url": "https://blog.github.com/changelog/2026-11-30-npm-batch-approval-releases-for-staged-packages/",
+      "status": 200,
+      "sha256": "b9a60c2cb807a020fedff13b2b6e774ad47f3b7b93cc1684c7de03bec565a430",
+      "accessed_at": "2026-12-07T00:30:49.331402+00:00"
+    },
+    {
+      "key": "kimi",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm-ascend/v0.34.0rc1/docs/source/tutorials/models/Kimi-K3.1-Pro.md",
+      "final_url": "https://raw.githubusercontent.com/vllm-project/vllm-ascend/v0.34.0rc1/docs/source/tutorials/models/Kimi-K3.1-Pro.md",
+      "status": 200,
+      "sha256": "469cf9d5dc1d1d6da5a99cf6b3c8eac361770a9b0b7921a0b1e8cc57f3c26bf4",
+      "accessed_at": "2026-12-07T00:30:46.361234+00:00"
+    },
+    {
+      "key": "install",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm-ascend/v0.34.0rc1/docs/source/getting_started/installation.md",
+      "final_url": "https://raw.githubusercontent.com/vllm-project/vllm-ascend/v0.34.0rc1/docs/source/getting_started/installation.md",
+      "status": 200,
+      "sha256": "9ddf98f0d8a5b49990f2a58711fd5cd69589a482fb4cde9bee1347d1df59a927",
+      "accessed_at": "2026-12-07T00:30:49.628800+00:00"
+    },
+    {
+      "key": "sglcommit",
+      "url": "https://api.github.com/repos/sgl-project/sgl-kernel-npu/commits/2026.12.0.post1",
+      "final_url": "https://api.github.com/repos/sgl-project/sgl-kernel-npu/commits/2026.12.0.post1",
+      "status": 429,
+      "sha256": "460d364bc295cda62df12d84ae02e6cd2af0e768430553419de2ce9e209f6bc4",
+      "accessed_at": "2026-12-07T00:30:49.810925+00:00"
+    },
+    {
+      "key": "simondec",
+      "url": "https://simonwillison.net/2026/Dec/",
+      "final_url": "https://simonwillison.net/2026/Dec/",
+      "status": 200,
+      "sha256": "7d435dbb713e35b8a60327e58a51f41e1db7ebbd061fdcf9056872482b88738f",
+      "accessed_at": "2026-12-07T00:30:50.194514+00:00"
+    },
+    {
+      "key": "2612.02821",
+      "url": "https://arxiv.org/abs/2612.02821",
+      "final_url": "https://arxiv.org/abs/2612.02821",
+      "status": 200,
+      "sha256": "fa21a327f2f3eeaaa8092392139ee2cf15bc0e0bd1d2b9166a315d243daca8cd",
+      "accessed_at": "2026-12-07T00:30:50.150505+00:00"
+    },
+    {
+      "key": "2612.06137",
+      "url": "https://arxiv.org/abs/2612.06137",
+      "final_url": "https://arxiv.org/abs/2612.06137",
+      "status": 200,
+      "sha256": "c8d495be5c00b8c96c136308fadb3dd04455689714cbbbb0ec9b3e0994cdc528",
+      "accessed_at": "2026-12-07T00:30:50.117982+00:00"
+    },
+    {
+      "key": "2612.03907",
+      "url": "https://arxiv.org/abs/2612.03907",
+      "final_url": "https://arxiv.org/abs/2612.03907",
+      "status": 200,
+      "sha256": "76e0be5e781fe42c43cfe1a9681f14f10b6dd5d4a81eb2870937fa47f9d69826",
+      "accessed_at": "2026-12-07T00:30:50.116983+00:00"
+    },
+    {
+      "key": "2611.41659",
+      "url": "https://arxiv.org/abs/2611.41659",
+      "final_url": "https://arxiv.org/abs/2611.41659",
+      "status": 200,
+      "sha256": "e9a43bfb6cec312b40b1da56bfeb8c9273ffe26ea5925b1135cbf3d27cbc2f5c",
+      "accessed_at": "2026-12-07T00:30:50.150505+00:00"
+    },
+    {
+      "key": "2612.05210",
+      "url": "https://arxiv.org/abs/2612.05210",
+      "final_url": "https://arxiv.org/abs/2612.05210",
+      "status": 200,
+      "sha256": "c2f2f631afabc0c303d0eef06137727ca21ca99ca0b8263ec6421f046a3dc3e3",
+      "accessed_at": "2026-12-07T00:30:50.233004+00:00"
+    },
+    {
+      "key": "ty",
+      "url": "https://astral.sh/blog/ty-1.0",
+      "final_url": "https://astral.sh/blog/ty-1.0",
+      "status": 200,
+      "sha256": "fcdde8d7a741900c5c6049a4016c5114a6948bfece1886be6bda75b03f69823e",
+      "accessed_at": "2026-12-07T00:31:47.475509+00:00"
+    },
+    {
+      "key": "csv",
+      "url": "https://simonwillison.net/2026/Dec/1/large-csv-imports-in-datasette-datasette-advent-day-1/",
+      "final_url": "https://simonwillison.net/2026/Dec/1/large-csv-imports-in-datasette-datasette-advent-day-1/",
+      "status": 200,
+      "sha256": "37a07a01983583528f0d463d2e410caa7cc2bc8f044a239c94646aa7b6916929",
+      "accessed_at": "2026-12-07T00:31:47.199801+00:00"
+    },
+    {
+      "key": "apps",
+      "url": "https://simonwillison.net/2026/Dec/6/datasette-apps/",
+      "final_url": "https://simonwillison.net/2026/Dec/6/datasette-apps/",
+      "status": 200,
+      "sha256": "60924b5ac6958cb90ec842e7bac4204c6536afb86ccf250280a322dbce78f8c5",
+      "accessed_at": "2026-12-07T00:31:47.195395+00:00"
+    },
+    {
+      "key": "qwencard",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B/raw/main/README.md",
+      "final_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B/raw/main/README.md",
+      "status": 200,
+      "sha256": "7703ae6c7d083ae929fdc70e014905f8b97b6417ca750bbeed2a71eca670a47e",
+      "accessed_at": "2026-12-07T00:31:47.281873+00:00"
+    },
+    {
+      "key": "rcpage",
+      "url": "https://github.com/vllm-project/vllm-ascend/releases/tag/v0.34.0rc1",
+      "final_url": "https://github.com/vllm-project/vllm-ascend/releases/tag/v0.34.0rc1",
+      "status": 200,
+      "sha256": "58ce1203c95c895c91eb3dbe81bc202f2c2cb1f9909268ba95d4c3a398f4d829",
+      "accessed_at": "2026-12-07T00:31:48.069238+00:00"
+    },
+    {
+      "key": "postpage",
+      "url": "https://github.com/vllm-project/vllm-ascend/releases/tag/v0.30.0.post1",
+      "final_url": "https://github.com/vllm-project/vllm-ascend/releases/tag/v0.30.0.post1",
+      "status": 200,
+      "sha256": "2af9e1c5d75f0b7e560c45ba2c4216435e8cf4e213bf2e3c30b1393a1fdbf534",
+      "accessed_at": "2026-12-07T00:31:47.820394+00:00"
+    },
+    {
+      "key": "sglpage",
+      "url": "https://github.com/sgl-project/sgl-kernel-npu/releases/tag/2026.12.0.post1",
+      "final_url": "https://github.com/sgl-project/sgl-kernel-npu/releases/tag/2026.12.0.post1",
+      "status": 200,
+      "sha256": "bf24cede06897232b4b3d67e0b2c724ef4f60634ec5a3089a501b7a5a78a6e00",
+      "accessed_at": "2026-12-07T00:31:47.723266+00:00"
+    },
+    {
+      "key": "policy",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm-ascend/v0.34.0rc1/docs/source/community/versioning_policy.md",
+      "final_url": "https://raw.githubusercontent.com/vllm-project/vllm-ascend/v0.34.0rc1/docs/source/community/versioning_policy.md",
+      "status": 200,
+      "sha256": "a22561456df10cb0004722381a609ad006e9afd22cb38e88167456d5ad1423de",
+      "accessed_at": "2026-12-07T00:31:47.334622+00:00"
+    }
+  ],
+  "validation": {
+    "checked_at": "2026-12-07T00:35:15.511473+00:00",
+    "internal_links_checked": 26,
+    "external_links": [
+      {
+        "url": "https://arxiv.org/abs/2611.41659",
+        "status": 200,
+        "final_url": "https://arxiv.org/abs/2611.41659",
+        "sha256": "e9a43bfb6cec312b40b1da56bfeb8c9273ffe26ea5925b1135cbf3d27cbc2f5c",
+        "checked_at": "2026-12-07T00:35:08.086338+00:00"
+      },
+      {
+        "url": "https://arxiv.org/abs/2612.02821",
+        "status": 200,
+        "final_url": "https://arxiv.org/abs/2612.02821",
+        "sha256": "fa21a327f2f3eeaaa8092392139ee2cf15bc0e0bd1d2b9166a315d243daca8cd",
+        "checked_at": "2026-12-07T00:35:08.156302+00:00"
+      },
+      {
+        "url": "https://arxiv.org/abs/2612.03907",
+        "status": 200,
+        "final_url": "https://arxiv.org/abs/2612.03907",
+        "sha256": "76e0be5e781fe42c43cfe1a9681f14f10b6dd5d4a81eb2870937fa47f9d69826",
+        "checked_at": "2026-12-07T00:35:08.156809+00:00"
+      },
+      {
+        "url": "https://arxiv.org/abs/2612.05210",
+        "status": 200,
+        "final_url": "https://arxiv.org/abs/2612.05210",
+        "sha256": "c2f2f631afabc0c303d0eef06137727ca21ca99ca0b8263ec6421f046a3dc3e3",
+        "checked_at": "2026-12-07T00:35:08.084169+00:00"
+      },
+      {
+        "url": "https://arxiv.org/abs/2612.06137",
+        "status": 200,
+        "final_url": "https://arxiv.org/abs/2612.06137",
+        "sha256": "c8d495be5c00b8c96c136308fadb3dd04455689714cbbbb0ec9b3e0994cdc528",
+        "checked_at": "2026-12-07T00:35:08.098103+00:00"
+      },
+      {
+        "url": "https://astral.sh/blog/ty-1.0",
+        "status": 200,
+        "final_url": "https://astral.sh/blog/ty-1.0",
+        "sha256": "fcdde8d7a741900c5c6049a4016c5114a6948bfece1886be6bda75b03f69823e",
+        "checked_at": "2026-12-07T00:35:08.149529+00:00"
+      },
+      {
+        "url": "https://developer.nvidia.com/blog/combine-tile-code-and-simt-library-calls-in-one-kernel-with-nvidia-cuda-tile/",
+        "status": 200,
+        "final_url": "https://developer.nvidia.com/blog/combine-tile-code-and-simt-library-calls-in-one-kernel-with-nvidia-cuda-tile/",
+        "sha256": "752a42af08b21df5253af46d5a492958c94124bbe75a8a2555c5545fd0ec7bc4",
+        "checked_at": "2026-12-07T00:35:08.363855+00:00"
+      },
+      {
+        "url": "https://developer.nvidia.com/blog/how-nvidia-nim-tuning-delivers-2x-throughput-for-open-models/",
+        "status": 200,
+        "final_url": "https://developer.nvidia.com/blog/how-nvidia-nim-tuning-delivers-2x-throughput-for-open-models/",
+        "sha256": "6e5043ceb9118c39301e64765a5f3a27397156b5fe6bc035c8bf743a87f454c9",
+        "checked_at": "2026-12-07T00:35:08.471264+00:00"
+      },
+      {
+        "url": "https://github.blog/changelog/2026-11-30-npm-batch-approval-releases-for-staged-packages/",
+        "status": 200,
+        "final_url": "https://blog.github.com/changelog/2026-11-30-npm-batch-approval-releases-for-staged-packages/",
+        "sha256": "b9a60c2cb807a020fedff13b2b6e774ad47f3b7b93cc1684c7de03bec565a430",
+        "checked_at": "2026-12-07T00:35:11.233835+00:00"
+      },
+      {
+        "url": "https://github.blog/changelog/2026-12-02-per-model-token-breakdown-in-the-ai-usage-rest-api/",
+        "status": 200,
+        "final_url": "https://blog.github.com/changelog/2026-12-02-per-model-token-breakdown-in-the-ai-usage-rest-api/",
+        "sha256": "365ffcf4377e2918d6cf957ce5f437477026ca158c9a4bd8cd0d9ae0c2be9a2e",
+        "checked_at": "2026-12-07T00:35:11.234838+00:00"
+      },
+      {
+        "url": "https://github.blog/changelog/2026-12-03-github-copilot-server-to-server-authentication-is-now-generally-available/",
+        "status": 200,
+        "final_url": "https://blog.github.com/changelog/2026-12-03-github-copilot-server-to-server-authentication-is-now-generally-available/",
+        "sha256": "f52258e8538469b2155bf515e6d2462e62d2a58de4b33bec59907c9a74cee43c",
+        "checked_at": "2026-12-07T00:35:11.162444+00:00"
+      },
+      {
+        "url": "https://github.com/Kanraaaaa/Kanraaaaa.github.io",
+        "status": 200,
+        "final_url": "https://github.com/Kanraaaaa/Kanraaaaa.github.io",
+        "sha256": "54d205c96903dd8a057ecf7d2997a6e09193e1cfe9cef33e67c31eafc4a812ac",
+        "checked_at": "2026-12-07T00:35:08.636919+00:00"
+      },
+      {
+        "url": "https://github.com/sgl-project/sgl-kernel-npu/releases/tag/2026.12.0.post1",
+        "status": 200,
+        "final_url": "https://github.com/sgl-project/sgl-kernel-npu/releases/tag/2026.12.0.post1",
+        "sha256": "d744343950857a558c82cc13dbedeaa7b6429f68ba9954ef8f8c70c9e7df5d39",
+        "checked_at": "2026-12-07T00:35:11.860273+00:00"
+      },
+      {
+        "url": "https://github.com/vllm-project/vllm-ascend/releases/tag/v0.30.0.post1",
+        "status": 200,
+        "final_url": "https://github.com/vllm-project/vllm-ascend/releases/tag/v0.30.0.post1",
+        "sha256": "38a8f078cf08329e57492cd8548f4419b475c41965d971507e60055f9bd7e87a",
+        "checked_at": "2026-12-07T00:35:11.895585+00:00"
+      },
+      {
+        "url": "https://github.com/vllm-project/vllm-ascend/releases/tag/v0.34.0rc1",
+        "status": 200,
+        "final_url": "https://github.com/vllm-project/vllm-ascend/releases/tag/v0.34.0rc1",
+        "sha256": "50fd40b48ad27ee636ec65f33f1b7308f9528dd31602035e06b41281beb1c89a",
+        "checked_at": "2026-12-07T00:35:12.264430+00:00"
+      },
+      {
+        "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B/raw/main/README.md",
+        "status": 200,
+        "final_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B/raw/main/README.md",
+        "sha256": "7703ae6c7d083ae929fdc70e014905f8b97b6417ca750bbeed2a71eca670a47e",
+        "checked_at": "2026-12-07T00:35:11.527561+00:00"
+      },
+      {
+        "url": "https://huggingface.co/blog/MiniMaxAI/forge-v2",
+        "status": 200,
+        "final_url": "https://huggingface.co/blog/MiniMaxAI/forge-v2",
+        "sha256": "0868257b0c9c307a78c4ba24d079c87c90fbeb226fb058394134a5f7bf12d22e",
+        "checked_at": "2026-12-07T00:35:11.970231+00:00"
+      },
+      {
+        "url": "https://huggingface.co/blog/allenai/dr-tulu2",
+        "status": 200,
+        "final_url": "https://huggingface.co/blog/allenai/dr-tulu2",
+        "sha256": "4c1646c2fbee759f936166aceee6583240b1cede130514752323786736114059",
+        "checked_at": "2026-12-07T00:35:11.893655+00:00"
+      },
+      {
+        "url": "https://huggingface.co/blog/allenai/olmicro",
+        "status": 200,
+        "final_url": "https://huggingface.co/blog/allenai/olmicro",
+        "sha256": "a343177e3e257a84ad27a711609b498953dcdb68f4bc5de8885fac83de63b74c",
+        "checked_at": "2026-12-07T00:35:12.221822+00:00"
+      },
+      {
+        "url": "https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026",
+        "status": 200,
+        "final_url": "https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026",
+        "sha256": "39f09d00a07152d09169be8e4f18c82a54e024fca8eea4efab27741b20693277",
+        "checked_at": "2026-12-07T00:35:12.505040+00:00"
+      },
+      {
+        "url": "https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra",
+        "status": 200,
+        "final_url": "https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra",
+        "sha256": "51f37cd4ab95d543675b7597e001a79f665ad546633c8275c9347ead0c7d9592",
+        "checked_at": "2026-12-07T00:35:12.453805+00:00"
+      },
+      {
+        "url": "https://huggingface.co/blog/qwen4",
+        "status": 200,
+        "final_url": "https://huggingface.co/blog/qwen4",
+        "sha256": "4f7a7278635705c6c3efd227957e899be3efd27a2cb755a9a8429852dbd040cf",
+        "checked_at": "2026-12-07T00:35:15.087925+00:00"
+      },
+      {
+        "url": "https://mitchellh.com/feed.xml",
+        "status": 200,
+        "final_url": "https://mitchellh.com/feed.xml",
+        "sha256": "287fbddc7c15b98813114667ab7c4fbaeb874d08b9a15e6bec21b74815cf87dc",
+        "checked_at": "2026-12-07T00:35:14.483914+00:00"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/vllm-project/vllm-ascend/v0.34.0rc1/docs/source/community/versioning_policy.md",
+        "status": 200,
+        "final_url": "https://raw.githubusercontent.com/vllm-project/vllm-ascend/v0.34.0rc1/docs/source/community/versioning_policy.md",
+        "sha256": "a22561456df10cb0004722381a609ad006e9afd22cb38e88167456d5ad1423de",
+        "checked_at": "2026-12-07T00:35:14.484919+00:00"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/vllm-project/vllm-ascend/v0.34.0rc1/docs/source/getting_started/installation.md",
+        "status": 200,
+        "final_url": "https://raw.githubusercontent.com/vllm-project/vllm-ascend/v0.34.0rc1/docs/source/getting_started/installation.md",
+        "sha256": "9ddf98f0d8a5b49990f2a58711fd5cd69589a482fb4cde9bee1347d1df59a927",
+        "checked_at": "2026-12-07T00:35:14.764418+00:00"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/vllm-project/vllm-ascend/v0.34.0rc1/docs/source/tutorials/models/Kimi-K3.1-Pro.md",
+        "status": 200,
+        "final_url": "https://raw.githubusercontent.com/vllm-project/vllm-ascend/v0.34.0rc1/docs/source/tutorials/models/Kimi-K3.1-Pro.md",
+        "sha256": "469cf9d5dc1d1d6da5a99cf6b3c8eac361770a9b0b7921a0b1e8cc57f3c26bf4",
+        "checked_at": "2026-12-07T00:35:15.318095+00:00"
+      },
+      {
+        "url": "https://simonwillison.net/2026/Dec/1/large-csv-imports-in-datasette-datasette-advent-day-1/",
+        "status": 200,
+        "final_url": "https://simonwillison.net/2026/Dec/1/large-csv-imports-in-datasette-datasette-advent-day-1/",
+        "sha256": "37a07a01983583528f0d463d2e410caa7cc2bc8f044a239c94646aa7b6916929",
+        "checked_at": "2026-12-07T00:35:15.209920+00:00"
+      },
+      {
+        "url": "https://simonwillison.net/2026/Dec/6/datasette-apps/",
+        "status": 200,
+        "final_url": "https://simonwillison.net/2026/Dec/6/datasette-apps/",
+        "sha256": "60924b5ac6958cb90ec842e7bac4204c6536afb86ccf250280a322dbce78f8c5",
+        "checked_at": "2026-12-07T00:35:15.259254+00:00"
+      },
+      {
+        "url": "https://simonwillison.net/atom/everything/",
+        "status": 200,
+        "final_url": "https://simonwillison.net/atom/everything/",
+        "sha256": "99f110989ae5c0624e2588c9dd4e8acbe822577c19b254c549ddc43c0c92d156",
+        "checked_at": "2026-12-07T00:35:15.364285+00:00"
+      },
+      {
+        "url": "https://www.jeffgeerling.com/blog.xml",
+        "status": 200,
+        "final_url": "https://www.jeffgeerling.com/blog.xml",
+        "sha256": "835388c649c13cb3abba44613248f70f613114af75f568b7d9ee886ae1efa99a",
+        "checked_at": "2026-12-07T00:35:15.509465+00:00"
+      }
+    ],
+    "date_range_and_unique_entries": "passed",
+    "arxiv_v1_dates": "5 checked against submission history; grounding read at weekly v2",
+    "html_parse": "passed"
+  }
+}
